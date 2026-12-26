@@ -2850,7 +2850,7 @@ public final class ZaxorSettingsPage {
             chipChildren[7] = manageRow;
 
             for (int idx = 0; idx < chipChildren.length; idx++) {
-                boolean show = chipMasterOn && (idx < 7 || tagsOn);
+                boolean show = idx < 6 ? chipMasterOn : idx == 6 || tagsOn;
                 if (chipChildren[idx] != null) {
                     chipChildren[idx].setVisibility(show ? View.VISIBLE : View.GONE);
                 }
@@ -2909,6 +2909,7 @@ public final class ZaxorSettingsPage {
             View muteAll = ZaloUi.toggleRow(list, context, muteAllLabel, "mentioned_message",
                 MuteMentionAll.isEnabledGlobally(context), darkMode,
                 (button, checked) -> MuteMentionAll.setEnabledGlobally(context, checked));
+            app.zaxor.extension.zalo.messages.AutoMute.addSettingsRows(list, context, darkMode, vietnamese);
             ZaloUi.setRowNote(ZaloUi.rowTitle(muteAll), muteAllLabel, muteAllNote, darkMode);
         }
         if ((features & FEATURE_MESSAGE_ADS) != 0) {
