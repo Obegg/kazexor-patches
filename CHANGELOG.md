@@ -1,3 +1,15 @@
+## [1.165.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.2...v1.165.0-dev.3) (2026-12-26)
+
+### ✨ New Features
+
+* **locket:** add moment auto-save and chat peek; publish nicknames and history sound ([1ddc6d6](https://github.com/k4z3x0r/kazexor-patches/commit/1ddc6d611323afe82152779653a1c50346f6eb54))
+* **locket:** publish receipt, sound and nickname hooks; wire recall and email ([fc1cce3](https://github.com/k4z3x0r/kazexor-patches/commit/fc1cce3c771f767e3ee5a2b74bba90dcbefec832))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.3/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.3/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.3/NOTICE)
+
 ## [1.165.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.1...v1.165.0-dev.2) (2026-12-26)
 
 ### ✨ New Features
