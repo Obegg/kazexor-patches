@@ -44,13 +44,17 @@ import kotlin.test.assertTrue
 
 class LocketReceiptHookTest {
 
-    private fun method(parameters: List<String>, body: MutableMethodImplementation.() -> Unit): MutableMethod =
+    private fun method(
+        parameters: List<String>,
+        flags: Int = AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
+        body: MutableMethodImplementation.() -> Unit,
+    ): MutableMethod =
         ImmutableMethod(
             "Lcom/example/Caller;",
             "run",
             parameters.map { ImmutableMethodParameter(it, null, null) },
             "Ljava/lang/Object;",
-            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
+            flags,
             null,
             null,
             MutableMethodImplementation(8).apply(body),
@@ -60,7 +64,7 @@ class LocketReceiptHookTest {
         (it as? ReferenceInstruction)?.reference?.toString().orEmpty()
     }
 
-    private fun viewMethod(beforeRequest: Opcode) = method(emptyList()) {
+    private fun viewMethod(beforeRequest: Opcode) = method(emptyList(), AccessFlags.PUBLIC.value) {
         if (beforeRequest == Opcode.SGET_OBJECT) {
             val serializer = ImmutableFieldReference("Lcom/example/Json;", "d", "Lcom/example/Json;")
             addInstruction(BuilderInstruction21c(Opcode.SGET_OBJECT, 2, serializer))
@@ -77,7 +81,7 @@ class LocketReceiptHookTest {
         val patched = viewMethod(Opcode.SGET_OBJECT).apply { guardMomentViewReport() }
         val opcodes = patched.instructions.map { it.opcode }
 
-        assertTrue(patched.references().first().contains("->hideMomentView()Z"))
+        assertTrue(patched.references().first().contains("->hideMomentView(Ljava/lang/Object;)Z"))
         assertEquals(Opcode.RETURN_OBJECT, opcodes[4])
         assertEquals(Opcode.SGET_OBJECT, opcodes[5])
         assertEquals(Opcode.NEW_INSTANCE, opcodes[6])

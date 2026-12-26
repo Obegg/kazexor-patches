@@ -706,7 +706,7 @@ internal fun MutableMethod.guardMomentViewReport() {
     addInstructionsWithLabels(
         start,
         """
-            invoke-static {}, $HOOKS_CLASS->hideMomentView()Z
+            invoke-static/range {p0 .. p0}, $HOOKS_CLASS->hideMomentView(Ljava/lang/Object;)Z
             move-result v$register
             if-eqz v$register, :kx_report_view
             sget-object v$register, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;

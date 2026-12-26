@@ -546,10 +546,12 @@ public final class LocketHooks {
         return 1f;
     }
 
-    public static boolean hideMomentView() {
-        boolean active = LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
-        if (active) AuroraHookHealth.recordHookHit("locket_view_hidden");
-        return active;
+    /** {@code report} is the host's suspended view request, kept so the user can still send it. */
+    public static boolean hideMomentView(Object report) {
+        if (!LocketSettings.isActive(LocketPatchFeature.GHOST_MODE) || LocketViewReplay.isReplay(report)) return false;
+        AuroraHookHealth.recordHookHit("locket_view_hidden");
+        LocketViewReplay.offer(report);
+        return true;
     }
 
     private static boolean hideReadReceipts() {
