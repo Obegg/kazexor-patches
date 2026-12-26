@@ -198,12 +198,17 @@ ZH_HK_TERMS: List[Tuple[str, str]] = [
 ]
 
 
+def fix_surrogates(s: str) -> str:
+    """Joins UTF-16 surrogate pairs and drops lone halves, which UTF-8 cannot encode."""
+    return s.encode("utf-16", "surrogatepass").decode("utf-16", "ignore")
+
+
 def unescape_java(s: str) -> str:
     s = s.replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\")
     s = s.replace("\\n", "\n").replace("\\t", "\t")
     def _u(m: re.Match[str]) -> str:
         return chr(int(m.group(1), 16))
-    return re.sub(r"\\u([0-9a-fA-F]{4})", _u, s)
+    return fix_surrogates(re.sub(r"\\u([0-9a-fA-F]{4})", _u, s))
 
 
 def is_translatable_english(s: str) -> bool:
@@ -442,7 +447,7 @@ def is_missing(cache: Dict[str, str], source: str) -> bool:
 
 def save_cache(path: pathlib.Path, cache: Dict[str, str]) -> None:
     temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    temp.write_text(fix_surrogates(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True)), encoding="utf-8")
     temp.replace(path)
 
 
@@ -513,7 +518,7 @@ def emit_app_java(ext_dir: pathlib.Path, app_keys: List[str], lang_caches: Dict[
                 v = ""
             vals.append(v.replace("\t", " ").replace("\n", " "))
         lines.append(code + "\t" + "\t".join(vals))
-    raw_bytes = ("\n".join(lines) + "\n").encode("utf-8")
+    raw_bytes = fix_surrogates("\n".join(lines) + "\n").encode("utf-8")
     gz_bytes = gzip.compress(raw_bytes, compresslevel=9, mtime=0)
     b64 = base64.b64encode(gz_bytes).decode("ascii")
     # Use 1,024-char ASCII Base64 chunks: ~1,400 array slots on 1.4 MB packs (~8.5 KB <clinit>
@@ -559,7 +564,7 @@ public final class AuroraAppL10nGenerated {{
     private AuroraAppL10nGenerated() {{ }}
 }}
 '''
-    out_path.write_text(java_src, encoding="utf-8")
+    out_path.write_text(fix_surrogates(java_src), encoding="utf-8")
     return out_path, len(gz_bytes)
 
 
