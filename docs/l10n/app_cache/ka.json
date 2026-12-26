@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "ახალი მომენტების ავტომატური შენახვა",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "ინახავს მეგობრების ახალ ფოტოებსა და ვიდეოებს გალერეაში, თითოეულს ერთხელ, როცა Locket მათ ტვირთავს.",
+"Chat peek": "ჩატში შეჭყეტა",
+"Read chats without sending read receipts. Moment views are still reported.": "წაიკითხეთ ჩატები წაკითხვის დასტურის გაგზავნის გარეშე. მომენტების ნახვა კვლავ ეცნობება."
 }

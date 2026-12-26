@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "కొత్త క్షణాలను స్వయంగా సేవ్ చేయి",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Locket లోడ్ చేసేటప్పుడు స్నేహితుల కొత్త ఫోటోలు, వీడియోలను ఒక్కొక్కటి ఒకసారి గ్యాలరీలో సేవ్ చేస్తుంది.",
+"Chat peek": "చాట్ తొంగిచూపు",
+"Read chats without sending read receipts. Moment views are still reported.": "చదివిన రసీదు పంపకుండా చాట్‌లు చదవండి. క్షణాల వీక్షణలు ఇంకా తెలియజేయబడతాయి."
 }

@@ -7,6 +7,7 @@
 
 package app.zaxor.patches.locket.feed
 
+import app.zaxor.patches.locket.shared.installAutoSaveHook
 import app.zaxor.patches.locket.shared.installDeletedMomentsGuardHook
 import app.zaxor.patches.locket.shared.installGoldBadgeHook
 import app.zaxor.patches.locket.shared.installGoldEntitlementHook
@@ -175,6 +176,21 @@ val locketCaptionPhrasesPatch = bytecodePatch(
     dependsOn(locketAuroraHubPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.CAPTION_PHRASES)
+    }
+}
+
+@Suppress("unused")
+val locketAutoSavePatch = bytecodePatch(
+    name = "Locket Auto-Save Moments",
+    description = "Save new photos and videos from friends to the gallery, once each.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_GOLD)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        installAutoSaveHook()
+        markLocketFeatureApplied(LocketFeatureId.AUTO_SAVE)
     }
 }
 

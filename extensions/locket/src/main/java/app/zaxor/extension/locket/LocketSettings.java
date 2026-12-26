@@ -151,6 +151,8 @@ public final class LocketSettings {
             case RECENTS_PUSH:
             case EXIF_SCRUBBER:
             case FRIEND_DND:
+            case AUTO_SAVE:
+            case CHAT_PEEK:
             case AMOLED_THEME:
             case CUSTOM_FONT:
             case REFRESH_AWAKE:

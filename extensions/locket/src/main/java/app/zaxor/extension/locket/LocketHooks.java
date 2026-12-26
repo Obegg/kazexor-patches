@@ -467,11 +467,6 @@ public final class LocketHooks {
         return stockValue;
     }
 
-    /** A far-future lower bound makes the deletion listener match nothing. */
-    public static java.time.Instant deletedMomentsSince(java.time.Instant since) {
-        return shouldKeepDeletedHistory() ? java.time.Instant.parse("2100-01-01T00:00:00Z") : since;
-    }
-
     private static String emailAuthConfig(String stock) {
         try {
             org.json.JSONObject root = (stock != null && !stock.trim().isEmpty())
@@ -557,13 +552,18 @@ public final class LocketHooks {
         return active;
     }
 
+    private static boolean hideReadReceipts() {
+        return LocketSettings.isActive(LocketPatchFeature.GHOST_MODE)
+                || LocketSettings.isActive(LocketPatchFeature.CHAT_PEEK);
+    }
+
     public static boolean readReceiptFlag(boolean stock) {
-        return stock && !LocketSettings.isActive(LocketPatchFeature.GHOST_MODE);
+        return stock && !hideReadReceipts();
     }
 
     /** Still marks the conversation read for this account, but asks the server not to tell the sender. */
     public static String readReceiptBody(String body) {
-        if (body == null || !LocketSettings.isActive(LocketPatchFeature.GHOST_MODE)) return body;
+        if (body == null || !hideReadReceipts()) return body;
         try {
             return new org.json.JSONObject(body).put("send_read_receipt", false).toString();
         } catch (org.json.JSONException malformed) {

@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "ບັນທຶກຊ່ວງເວລາໃໝ່ອັດຕະໂນມັດ",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "ບັນທຶກຮູບ ແລະ ວິດີໂອໃໝ່ຂອງໝູ່ໃສ່ຄັງຮູບ ຢ່າງລະຄັ້ງ ເມື່ອ Locket ໂຫຼດ.",
+"Chat peek": "ແອບເບິ່ງແຊັດ",
+"Read chats without sending read receipts. Moment views are still reported.": "ອ່ານແຊັດໂດຍບໍ່ສົ່ງການແຈ້ງວ່າອ່ານແລ້ວ. ການເບິ່ງຊ່ວງເວລາຍັງຖືກລາຍງານ."
 }

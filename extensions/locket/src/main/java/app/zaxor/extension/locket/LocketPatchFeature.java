@@ -414,6 +414,15 @@ public enum LocketPatchFeature {
             "Hiện mục yêu cầu xuất dữ liệu trong cài đặt Locket. Locket quyết định nội dung và thời điểm gửi.",
             false
     ),
+    AUTO_SAVE(
+            "lk_kx_auto_save",
+            Section.FEED_GOLD,
+            "Auto-save new moments",
+            "Tự lưu khoảnh khắc mới",
+            "Save new photos and videos from friends to the gallery, once each, while Locket loads them.",
+            "Lưu ảnh và video mới của bạn bè vào thư viện, mỗi cái một lần, khi Locket tải chúng.",
+            false
+    ),
     MONTHLY_ZIP(
             "lk_kx_monthly_zip",
             Section.FEED_GOLD,
@@ -504,6 +513,15 @@ public enum LocketPatchFeature {
             "Xóa siêu dữ liệu JPEG",
             "Remove EXIF data and comments when encoding JPEG images.",
             "Xóa dữ liệu EXIF và chú thích khi mã hóa ảnh JPEG.",
+            false
+    ),
+    CHAT_PEEK(
+            "lk_kx_chat_peek",
+            Section.PRIVACY_SECURITY,
+            "Chat peek",
+            "Xem trộm tin nhắn",
+            "Read chats without sending read receipts. Moment views are still reported.",
+            "Đọc tin nhắn mà không gửi trạng thái đã đọc. Lượt xem khoảnh khắc vẫn được báo.",
             false
     ),
     FRIEND_DND(

@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "Αυτόματη αποθήκευση νέων στιγμών",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Αποθηκεύει τις νέες φωτογραφίες και βίντεο των φίλων στη συλλογή, μία φορά το καθένα, καθώς τα φορτώνει το Locket.",
+"Chat peek": "Κρυφή ματιά στη συνομιλία",
+"Read chats without sending read receipts. Moment views are still reported.": "Διαβάστε συνομιλίες χωρίς αποδείξεις ανάγνωσης. Οι προβολές στιγμών εξακολουθούν να αναφέρονται."
 }

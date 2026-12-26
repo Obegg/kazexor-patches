@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "Salvare automată a momentelor noi",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Salvează în galerie fotografiile și clipurile noi de la prieteni, o dată fiecare, când Locket le încarcă.",
+"Chat peek": "Privire în chat",
+"Read chats without sending read receipts. Moment views are still reported.": "Citiți conversațiile fără confirmări de citire. Vizualizările momentelor sunt raportate în continuare."
 }

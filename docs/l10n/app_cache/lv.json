@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "Automātiski saglabāt jaunus mirkļus",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Saglabā draugu jaunos fotoattēlus un video galerijā, katru vienreiz, kad Locket tos ielādē.",
+"Chat peek": "Ielūkošanās tērzēšanā",
+"Read chats without sending read receipts. Moment views are still reported.": "Lasiet tērzēšanu, nesūtot lasīšanas apstiprinājumus. Par mirkļu skatījumiem joprojām tiek ziņots."
 }

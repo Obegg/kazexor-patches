@@ -938,3 +938,28 @@ internal fun MutableMethod.raiseCaptionLimits() {
         addInstructions(index + 1, "move-result v$register")
     }
 }
+
+private val historyPhotoFingerprint = Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    strings = listOf("HistoryPhoto(<redacted>)"),
+)
+
+private val historyPhotoParameters = listOf(
+    "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;",
+    "J", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z",
+)
+
+internal fun BytecodePatchContext.installAutoSaveHook() =
+    mutableClassDefBy(historyPhotoFingerprint.method.definingClass).methods.single { method ->
+        method.name == "<init>" &&
+            method.parameterTypes.map { it.toString() }.take(historyPhotoParameters.size) == historyPhotoParameters
+    }.reportHistoryPhoto()
+
+/** At entry every parameter is untouched, and a range call needs no free register. */
+internal fun MutableMethod.reportHistoryPhoto() = addInstructions(
+    0,
+    "invoke-static/range {p1 .. p10}, Lapp/zaxor/extension/locket/LocketAutoSave;->historyPhoto(" +
+        "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JI" +
+        "Ljava/lang/String;Ljava/lang/String;Z)V",
+)

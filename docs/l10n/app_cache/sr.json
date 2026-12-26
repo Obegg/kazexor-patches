@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "Аутоматско чување нових тренутака",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Чува нове фотографије и видео снимке пријатеља у галерији, сваки једном, док их Locket учитава.",
+"Chat peek": "Провиривање у ћаскање",
+"Read chats without sending read receipts. Moment views are still reported.": "Читајте ћаскања без слања потврда о читању. Прегледи тренутака се и даље пријављују."
 }

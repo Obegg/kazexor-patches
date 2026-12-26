@@ -55,6 +55,23 @@ val locketTlsIntegrityGuardPatch = bytecodePatch(
     }
 }
 
+/** Shared so that Ghost Mode and Chat Peek hook the read request only once. */
+private val locketReadReceiptHooksPatch = bytecodePatch {
+    execute { installReadReceiptHooks() }
+}
+
+@Suppress("unused")
+val locketChatPeekPatch = bytecodePatch(
+    name = "Locket Chat Peek",
+    description = "Read chats without sending read receipts, while moment views are still reported.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_PRIVACY)
+    dependsOn(locketAuroraHubPatch, locketReadReceiptHooksPatch)
+    execute { markLocketFeatureApplied(LocketFeatureId.CHAT_PEEK) }
+}
+
 @Suppress("unused")
 val locketStealthGhostModePatch = bytecodePatch(
     name = "Locket Stealth Moment & Chat Ghost",
@@ -63,11 +80,10 @@ val locketStealthGhostModePatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
+    dependsOn(locketAuroraHubPatch, locketReadReceiptHooksPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.GHOST_MODE)
         installViewReceiptHook()
-        installReadReceiptHooks()
     }
 }
 

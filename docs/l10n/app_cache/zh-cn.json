@@ -5973,5 +5973,9 @@
 "🔒 VAULT": "🔒 保险库",
 "🔒 Vault": "🔒 保险库",
 "🗑 TRASH": "🗑 回收站",
-"🗑 Trash": "🗑 回收站"
+"🗑 Trash": "🗑 回收站",
+"Auto-save new moments": "自动保存新瞬间",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "在 Locket 加载时，将好友的新照片和视频各保存一次到相册。",
+"Chat peek": "偷看聊天",
+"Read chats without sending read receipts. Moment views are still reported.": "阅读聊天而不发送已读回执。瞬间浏览仍会上报。"
 }

@@ -5065,5 +5065,9 @@
 "• Dim:": "• Dim:",
 "• FCM:": "• FCM:",
 "• Proxy:": "• Proxy:",
-"• Sent:": "• Sent:"
+"• Sent:": "• Sent:",
+"Auto-save new moments": "Automatiškai įrašyti naujas akimirkas",
+"Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Naujas draugų nuotraukas ir vaizdo įrašus po kartą įrašo į galeriją, kai Locket juos įkelia.",
+"Chat peek": "Žvilgsnis į pokalbį",
+"Read chats without sending read receipts. Moment views are still reported.": "Skaitykite pokalbius nesiųsdami skaitymo patvirtinimų. Apie akimirkų peržiūras vis tiek pranešama."
 }
