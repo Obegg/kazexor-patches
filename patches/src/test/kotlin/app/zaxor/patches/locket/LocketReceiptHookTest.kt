@@ -13,7 +13,7 @@ import app.zaxor.patches.locket.feed.applyNicknames
 import app.zaxor.patches.locket.feed.locketFriendBookPatch
 import app.zaxor.patches.locket.feed.locketHistoryVideoSoundPatch
 import app.zaxor.patches.locket.feed.recordFetchedUser
-import app.zaxor.patches.locket.privacy.locketReadReceiptPatch
+import app.zaxor.patches.locket.privacy.locketStealthGhostModePatch
 import app.zaxor.patches.locket.settings.locketConfigReaderPatch
 import app.zaxor.patches.locket.setup.locketLiveFlagLabPatch
 import app.zaxor.patches.locket.shared.filterHistoryVideoVolume
@@ -125,7 +125,7 @@ class LocketReceiptHookTest {
 
         assertTrue(patched.references()[0].contains("->historyVideoVolume(F)F"))
         assertEquals(Opcode.MOVE_RESULT, patched.instructions.elementAt(1).opcode)
-        assertNull(locketHistoryVideoSoundPatch.name)
+        assertEquals("Locket History Video Sound", locketHistoryVideoSoundPatch.name)
     }
 
     @Test
@@ -184,12 +184,12 @@ class LocketReceiptHookTest {
             addInstructions(0, "const/4 v0, 0x0")
         }
         assertEquals(0, reused.recordFetchedUser())
-        assertNull(locketFriendBookPatch.name)
+        assertEquals("Locket Friend Nicknames", locketFriendBookPatch.name)
     }
 
     @Test
-    fun `ghost mode stays unpublished and Flag Lab loads the config reader hook`() {
-        assertNull(locketReadReceiptPatch.name)
+    fun `ghost mode is published and Flag Lab loads the config reader hook`() {
+        assertEquals("Locket Stealth Moment & Chat Ghost", locketStealthGhostModePatch.name)
         assertTrue(locketConfigReaderPatch in locketLiveFlagLabPatch.dependencies)
     }
 }

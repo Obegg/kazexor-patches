@@ -180,8 +180,7 @@ val locketCaptionPhrasesPatch = bytecodePatch(
 
 @Suppress("unused")
 val locketHistoryVideoSoundPatch = bytecodePatch(
-    // Unpublished until playback is checked on a device: several history players may be alive at once.
-    name = null,
+    name = "Locket History Video Sound",
     description = "Play videos in history with sound instead of muted.",
     default = true,
 ) {

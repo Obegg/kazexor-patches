@@ -281,6 +281,9 @@ public final class LocketHooks {
                 return presetEnabled(LocketSettings.UiFlag.POPUPS_OFF) ? "" : stockValue;
             case "caption_interaction_tips_enabled":
                 return presetEnabled(LocketSettings.UiFlag.POPUPS_OFF) ? "false" : stockValue;
+            case "android_auth_config":
+                if (LocketSettings.isActive(LocketPatchFeature.EMAIL_LOGIN)) return emailAuthConfig(stockValue);
+                break;
             case "android_store_review_send":
                 return presetEnabled(LocketSettings.UiFlag.REVIEW_OFF) ? "0" : stockValue;
             case "android_friends_cache_threshold_ms":
@@ -462,6 +465,24 @@ public final class LocketHooks {
             }
         }
         return stockValue;
+    }
+
+    /** A far-future lower bound makes the deletion listener match nothing. */
+    public static java.time.Instant deletedMomentsSince(java.time.Instant since) {
+        return shouldKeepDeletedHistory() ? java.time.Instant.parse("2100-01-01T00:00:00Z") : since;
+    }
+
+    private static String emailAuthConfig(String stock) {
+        try {
+            org.json.JSONObject root = (stock != null && !stock.trim().isEmpty())
+                    ? new org.json.JSONObject(stock)
+                    : new org.json.JSONObject();
+            root.put("create_account_auth_type_config", "phone_primary_email_secondary");
+            root.put("sign_in_auth_type_config", "phone_primary_email_secondary");
+            return root.toString();
+        } catch (org.json.JSONException malformed) {
+            return "{\"create_account_auth_type_config\":\"phone_primary_email_secondary\",\"sign_in_auth_type_config\":\"phone_primary_email_secondary\"}";
+        }
     }
 
     public static boolean shouldKeepDeletedHistory() {

@@ -66,6 +66,8 @@ val locketStealthGhostModePatch = bytecodePatch(
     dependsOn(locketAuroraHubPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.GHOST_MODE)
+        installViewReceiptHook()
+        installReadReceiptHooks()
     }
 }
 
@@ -151,22 +153,5 @@ val locketContactMaskPatch = bytecodePatch(
     execute {
         installLocketContactMask()
         markLocketFeatureApplied(LocketFeatureId.CONTACT_MASK)
-    }
-}
-
-@Suppress("unused")
-val locketReadReceiptPatch = bytecodePatch(
-    // Unpublished until both requests are checked on a device with a second account.
-    name = null,
-    description = "Do not report opened moments and do not send chat read receipts.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_LOCKET)
-    category(CATEGORY_PRIVACY)
-    dependsOn(locketAuroraHubPatch)
-    execute {
-        markLocketFeatureApplied(LocketFeatureId.GHOST_MODE)
-        installViewReceiptHook()
-        installReadReceiptHooks()
     }
 }
