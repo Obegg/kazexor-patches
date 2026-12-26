@@ -91,7 +91,15 @@ val messengerShowUnsentPatch = patch(
                     }
                     else -> continue
                 }
-                if (method.implementation!!.registerCount > 16) fail("row getter uses too many registers")
+                val registers = method.implementation!!.registerCount
+                if (registers > 16) fail("row getter uses too many registers")
+                // p0 and p1 are passed on at the exit, so nothing may have overwritten them.
+                val overwritesRegister = method.instructions.any {
+                    it.opcode.setsRegister() && (it as OneRegisterInstruction).registerA.let { written ->
+                        written >= registers - 2 || (it.opcode.setsWideRegister() && written + 1 >= registers - 2)
+                    }
+                }
+                if (overwritesRegister) fail("row getter ${type}->${method.name} overwrites a parameter")
                 val returns = method.instructions.withIndex()
                     .filter { it.value.opcode == Opcode.RETURN || it.value.opcode == Opcode.RETURN_OBJECT }
                 val exit = returns.singleOrNull() ?: fail("row getter ${type}->${method.name}: expected one return")
