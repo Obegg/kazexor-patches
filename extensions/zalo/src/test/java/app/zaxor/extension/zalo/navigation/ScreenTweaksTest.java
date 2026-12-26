@@ -30,4 +30,16 @@ public class ScreenTweaksTest {
         assertEquals(View.VISIBLE, buttons.getChildAt(0).getVisibility());
         assertEquals(View.GONE, buttons.getChildAt(1).getVisibility());
     }
+
+    @Test public void keepsTheOverflowWhenAHiddenViewFollowsIt() {
+        Context context = RuntimeEnvironment.getApplication();
+        LinearLayout buttons = new LinearLayout(context);
+        for (int i = 0; i < 3; i++) buttons.addView(new View(context));
+        buttons.getChildAt(2).setVisibility(View.GONE);
+        ScreenTweaks.collapse(buttons, true);
+        ScreenTweaks.collapse(buttons, true);
+        assertEquals(View.GONE, buttons.getChildAt(0).getVisibility());
+        assertEquals(View.VISIBLE, buttons.getChildAt(1).getVisibility());
+        assertEquals(View.GONE, buttons.getChildAt(2).getVisibility());
+    }
 }

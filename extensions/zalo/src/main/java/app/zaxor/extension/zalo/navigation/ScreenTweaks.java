@@ -88,7 +88,11 @@ public final class ScreenTweaks {
 
     /** Keeps the last (overflow) button; restores only what this class hid. */
     static void collapse(ViewGroup buttons, boolean enabled) {
-        for (int i = 0; i < buttons.getChildCount() - 1; i++) {
+        // The overflow button is the last visible one; Zalo can keep hidden views after it.
+        int overflow = buttons.getChildCount() - 1;
+        while (overflow >= 0 && buttons.getChildAt(overflow).getVisibility() != View.VISIBLE) overflow--;
+        for (int i = 0; i < buttons.getChildCount(); i++) {
+            if (enabled && i == overflow) continue;
             View button = buttons.getChildAt(i);
             if (enabled && button.getVisibility() == View.VISIBLE) {
                 COLLAPSED.add(button);
