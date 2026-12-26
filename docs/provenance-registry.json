@@ -3889,7 +3889,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SmartAutoReplyPatch.kt",
-          "line": 112,
+          "line": 119,
           "commit": "d11c270e10abbb106b007facf418d0cbf69bf6d4",
           "anchor": "post.replaceInstruction(",
           "originalLine": 119
