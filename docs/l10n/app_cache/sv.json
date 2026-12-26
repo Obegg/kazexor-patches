@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Spara nya ögonblick automatiskt",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Sparar vänners nya foton och videor i galleriet, en gång var, när Locket läser in dem.",
 "Chat peek": "Kika i chatten",
-"Read chats without sending read receipts. Moment views are still reported.": "Läs chattar utan att skicka läskvitton. Visningar av ögonblick rapporteras fortfarande."
+"Read chats without sending read receipts. Moment views are still reported.": "Läs chattar utan att skicka läskvitton. Visningar av ögonblick rapporteras fortfarande.",
+"Stops moment view reports and chat read receipts.": "Stoppar visningsrapporter för ögonblick och läskvitton i chatten."
 }

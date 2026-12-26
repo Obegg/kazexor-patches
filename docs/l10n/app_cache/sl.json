@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Samodejno shranjevanje novih trenutkov",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Nove fotografije in videe prijateljev shrani v galerijo, vsakega enkrat, ko jih Locket naloži.",
 "Chat peek": "Pokuk v klepet",
-"Read chats without sending read receipts. Moment views are still reported.": "Berite klepete brez potrdil o branju. Ogledi trenutkov se še vedno sporočajo."
+"Read chats without sending read receipts. Moment views are still reported.": "Berite klepete brez potrdil o branju. Ogledi trenutkov se še vedno sporočajo.",
+"Stops moment view reports and chat read receipts.": "Ustavi poročila o ogledu trenutkov in potrdila o branju klepeta."
 }

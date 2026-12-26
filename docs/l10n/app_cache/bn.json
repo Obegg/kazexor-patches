@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "নতুন মুহূর্ত স্বয়ংক্রিয়ভাবে সংরক্ষণ",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Locket লোড করার সময় বন্ধুদের নতুন ছবি ও ভিডিও একবার করে গ্যালারিতে সংরক্ষণ করে।",
 "Chat peek": "চ্যাট উঁকি",
-"Read chats without sending read receipts. Moment views are still reported.": "পঠিত রসিদ না পাঠিয়ে চ্যাট পড়ুন। মুহূর্ত দেখার তথ্য আগের মতোই জানানো হয়।"
+"Read chats without sending read receipts. Moment views are still reported.": "পঠিত রসিদ না পাঠিয়ে চ্যাট পড়ুন। মুহূর্ত দেখার তথ্য আগের মতোই জানানো হয়।",
+"Stops moment view reports and chat read receipts.": "মুহূর্ত দেখার রিপোর্ট এবং চ্যাটের পঠিত রসিদ বন্ধ করে।"
 }

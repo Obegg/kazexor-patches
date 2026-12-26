@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "שמירה אוטומטית של רגעים חדשים",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "שומר בגלריה תמונות וסרטונים חדשים מחברים, פעם אחת כל אחד, בזמן ש-Locket טוען אותם.",
 "Chat peek": "הצצה לצ'אט",
-"Read chats without sending read receipts. Moment views are still reported.": "קראו צ'אטים בלי לשלוח אישורי קריאה. צפיות ברגעים עדיין מדווחות."
+"Read chats without sending read receipts. Moment views are still reported.": "קראו צ'אטים בלי לשלוח אישורי קריאה. צפיות ברגעים עדיין מדווחות.",
+"Stops moment view reports and chat read receipts.": "מפסיק את דיווחי הצפייה ברגעים ואת אישורי הקריאה בצ'אט."
 }

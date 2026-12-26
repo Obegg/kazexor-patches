@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Új pillanatok automatikus mentése",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "A barátok új fotóit és videóit egyszer menti a galériába, amikor a Locket betölti őket.",
 "Chat peek": "Belekukkantás a csevegésbe",
-"Read chats without sending read receipts. Moment views are still reported.": "Csevegések olvasása olvasási visszaigazolás nélkül. A pillanatok megtekintése továbbra is jelentésre kerül."
+"Read chats without sending read receipts. Moment views are still reported.": "Csevegések olvasása olvasási visszaigazolás nélkül. A pillanatok megtekintése továbbra is jelentésre kerül.",
+"Stops moment view reports and chat read receipts.": "Leállítja a pillanatok megtekintéséről szóló jelentést és a csevegés olvasási visszaigazolását."
 }

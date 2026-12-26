@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Desa automàticament els moments nous",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Desa a la galeria les fotos i vídeos nous dels amics, un sol cop, mentre Locket els carrega.",
 "Chat peek": "Mirada al xat",
-"Read chats without sending read receipts. Moment views are still reported.": "Llegiu els xats sense enviar confirmacions de lectura. Les visualitzacions de moments es continuen comunicant."
+"Read chats without sending read receipts. Moment views are still reported.": "Llegiu els xats sense enviar confirmacions de lectura. Les visualitzacions de moments es continuen comunicant.",
+"Stops moment view reports and chat read receipts.": "Atura els avisos de visualització de moments i les confirmacions de lectura del xat."
 }

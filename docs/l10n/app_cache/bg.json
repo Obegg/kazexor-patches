@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Автоматично запазване на нови моменти",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Запазва новите снимки и видеа от приятели в галерията, по веднъж, докато Locket ги зарежда.",
 "Chat peek": "Надникване в чата",
-"Read chats without sending read receipts. Moment views are still reported.": "Четете чатове без потвърждения за прочитане. Гледанията на моменти все още се отчитат."
+"Read chats without sending read receipts. Moment views are still reported.": "Четете чатове без потвърждения за прочитане. Гледанията на моменти все още се отчитат.",
+"Stops moment view reports and chat read receipts.": "Спира отчетите за гледане на моменти и потвържденията за прочетени чатове."
 }

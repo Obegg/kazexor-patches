@@ -5076,5 +5076,6 @@
 "Auto-save new moments": "自動儲存新瞬間",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "在 Locket 載入時，將朋友的新相片和影片各儲存一次到相簿。",
 "Chat peek": "偷看聊天",
-"Read chats without sending read receipts. Moment views are still reported.": "閱讀聊天而不傳送已讀回條。瞬間瀏覽仍會回報。"
+"Read chats without sending read receipts. Moment views are still reported.": "閱讀聊天而不傳送已讀回條。瞬間瀏覽仍會回報。",
+"Stops moment view reports and chat read receipts.": "停止回報瞬間瀏覽及聊天已讀回條。"
 }

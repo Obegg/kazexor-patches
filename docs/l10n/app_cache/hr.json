@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Automatsko spremanje novih trenutaka",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Sprema nove fotografije i videozapise prijatelja u galeriju, svaki jednom, dok ih Locket učitava.",
 "Chat peek": "Zavirivanje u razgovor",
-"Read chats without sending read receipts. Moment views are still reported.": "Čitajte razgovore bez slanja potvrda o čitanju. Pregledi trenutaka i dalje se prijavljuju."
+"Read chats without sending read receipts. Moment views are still reported.": "Čitajte razgovore bez slanja potvrda o čitanju. Pregledi trenutaka i dalje se prijavljuju.",
+"Stops moment view reports and chat read receipts.": "Zaustavlja dojave o pregledu trenutaka i potvrde o čitanju razgovora."
 }

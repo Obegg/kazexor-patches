@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "حفظ اللحظات الجديدة تلقائيًا",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "يحفظ صور وفيديوهات الأصدقاء الجديدة في المعرض، مرة واحدة لكل منها، أثناء تحميل Locket لها.",
 "Chat peek": "إلقاء نظرة على الدردشة",
-"Read chats without sending read receipts. Moment views are still reported.": "اقرأ الدردشات دون إرسال إيصالات القراءة. تظل مشاهدات اللحظات تُسجَّل."
+"Read chats without sending read receipts. Moment views are still reported.": "اقرأ الدردشات دون إرسال إيصالات القراءة. تظل مشاهدات اللحظات تُسجَّل.",
+"Stops moment view reports and chat read receipts.": "يوقف تقارير مشاهدة اللحظات وإيصالات قراءة الدردشة."
 }

@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "រក្សាទុកពេលវេលាថ្មីដោយស្វ័យប្រវត្តិ",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "រក្សាទុករូបថត និងវីដេអូថ្មីពីមិត្តភក្តិទៅវិចិត្រសាល ម្តងមួយៗ ពេល Locket ផ្ទុកវា។",
 "Chat peek": "លួចមើលការជជែក",
-"Read chats without sending read receipts. Moment views are still reported.": "អានការជជែកដោយមិនផ្ញើការបញ្ជាក់ថាបានអាន។ ការមើលពេលវេលានៅតែត្រូវបានរាយការណ៍។"
+"Read chats without sending read receipts. Moment views are still reported.": "អានការជជែកដោយមិនផ្ញើការបញ្ជាក់ថាបានអាន។ ការមើលពេលវេលានៅតែត្រូវបានរាយការណ៍។",
+"Stops moment view reports and chat read receipts.": "បញ្ឈប់ការរាយការណ៍ការមើលពេលវេលា និងការបញ្ជាក់ថាបានអានសារ។"
 }

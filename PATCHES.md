@@ -140,7 +140,7 @@
 | **Locket Screen and Notification Privacy** | Restrict screenshots and mark public notifications as private. |
 | **Locket Shorter Shutter Delay** | Skip the optional wait before capture. Focus can be less stable. |
 | **Locket Silent Video Copy** | Save an MP4 copy of a selected video without its audio track. |
-| **Locket Stealth Moment &amp; Chat Ghost** | Suppresses moment view and typing beacons and supports private Only-Me journal posting. |
+| **Locket Stealth Moment &amp; Chat Ghost** | Stops moment view reports and chat read receipts. |
 | **Locket Studio Share Sheet** | Save a JPEG copy and open the Android share sheet. |
 | **Locket Text Size** | Apply the text scale selected in advanced settings. |
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |

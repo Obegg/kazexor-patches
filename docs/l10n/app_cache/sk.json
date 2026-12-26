@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Automaticky ukladať nové momenty",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Ukladá nové fotky a videá priateľov do galérie, každé raz, keď ich Locket načíta.",
 "Chat peek": "Nazretie do chatu",
-"Read chats without sending read receipts. Moment views are still reported.": "Čítajte chaty bez potvrdení o prečítaní. Zobrazenia momentov sa stále hlásia."
+"Read chats without sending read receipts. Moment views are still reported.": "Čítajte chaty bez potvrdení o prečítaní. Zobrazenia momentov sa stále hlásia.",
+"Stops moment view reports and chat read receipts.": "Zastaví hlásenia o zobrazení momentov a potvrdenia o prečítaní chatu."
 }

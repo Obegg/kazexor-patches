@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Automatiškai įrašyti naujas akimirkas",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Naujas draugų nuotraukas ir vaizdo įrašus po kartą įrašo į galeriją, kai Locket juos įkelia.",
 "Chat peek": "Žvilgsnis į pokalbį",
-"Read chats without sending read receipts. Moment views are still reported.": "Skaitykite pokalbius nesiųsdami skaitymo patvirtinimų. Apie akimirkų peržiūras vis tiek pranešama."
+"Read chats without sending read receipts. Moment views are still reported.": "Skaitykite pokalbius nesiųsdami skaitymo patvirtinimų. Apie akimirkų peržiūras vis tiek pranešama.",
+"Stops moment view reports and chat read receipts.": "Sustabdo pranešimus apie akimirkų peržiūras ir pokalbių skaitymo patvirtinimus."
 }

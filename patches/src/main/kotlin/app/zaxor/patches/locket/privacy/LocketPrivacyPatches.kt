@@ -75,7 +75,7 @@ val locketChatPeekPatch = bytecodePatch(
 @Suppress("unused")
 val locketStealthGhostModePatch = bytecodePatch(
     name = "Locket Stealth Moment & Chat Ghost",
-    description = "Suppresses moment view and typing beacons and supports private Only-Me journal posting.",
+    description = "Stops moment view reports and chat read receipts.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)

@@ -5065,5 +5065,6 @@
 "Auto-save new moments": "Salvar novos momentos automaticamente",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Salva na galeria as novas fotos e vídeos dos amigos, uma vez cada, enquanto o Locket os carrega.",
 "Chat peek": "Espiar conversa",
-"Read chats without sending read receipts. Moment views are still reported.": "Leia conversas sem enviar confirmações de leitura. As visualizações de momentos continuam sendo informadas."
+"Read chats without sending read receipts. Moment views are still reported.": "Leia conversas sem enviar confirmações de leitura. As visualizações de momentos continuam sendo informadas.",
+"Stops moment view reports and chat read receipts.": "Interrompe os avisos de visualização de momentos e as confirmações de leitura do chat."
 }

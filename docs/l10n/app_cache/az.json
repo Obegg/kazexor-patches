@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Yeni anları avtomatik saxla",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Dostların yeni foto və videolarını Locket onları yükləyərkən qalereyaya bir dəfə saxlayır.",
 "Chat peek": "Söhbətə gizli baxış",
-"Read chats without sending read receipts. Moment views are still reported.": "Oxundu bildirişi göndərmədən söhbətləri oxuyun. An baxışları yenə bildirilir."
+"Read chats without sending read receipts. Moment views are still reported.": "Oxundu bildirişi göndərmədən söhbətləri oxuyun. An baxışları yenə bildirilir.",
+"Stops moment view reports and chat read receipts.": "An baxışı bildirişlərini və söhbətdə oxundu bildirişlərini dayandırır."
 }

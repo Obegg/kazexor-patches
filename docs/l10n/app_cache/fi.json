@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Tallenna uudet hetket automaattisesti",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Tallentaa ystävien uudet kuvat ja videot galleriaan, kunkin kerran, kun Locket lataa ne.",
 "Chat peek": "Chatin kurkistus",
-"Read chats without sending read receipts. Moment views are still reported.": "Lue keskusteluja lähettämättä lukukuittauksia. Hetkien katselut ilmoitetaan edelleen."
+"Read chats without sending read receipts. Moment views are still reported.": "Lue keskusteluja lähettämättä lukukuittauksia. Hetkien katselut ilmoitetaan edelleen.",
+"Stops moment view reports and chat read receipts.": "Estää hetkien katseluilmoitukset ja keskustelujen lukukuittaukset."
 }

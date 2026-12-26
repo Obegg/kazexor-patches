@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "نئے لمحات خودکار محفوظ کریں",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Locket کے لوڈ کرتے وقت دوستوں کی نئی تصاویر اور ویڈیوز ایک ایک بار گیلری میں محفوظ کرتا ہے۔",
 "Chat peek": "چیٹ کی جھلک",
-"Read chats without sending read receipts. Moment views are still reported.": "پڑھنے کی رسید بھیجے بغیر چیٹس پڑھیں۔ لمحات دیکھنے کی اطلاع پھر بھی جاتی ہے۔"
+"Read chats without sending read receipts. Moment views are still reported.": "پڑھنے کی رسید بھیجے بغیر چیٹس پڑھیں۔ لمحات دیکھنے کی اطلاع پھر بھی جاتی ہے۔",
+"Stops moment view reports and chat read receipts.": "لمحات دیکھنے کی اطلاع اور چیٹ پڑھنے کی رسید روکتا ہے۔"
 }

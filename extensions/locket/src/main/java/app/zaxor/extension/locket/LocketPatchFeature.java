@@ -474,9 +474,9 @@ public enum LocketPatchFeature {
             "lk_kx_ghost_mode",
             Section.PRIVACY_SECURITY,
             "Stealth Moment & Chat Ghost",
-            "Chế độ ẩn thân & đăng chỉ mình tôi",
-            "Suppresses view/typing telemetry in moments and chats and adds private Only-Me journal posting.",
-            "Ẩn trạng thái đã xem/đang nhập và hỗ trợ đăng nhật ký chế độ chỉ mình tôi.",
+            "Chế độ ẩn thân khoảnh khắc & tin nhắn",
+            "Stops moment view reports and chat read receipts.",
+            "Không gửi lượt xem khoảnh khắc và trạng thái đã đọc tin nhắn.",
             false
     ),
     APP_LOCK(

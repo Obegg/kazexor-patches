@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Yangi lahzalarni avtomatik saqlash",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Locket yuklayotganda do‘stlarning yangi foto va videolarini galereyaga bir martadan saqlaydi.",
 "Chat peek": "Suhbatga yashirin qarash",
-"Read chats without sending read receipts. Moment views are still reported.": "O‘qilganlik belgisini yubormasdan suhbatlarni o‘qing. Lahzalarni ko‘rish haqida baribir xabar beriladi."
+"Read chats without sending read receipts. Moment views are still reported.": "O‘qilganlik belgisini yubormasdan suhbatlarni o‘qing. Lahzalarni ko‘rish haqida baribir xabar beriladi.",
+"Stops moment view reports and chat read receipts.": "Lahzalarni ko‘rish haqidagi xabar va suhbat o‘qilganlik belgisini to‘xtatadi."
 }

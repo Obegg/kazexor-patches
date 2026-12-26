@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "အခိုက်အတန့်အသစ်များ အလိုအလျောက်သိမ်းရန်",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Locket က တင်နေစဉ် သူငယ်ချင်းများ၏ ဓာတ်ပုံနှင့် ဗီဒီယိုအသစ်များကို ပြခန်းတွင် တစ်ခုလျှင် တစ်ကြိမ် သိမ်းသည်။",
 "Chat peek": "ချတ်ကို ခိုးကြည့်ခြင်း",
-"Read chats without sending read receipts. Moment views are still reported.": "ဖတ်ပြီးကြောင်း မပို့ဘဲ ချတ်များဖတ်ပါ။ အခိုက်အတန့်ကြည့်ရှုမှုကို ဆက်လက်အကြောင်းကြားသည်။"
+"Read chats without sending read receipts. Moment views are still reported.": "ဖတ်ပြီးကြောင်း မပို့ဘဲ ချတ်များဖတ်ပါ။ အခိုက်အတန့်ကြည့်ရှုမှုကို ဆက်လက်အကြောင်းကြားသည်။",
+"Stops moment view reports and chat read receipts.": "အခိုက်အတန့်ကြည့်ရှုမှု အကြောင်းကြားချက်နှင့် ချတ်ဖတ်ပြီးကြောင်း ပို့ခြင်းကို ရပ်တန့်သည်။"
 }

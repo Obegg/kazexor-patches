@@ -5081,5 +5081,6 @@
 "Auto-save new moments": "Simpan detik baharu secara automatik",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Menyimpan foto dan video baharu rakan ke galeri, sekali setiap satu, semasa Locket memuatkannya.",
 "Chat peek": "Intai sembang",
-"Read chats without sending read receipts. Moment views are still reported.": "Baca sembang tanpa menghantar resit dibaca. Tontonan detik masih dilaporkan."
+"Read chats without sending read receipts. Moment views are still reported.": "Baca sembang tanpa menghantar resit dibaca. Tontonan detik masih dilaporkan.",
+"Stops moment view reports and chat read receipts.": "Menghentikan laporan tontonan detik dan resit dibaca sembang."
 }

@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Awtomatikong i-save ang mga bagong sandali",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Sine-save sa gallery ang mga bagong larawan at video ng mga kaibigan, tig-isang beses, habang nilo-load ng Locket.",
 "Chat peek": "Silip sa chat",
-"Read chats without sending read receipts. Moment views are still reported.": "Basahin ang mga chat nang hindi nagpapadala ng read receipt. Iniuulat pa rin ang panonood ng sandali."
+"Read chats without sending read receipts. Moment views are still reported.": "Basahin ang mga chat nang hindi nagpapadala ng read receipt. Iniuulat pa rin ang panonood ng sandali.",
+"Stops moment view reports and chat read receipts.": "Pinipigilan ang ulat ng panonood ng sandali at read receipt sa chat."
 }

@@ -5069,5 +5069,6 @@
 "Auto-save new moments": "Նոր պահերի ինքնապահպանում",
 "Save new photos and videos from friends to the gallery, once each, while Locket loads them.": "Պահում է ընկերների նոր լուսանկարներն ու տեսանյութերը պատկերասրահում՝ յուրաքանչյուրը մեկ անգամ, երբ Locket-ը բեռնում է դրանք։",
 "Chat peek": "Չաթի գաղտնի դիտում",
-"Read chats without sending read receipts. Moment views are still reported.": "Կարդացեք չաթերը առանց ընթերցման հաստատման։ Պահերի դիտումները դեռ ուղարկվում են։"
+"Read chats without sending read receipts. Moment views are still reported.": "Կարդացեք չաթերը առանց ընթերցման հաստատման։ Պահերի դիտումները դեռ ուղարկվում են։",
+"Stops moment view reports and chat read receipts.": "Դադարեցնում է պահերի դիտման և չաթի ընթերցման մասին ծանուցումները։"
 }
