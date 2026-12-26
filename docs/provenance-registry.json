@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 6,
-    "totalPatches": 312,
+    "totalPatches": 314,
     "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -177,7 +177,7 @@
       "appName": "Messenger",
       "packageName": "com.facebook.orca",
       "targetVersion": "591.1.0.72.94",
-      "patchCount": 60,
+      "patchCount": 62,
       "classification": "VERIFIED_ORIGINAL",
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
@@ -8740,7 +8740,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 371,
+        "line": 373,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Allow Screenshots\",",
         "originalLine": 371
@@ -8748,7 +8748,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 378,
+          "line": 380,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 378
@@ -8806,7 +8806,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 558,
+        "line": 560,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Auto Reply\",",
         "originalLine": 558
@@ -8814,7 +8814,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -8828,7 +8828,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 404,
+        "line": 406,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Block Screenshot Detection\",",
         "originalLine": 404
@@ -8836,7 +8836,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 411,
+          "line": 413,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 411
@@ -8872,7 +8872,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 423,
+        "line": 425,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Block Update Prompts\",",
         "originalLine": 423
@@ -8880,7 +8880,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 430,
+          "line": 432,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 430
@@ -8894,7 +8894,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 582,
+        "line": 584,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Blur Behind Menus\",",
         "originalLine": 582
@@ -8902,7 +8902,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 589,
+          "line": 591,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 589
@@ -8916,7 +8916,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 564,
+        "line": 566,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Custom Message Sound\",",
         "originalLine": 564
@@ -8924,7 +8924,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -8982,7 +8982,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 437,
+        "line": 439,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Full Quality Photos\",",
         "originalLine": 437
@@ -8990,7 +8990,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 444,
+          "line": 446,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 444
@@ -9312,7 +9312,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 576,
+        "line": 578,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Hide Messages by Word\",",
         "originalLine": 576
@@ -9320,7 +9320,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -9576,7 +9576,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 285,
+        "line": 287,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Hold Stories\",",
         "originalLine": 285
@@ -9584,7 +9584,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 292,
+          "line": 294,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 292
@@ -9598,7 +9598,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 540,
+        "line": 542,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Keep a Message Log\",",
         "originalLine": 540
@@ -9606,7 +9606,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -9620,7 +9620,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 603,
+        "line": 605,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Limit Installed App List\",",
         "originalLine": 603
@@ -9628,7 +9628,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 610,
+          "line": 612,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 610
@@ -9642,7 +9642,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 552,
+        "line": 554,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Open Chat List From Notifications\",",
         "originalLine": 552
@@ -9650,7 +9650,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -9664,7 +9664,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 473,
+        "line": 475,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Open Links Externally\",",
         "originalLine": 473
@@ -9672,7 +9672,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 480,
+          "line": 482,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 480
@@ -9708,7 +9708,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 546,
+        "line": 548,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Quiet Mode\",",
         "originalLine": 546
@@ -9716,7 +9716,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -9796,7 +9796,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 453,
+        "line": 455,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "name = \"Messenger Save Played Voice Messages\",",
         "originalLine": 453
@@ -9804,7 +9804,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 460,
+          "line": 462,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute {",
           "originalLine": 460
@@ -9884,7 +9884,7 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-        "line": 570,
+        "line": 572,
         "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
         "anchor": "\"Messenger Silence Group Chats\",",
         "originalLine": 570
@@ -9892,7 +9892,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerFeaturePatches.kt",
-          "line": 536,
+          "line": 538,
           "commit": "4c4d2c09bc41161cf3cd2c81c3a4ef1926eb1ccd",
           "anchor": "execute { enableAtStartup(enable, NOTIFICATIONS) }",
           "originalLine": 536
@@ -10158,6 +10158,50 @@
           "originalLine": 88
         }
       ]
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Lock Chats",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerChatPatches.kt",
+        "line": 118,
+        "commit": "2e511ecd12611c70b426f0ac311afcccbf849c48",
+        "anchor": "name = \"Messenger Lock Chats\",",
+        "originalLine": 118
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerChatPatches.kt",
+          "line": 125,
+          "commit": "2e511ecd12611c70b426f0ac311afcccbf849c48",
+          "anchor": "execute {",
+          "originalLine": 125
+        }
+      ],
+      "scope": "Ask for the screen lock before showing chats you locked from Messenger Patches. Their notifications still show the message."
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "name": "Messenger Show Unsent Messages",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerChatPatches.kt",
+        "line": 42,
+        "commit": "2e511ecd12611c70b426f0ac311afcccbf849c48",
+        "anchor": "name = \"Messenger Show Unsent Messages\",",
+        "originalLine": 42
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerChatPatches.kt",
+          "line": 49,
+          "commit": "2e511ecd12611c70b426f0ac311afcccbf849c48",
+          "anchor": "execute {",
+          "originalLine": 49
+        }
+      ],
+      "scope": "Keep the text of messages shown in a chat, and show it again if the sender unsends it. Only text seen on screen before the unsend is kept, unencrypted in app-private storage."
     }
   ]
 }

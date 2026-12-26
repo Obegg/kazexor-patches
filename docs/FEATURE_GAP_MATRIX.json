@@ -5,7 +5,7 @@
   "repositories_probed": 400,
   "active_external_providers": 21,
   "portfolio_apps_count": 6,
-  "total_live_kazexor_patches": 275,
+  "total_live_kazexor_patches": 277,
   "total_unique_external_candidates": 269,
   "global_status_counts": {
     "EXCLUDED": 105,
@@ -5355,7 +5355,7 @@
       "target_version": "591.1.0.72.94",
       "target_version_code": 348119500,
       "apk_sha256": "c86fbb8f11d259b5236fa6d823a28c922e5f185431f1bb251375fb883155b84f",
-      "our_patch_count": 60,
+      "our_patch_count": 62,
       "external_providers_count": 0,
       "external_providers": [],
       "candidates": []

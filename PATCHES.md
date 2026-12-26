@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.7** (`dev`) · **312 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.7** (`dev`) · **314 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -205,6 +205,7 @@
 | **Messenger Hold Stories** | Stay on a story when it finishes instead of moving on. Taps and swipes still move. |
 | **Messenger Keep a Message Log** | Save the text of notified messages on this phone, so it stays readable after an unsend. Only messages that raised a notification are kept. Stored unencrypted in app-private storage. |
 | **Messenger Limit Installed App List** | Answer the app's installed-package queries with system and Meta apps only. |
+| **Messenger Lock Chats** | Ask for the screen lock before showing chats you locked from Messenger Patches. Their notifications still show the message. |
 | **Messenger Open Chat List From Notifications** | Tapping a message notification opens the chat list instead of the chat. |
 | **Messenger Open Links Externally** | Open web links in your default browser, without the redirect wrapper and tracking parameters. |
 | **Messenger Plain Search Bar** | Replace the chat list search bar hint "Ask Meta AI or search" with the app's default search hint. The bar still opens search, and Meta AI answers inside search results are not removed. |
@@ -216,6 +217,7 @@
 | **Messenger Save Viewed Stories** | Download the photo or video of each story you view to Pictures/Messenger stories. |
 | **Messenger Separate Install** | Experimental separate package for a merged APK. Cross-app sign-in, sharing and notifications may be unavailable. |
 | **Messenger Settings Screen** | Adds a second launcher icon, Messenger Patches, with switches for the hide and privacy tweaks so they can be turned on and off without re-patching. |
+| **Messenger Show Unsent Messages** | Keep the text of messages shown in a chat, and show it again if the sender unsends it. Only text seen on screen before the unsend is kept, unencrypted in app-private storage. |
 | **Messenger Silence Group Chats** | Post group chat notifications on a silent channel. |
 | **Messenger Spoof Version** | Change the version name and code shown to the system and to the server. A higher code blocks later stock updates.<br><sub>Options: Version name, Version code</sub> |
 | **Messenger Stop Device ID Sharing** | Disable the provider and receiver that exchange a family device ID with other Meta apps. Signing in from those apps may need a password again. |

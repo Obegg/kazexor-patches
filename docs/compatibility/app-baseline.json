@@ -5,7 +5,7 @@
   "catalogVersion": "1.161.0",
   "summary": {
     "totalApps": 6,
-    "totalPatches": 292,
+    "totalPatches": 294,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 6,
     "deviceVerifiedApps": 0,
@@ -212,7 +212,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 60,
+        "patchCount": 62,
         "declaredStableVersions": [],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt"
       },

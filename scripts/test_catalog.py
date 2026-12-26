@@ -53,7 +53,7 @@ class CatalogTests(unittest.TestCase):
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 67, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 15,
-                    'com.facebook.orca': 60}
+                    'com.facebook.orca': 62}
         names = set()
         counts = {}
         preview_contract = load_zalo_preview_verifier()
@@ -238,7 +238,7 @@ class CatalogTests(unittest.TestCase):
         registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
         messenger = {(p["packageName"], p["name"]) for p in registry["patches"]
                      if p["packageName"] == "com.facebook.orca" and p["classification"] == "ORIGINAL"}
-        self.assertEqual(len(messenger), 60)
+        self.assertEqual(len(messenger), 62)
         self.assertEqual(allowed | restored | research | capcut | locket_additions | zalo_ui | messenger,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:

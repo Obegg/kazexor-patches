@@ -7787,6 +7787,33 @@
       "options": []
     },
     {
+      "name": "Messenger Lock Chats",
+      "description": "Ask for the screen lock before showing chats you locked from Messenger Patches. Their notifications still show the message.",
+      "default": false,
+      "category": "Messenger · Chat",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Messenger Open Chat List From Notifications",
       "description": "Tapping a message notification opens the chat list instead of the chat.",
       "default": false,
@@ -8061,6 +8088,33 @@
       "description": "Adds a second launcher icon, Messenger Patches, with switches for the hide and privacy tweaks so they can be turned on and off without re-patching.",
       "default": false,
       "category": "Messenger · Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.facebook.orca",
+          "name": "Messenger",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#0084FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "591.1.0.72.94",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Messenger Show Unsent Messages",
+      "description": "Keep the text of messages shown in a chat, and show it again if the sender unsends it. Only text seen on screen before the unsend is kept, unencrypted in app-private storage.",
+      "default": false,
+      "category": "Messenger · Chat",
       "compatiblePackages": [
         {
           "packageName": "com.facebook.orca",
