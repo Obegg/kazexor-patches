@@ -1,3 +1,14 @@
+## [1.165.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.11...v1.165.0-dev.12) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** report failed sends and allow still Motion Photo imports ([24dd152](https://github.com/k4z3x0r/kazexor-patches/commit/24dd1527abf0f32a3fcc9e5d5539446d6c54f667))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.12/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.12/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.12/NOTICE)
+
 ## [1.165.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.10...v1.165.0-dev.11) (2026-12-27)
 
 ### ✨ New Features
