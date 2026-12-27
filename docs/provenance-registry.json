@@ -10145,17 +10145,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketGalleryVideoPatch.kt",
         "line": 131,
-        "commit": "921910e5497f0b8c1111d9d88f95fe51d3ef6e6f",
+        "commit": "0a36811299ba5019cc5053263b2efbd4519f8a31",
         "anchor": "name = \"Locket Gallery Video Upload\",",
-        "originalLine": "name = \"Locket Gallery Video Upload\","
+        "originalLine": 131
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketGalleryVideo.java",
           "line": 88,
-          "commit": "921910e5497f0b8c1111d9d88f95fe51d3ef6e6f",
+          "commit": "0a36811299ba5019cc5053263b2efbd4519f8a31",
           "anchor": "public static InputStream openPicked(ContentResolver resolver, Uri uri) throws FileNotFoundException {",
-          "originalLine": "public static InputStream openPicked(ContentResolver resolver, Uri uri) throws FileNotFoundException {"
+          "originalLine": 88
         }
       ]
     }
