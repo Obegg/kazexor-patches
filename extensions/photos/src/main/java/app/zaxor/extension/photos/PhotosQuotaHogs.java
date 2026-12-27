@@ -49,7 +49,10 @@ public final class PhotosQuotaHogs {
         String name = columns.contains("filename") ? "MAX(filename)" : "NULL";
         StringBuilder sql = new StringBuilder("SELECT ").append(name)
                 .append(", MAX(quota_charged_bytes), MAX(type), MAX(capture_timestamp), ")
-                .append(columns.contains("media_key") ? "MAX(media_key)" : "NULL").append(" FROM remote_media ")
+                // media_key can be a "local:" placeholder, so prefer the cloud key when the library has it.
+                .append(columns.contains("remote_media_key") ? "MAX(remote_media_key)"
+                        : columns.contains("media_key") ? "MAX(media_key)" : "NULL")
+                .append(" FROM remote_media ")
                 .append("WHERE quota_charged_bytes > 0");
         if (columns.contains("state")) sql.append(" AND state = 0");
         if (columns.contains("trash_timestamp")) sql.append(" AND IFNULL(trash_timestamp, 0) = 0");

@@ -53,6 +53,9 @@ public class PhotosQuotaHogsTest {
         assertNull(PhotosQuotaHogs.itemUrl("a&b=c"));
         Set<String> columns = new HashSet<>(Arrays.asList("dedup_key", "quota_charged_bytes", "media_key"));
         assertTrue(PhotosQuotaHogs.listSql(columns).contains("MAX(media_key)"));
+        // In real libraries media_key is a "local:" placeholder; the cloud key is remote_media_key.
+        columns.add("remote_media_key");
+        assertTrue(PhotosQuotaHogs.listSql(columns).contains("MAX(remote_media_key)"));
     }
 
     @Test
