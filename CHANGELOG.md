@@ -1,3 +1,24 @@
+## [1.165.0-dev.18](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.17...v1.165.0-dev.18) (2026-12-27)
+
+### ✨ New Features
+
+* **zalo:** notify about new friend requests ([e47b705](https://github.com/k4z3x0r/kazexor-patches/commit/e47b705e18423b73913db33ddc91cce3a1d12fcd))
+* **zalo:** send any point from the OSM map as a chat location ([455fe90](https://github.com/k4z3x0r/kazexor-patches/commit/455fe9091bab375e7e4f9cc64cb6e377111ab653))
+
+### 🐛 Bug Fixes
+
+* **zalo:** hook the location picker safely and refresh source anchors ([1cf094e](https://github.com/k4z3x0r/kazexor-patches/commit/1cf094e527219ff0ff7d1627600ef06046316cdc))
+
+
+### Tiếng Việt
+
+* **zalo:** Báo lên thanh thông báo khi có người gửi lời mời kết bạn (bật trong cài đặt)
+* **zalo:** Gửi vị trí bất kỳ: chọn điểm trên bản đồ OSM rồi bấm Gửi trong chat
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.18/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.18/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.18/NOTICE)
+
 ## [1.165.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.16...v1.165.0-dev.17) (2026-12-27)
 
 ### ✨ New Features
