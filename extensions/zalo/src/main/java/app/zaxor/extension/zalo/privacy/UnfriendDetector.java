@@ -9,7 +9,9 @@ import android.app.Application;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -26,10 +28,12 @@ import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
@@ -50,6 +54,7 @@ public final class UnfriendDetector {
     private static final String TAG = "UnfriendDetector";
     private static final String STORE = "zaxor_unfriend";
     private static final String CHANNEL = "zaxor_unfriend";
+    private static final String REQUEST_CHANNEL = "zaxor_friend_request";
     private static final long INTERVAL_MS = 60 * 1000L;
     /** A suspicious drop counts once it still reads the same this much later. */
     private static final long CONFIRM_MS = 60 * 1000L;
@@ -63,22 +68,33 @@ public final class UnfriendDetector {
         return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.UNFRIEND_ALERT, false);
     }
 
+    public static boolean isRequestAlertEnabled(Context context) {
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.FRIEND_REQUEST_ALERT, false);
+    }
+
     public static void register(Application application) {
         // Zalo stays on one activity for a long time, so lifecycle callbacks alone miss removals.
         // shortcut: only while Zalo's process is alive; a killed process needs a hook on Zalo's sync events.
         WORKER.scheduleWithFixedDelay(() -> {
             if (isEnabled(application)) check(application);
+            if (isRequestAlertEnabled(application)) checkRequests(application);
         }, INTERVAL_MS, INTERVAL_MS, TimeUnit.MILLISECONDS);
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityResumed(Activity activity) { maybeCheck(activity); }
             private void maybeCheck(Activity activity) {
                 long now = SystemClock.elapsedRealtime();
                 if (lastCheckMs != 0 && now - lastCheckMs < INTERVAL_MS) return;
-                if (!isEnabled(activity)) return;
+                boolean friends = isEnabled(activity);
+                boolean requests = isRequestAlertEnabled(activity);
+                if (!friends && !requests) return;
                 lastCheckMs = now;
                 Context app = activity.getApplicationContext();
                 // A failed read (account not loaded yet, say) retries on the next resume.
-                WORKER.execute(() -> { if (check(app) != null) lastCheckMs = 0; });
+                WORKER.execute(() -> {
+                    String friendError = friends ? check(app) : null;
+                    String requestError = requests ? checkRequests(app) : null;
+                    if (friendError != null || requestError != null) lastCheckMs = 0;
+                });
             }
             @Override public void onActivityCreated(Activity activity, Bundle state) { }
             @Override public void onActivityStarted(Activity activity) { }
@@ -220,17 +236,87 @@ public final class UnfriendDetector {
         return null;
     }
 
+    /** Notifies about friend requests Zalo has stored since the last reading; call off the main thread. */
+    public static synchronized String checkRequests(Context context) {
+        try {
+            String account = ZaloEnv.currentAccount(Patch.BUG_LOG);
+            if (account == null || account.isEmpty()) return "no account";
+            Map<String, String> requests = new LinkedHashMap<>();
+            try (Cursor rows = database().rawQuery("select uid, profile from friend_request_list_table", null)) {
+                while (rows.moveToNext()) {
+                    String uid = rows.getString(0);
+                    if (uid != null) requests.put(uid, requestName(rows.getString(1), uid));
+                }
+            }
+            if (!account.equals(ZaloEnv.currentAccount(Patch.BUG_LOG))) return "account changed";
+            List<String> added = newRequests(context, account, requests);
+            if (!added.isEmpty()) notifyRequests(context, added);
+            return null;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.BUG_LOG, TAG, "friend request check failed", failure);
+            return failure.getClass().getSimpleName();
+        }
+    }
+
+    private static String requestName(String profile, String uid) {
+        try {
+            String name = new JSONObject(profile == null ? "{}" : profile).optString("dpn");
+            return name.isEmpty() ? uid : name;
+        } catch (JSONException malformed) {
+            return uid;
+        }
+    }
+
+    /** Names not seen before for this account. The first reading only records what is already there. */
+    static List<String> newRequests(Context context, String account, Map<String, String> current) {
+        SharedPreferences store = context.getSharedPreferences(STORE, Context.MODE_PRIVATE);
+        Set<String> saved = store.getStringSet("req_" + account, null);
+        Set<String> seen = saved == null ? new HashSet<>() : new HashSet<>(saved);
+        List<String> names = new ArrayList<>();
+        for (Map.Entry<String, String> entry : current.entrySet()) {
+            if (seen.add(entry.getKey()) && saved != null) names.add(entry.getValue());
+        }
+        // Keep past ids across Zalo's reloads of the table, but not without bound.
+        if (seen.size() > 1000) seen = new HashSet<>(current.keySet());
+        store.edit().putStringSet("req_" + account, seen).apply();
+        return names;
+    }
+
+    private static void notifyRequests(Context context, List<String> names) {
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) return;
+        boolean vi = ZaloEnv.isVietnamese(Patch.BUG_LOG, context);
+        manager.createNotificationChannel(new NotificationChannel(REQUEST_CHANNEL,
+            vi ? "Lời mời kết bạn" : "Friend requests", NotificationManager.IMPORTANCE_HIGH));
+        String body = String.join(", ", names);
+        Notification.Builder builder = new Notification.Builder(context, REQUEST_CHANNEL)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(vi ? "Lời mời kết bạn mới" : "New friend request")
+            .setContentText(body)
+            .setStyle(new Notification.BigTextStyle().bigText(body))
+            .setAutoCancel(true);
+        Intent open = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        if (open != null) {
+            builder.setContentIntent(PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE));
+        }
+        manager.notify(REQUEST_CHANNEL.hashCode(), builder.build());
+    }
+
+    private static SQLiteDatabase database() throws ReflectiveOperationException {
+        Method getter = helperGetter(ZaloReflectCache::findClass);
+        Object helper = getter == null ? null : getter.invoke(null);
+        if (!(helper instanceof SQLiteOpenHelper)) {
+            throw new ReflectiveOperationException("database helper missing for this Zalo version");
+        }
+        return ((SQLiteOpenHelper) helper).getReadableDatabase();
+    }
+
     /**
      * Reads through Zalo's own helper: a second connection to the same file fails with
      * SQLITE_IOERR. Never close this database, Zalo owns it.
      */
     private static Map<String, String> readFriends(String account) throws ReflectiveOperationException {
-            Method getter = helperGetter(ZaloReflectCache::findClass);
-            Object helper = getter == null ? null : getter.invoke(null);
-            if (!(helper instanceof SQLiteOpenHelper)) {
-                throw new ReflectiveOperationException("database helper missing for this Zalo version");
-            }
-            SQLiteDatabase database = ((SQLiteOpenHelper) helper).getReadableDatabase();
+            SQLiteDatabase database = database();
             List<String> tables = new ArrayList<>();
             try (Cursor names = database.rawQuery(
                     "select name from sqlite_master where type='table' and name like 'contact_profile_friend_%'", null)) {

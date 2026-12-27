@@ -975,6 +975,18 @@ public final class ZaxorSettingsPage {
             });
             SettingsSearch.tagKeywords(historyRow, "unfriend history lich su xoa ket ban");
             friendGroup.addView(historyRow);
+            String requestLabel = vietnamese ? "Thông báo lời mời kết bạn" : "Friend request alerts";
+            View requestRow = ZaloUi.toggleRow(friendGroup, context, requestLabel, "info",
+                app.zaxor.extension.zalo.privacy.UnfriendDetector.isRequestAlertEnabled(context), darkMode,
+                (button, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.FRIEND_REQUEST_ALERT, checked).apply();
+                    Context appContext = context.getApplicationContext();
+                    if (checked) SETTINGS_BG.execute(() -> app.zaxor.extension.zalo.privacy.UnfriendDetector.checkRequests(appContext));
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(requestRow), requestLabel, vietnamese
+                ? "Báo lên thanh thông báo khi có người gửi lời mời, kiểm tra mỗi phút lúc Zalo đang chạy"
+                : "Posts a notification for a new request, checked every minute while Zalo runs", darkMode);
+            SettingsSearch.tagKeywords(requestRow, "friend request loi moi ket ban thong bao");
         }
         if ((features3 & FEATURE3_RECALLED_MESSAGE_VAULT) != 0) {
             LinearLayout recallGroup = ZaloUi.linkedRows(list, context, darkMode);

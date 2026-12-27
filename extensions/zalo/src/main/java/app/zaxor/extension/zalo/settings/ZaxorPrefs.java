@@ -422,6 +422,7 @@ public final class ZaxorPrefs {
     public static final String OSM_LOCATION_PICKER = "osm_location_picker";
     /** Notify when a friend leaves the local friend list. */
     public static final String UNFRIEND_ALERT = "unfriend_alert";
+    public static final String FRIEND_REQUEST_ALERT = "friend_request_alert";
     /** Chat voice note playback speed in percent (100, 125, 150, 200); default 100. */
     public static final String VOICE_PLAYBACK_SPEED_PCT = "voice_playback_speed_pct";
     /** Enable Local Message Bookmarks in message menu & Chat Info; default on. */
