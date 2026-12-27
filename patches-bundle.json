@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T03:29:03",
-  "description": "## [1.165.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.8...v1.165.0-dev.9) (2026-12-27)\n\n### ✨ New Features\n\n* **locket:** add private upload switch for self-only sends ([dfa801c](https://github.com/k4z3x0r/kazexor-patches/commit/dfa801c7dd7d0a3d834af1627b1e2da55e027423))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.9/patches-1.165.0-dev.9.mpp",
+  "created_at": "2026-12-27T03:56:45",
+  "description": "## [1.165.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.9...v1.165.0-dev.10) (2026-12-27)\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.10/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.10/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.10/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.10/patches-1.165.0-dev.10.mpp",
   "signature_download_url": "",
-  "version": "1.165.0-dev.9"
+  "version": "1.165.0-dev.10"
 }
