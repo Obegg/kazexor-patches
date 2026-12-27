@@ -7,10 +7,14 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
+import com.android.tools.smali.dexlib2.Opcode
 
+private const val LOCATION_PICKER_VIEW = "Lcom/zing/zalo/ui/picker/location/LocationPickerView;"
+private const val OSM_PICKER = "Lapp/zaxor/extension/zalo/backup/OsmLocationPicker;"
 private const val DEFAULT_FEEDBACK_ENDPOINT = "https://zaxor-feedback.k4z3x0r.workers.dev/v1/report"
 
 @Suppress("unused")
@@ -47,6 +51,14 @@ val bugLogPatch = patch(
         registerTouched(PatchId.BUG_LOG, attach)
 
         attachZaxorSettings("attachBugLog")
+
+        // The OSM map's Send button delivers through this screen. Optional: without it only Copy link shows.
+        mutableClassDefByOrNull(LOCATION_PICKER_VIEW)?.methods
+            ?.single { it.name == "<init>" && it.parameterTypes.isEmpty() }
+            ?.let { init ->
+                val end = init.implementation!!.instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID }
+                init.addInstructions(end, "invoke-static/range {p0 .. p0}, $OSM_PICKER->onPickerCreated(Ljava/lang/Object;)V")
+            }
 
         val customEndpoint = feedbackEndpoint?.trim().orEmpty()
         if (customEndpoint.isNotEmpty() && customEndpoint != DEFAULT_FEEDBACK_ENDPOINT) {

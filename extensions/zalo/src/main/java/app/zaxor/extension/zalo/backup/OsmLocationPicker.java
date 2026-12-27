@@ -13,6 +13,7 @@ import android.location.Location;
 import android.location.LocationManager;
 import android.view.Gravity;
 import android.view.View;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebView;
 import android.widget.Button;
@@ -22,6 +23,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.Locale;
 
 import app.zaxor.extension.zalo.buglog.Patch;
@@ -29,13 +34,72 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 
 /**
- * OpenStreetMap picker for the share-location screen. Needs no Google Maps key. It copies a link
- * and never sends anything; only map tile requests leave the device.
+ * OpenStreetMap picker for the share-location screen. Needs no Google Maps key. The chosen point is
+ * sent only when the user taps Send, through Zalo's own picker, or copied as a link.
  */
 public final class OsmLocationPicker {
     private static final String TAG = "zaxor_osm_button";
 
+    private static volatile WeakReference<Object> zaloPicker = new WeakReference<>(null);
+
     private OsmLocationPicker() {}
+
+    /** Patch hook: Zalo's {@code LocationPickerView} was just constructed. */
+    public static void onPickerCreated(Object picker) {
+        zaloPicker = new WeakReference<>(picker);
+    }
+
+    /**
+     * Sends {@code point} the way tapping a nearby place does: the picker's {@code (place)V} method,
+     * which hands it to the chat. Null when this screen has no chat listening or Zalo changed shape.
+     */
+    static Runnable sender(Object picker, double[] point, String name) {
+        if (picker == null) return null;
+        try {
+            for (Method method : picker.getClass().getDeclaredMethods()) {
+                if (method.getReturnType() != void.class || method.getParameterTypes().length != 1) continue;
+                Class<?> place = method.getParameterTypes()[0];
+                Constructor<?> create;
+                try {
+                    // longitude, latitude, id, name, address, place id
+                    create = place.getDeclaredConstructor(double.class, double.class,
+                        String.class, String.class, String.class, String.class);
+                } catch (NoSuchMethodException other) {
+                    continue;
+                }
+                if (!hasListener(picker, place)) return null;
+                create.setAccessible(true);
+                method.setAccessible(true);
+                // Zalo's own id for "my current location".
+                Object chosen = create.newInstance(point[1], point[0], "vitrihientai", name,
+                    String.format(Locale.US, "%.6f, %.6f", point[0], point[1]), "");
+                return () -> {
+                    try {
+                        method.invoke(picker, chosen);
+                    } catch (ReflectiveOperationException | RuntimeException failure) {
+                        ZaxorLog.swallowedOnce(Patch.GOOGLE_MAPS_VIA_MICROG, "OsmPicker", "send failed", failure);
+                    }
+                };
+            }
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.GOOGLE_MAPS_VIA_MICROG, "OsmPicker", "send unavailable", failure);
+        }
+        return null;
+    }
+
+    private static boolean hasListener(Object picker, Class<?> place) throws IllegalAccessException {
+        for (Field field : picker.getClass().getDeclaredFields()) {
+            if (!field.getType().isInterface()) continue;
+            for (Method method : field.getType().getMethods()) {
+                Class<?>[] parameters = method.getParameterTypes();
+                if (parameters.length == 5 && parameters[0] == place) {
+                    field.setAccessible(true);
+                    return field.get(picker) != null;
+                }
+            }
+        }
+        return false;
+    }
 
     public static void attach(ViewGroup map) {
         if (map.findViewWithTag(TAG) != null || !(map instanceof FrameLayout)) return;
@@ -113,6 +177,10 @@ public final class OsmLocationPicker {
             root.addView(web, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
             LinearLayout actions = new LinearLayout(context);
             Button go = action(context, actions, vi ? "Tới toạ độ" : "Go");
+            Button send = action(context, actions, vi ? "Gửi" : "Send");
+            String placeName = vi ? "Vị trí đã chọn" : "Chosen location";
+            Object picker = zaloPicker.get();
+            if (sender(picker, center, placeName) == null) send.setVisibility(View.GONE);
             Button copy = action(context, actions, vi ? "Chép link" : "Copy link");
             Button close = action(context, actions, vi ? "Đóng" : "Close");
             root.addView(actions);
@@ -124,6 +192,17 @@ public final class OsmLocationPicker {
                     web.evaluateJavascript(String.format(Locale.US, "go(%f,%f)", point[0], point[1]), null);
                 }
             });
+            send.setOnClickListener(v -> web.evaluateJavascript("at()", value -> {
+                double[] point = parse(value == null ? null : value.replace("\"", ""));
+                Runnable deliver = point == null ? null : sender(picker, point, placeName);
+                if (deliver == null) {
+                    Toast.makeText(context, vi ? "Không gửi được. Hãy chép link" : "Could not send. Copy the link instead",
+                        Toast.LENGTH_LONG).show();
+                    return;
+                }
+                dialog.dismiss();
+                deliver.run();
+            }));
             copy.setOnClickListener(v -> web.evaluateJavascript("at()", value -> {
                 double[] point = parse(value == null ? null : value.replace("\"", ""));
                 ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
