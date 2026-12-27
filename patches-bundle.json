@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T02:40:11",
-  "description": "## [1.165.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.7...v1.165.0-dev.8) (2026-12-27)\n\n### ✨ New Features\n\n* **messenger:** show unsent message text and lock chats ([c25a732](https://github.com/k4z3x0r/kazexor-patches/commit/c25a732ce46500c3901a2ed6cec29da5bc1358d6))\n\n### 🐛 Bug Fixes\n\n* **messenger:** refuse row getters that overwrite their parameters ([2e511ec](https://github.com/k4z3x0r/kazexor-patches/commit/2e511ecd12611c70b426f0ac311afcccbf849c48))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.8/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.8/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.8/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.8/patches-1.165.0-dev.8.mpp",
+  "created_at": "2026-12-27T03:29:03",
+  "description": "## [1.165.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.8...v1.165.0-dev.9) (2026-12-27)\n\n### ✨ New Features\n\n* **locket:** add private upload switch for self-only sends ([dfa801c](https://github.com/k4z3x0r/kazexor-patches/commit/dfa801c7dd7d0a3d834af1627b1e2da55e027423))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.9/patches-1.165.0-dev.9.mpp",
   "signature_download_url": "",
-  "version": "1.165.0-dev.8"
+  "version": "1.165.0-dev.9"
 }
