@@ -1,3 +1,18 @@
+## [1.165.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.15...v1.165.0-dev.16) (2026-12-27)
+
+### ✨ New Features
+
+* **tooling:** audit release metadata and verify Morphe host hook coverage ([8beb267](https://github.com/k4z3x0r/kazexor-patches/commit/8beb2679a642028a4ffa70db4e41c0cf7518da3c))
+
+### 🐛 Bug Fixes
+
+* **zalo:** resolve r1 call and chat hooks structurally, unify Aurora and select MicroG at runtime ([671b5ae](https://github.com/k4z3x0r/kazexor-patches/commit/671b5ae63e9697866bd7ac0de701d8cc49cd2238))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.16/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.16/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.16/NOTICE)
+
 ## [1.165.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.14...v1.165.0-dev.15) (2026-12-27)
 
 ### ✨ New Features
