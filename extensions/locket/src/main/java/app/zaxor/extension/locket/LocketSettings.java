@@ -105,6 +105,7 @@ public final class LocketSettings {
             case LONG_CAPTIONS:
             case GHOST_MODE:
             case HISTORY_SOUND:
+            case PRIVATE_UPLOAD:
             case VOLUME_ZOOM:
             case WIDGET_BATTERY:
             case WIDGET_IMAGE_STYLE:

@@ -7,6 +7,7 @@
 
 package app.zaxor.patches.locket.privacy
 
+import app.zaxor.patches.locket.shared.installPrivateUploadHook
 import app.zaxor.patches.locket.shared.installReadReceiptHooks
 import app.zaxor.patches.locket.shared.installViewReceiptHook
 import app.morphe.patcher.patch.AppTarget
@@ -169,5 +170,20 @@ val locketContactMaskPatch = bytecodePatch(
     execute {
         installLocketContactMask()
         markLocketFeatureApplied(LocketFeatureId.CONTACT_MASK)
+    }
+}
+
+@Suppress("unused")
+val locketPrivateUploadPatch = bytecodePatch(
+    name = "Locket Private Upload",
+    description = "While on, new photos and videos are sent only to you, even when friends are selected.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_PRIVACY)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.PRIVATE_UPLOAD)
+        installPrivateUploadHook()
     }
 }

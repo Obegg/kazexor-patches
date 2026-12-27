@@ -45,16 +45,16 @@ public class LocketIndependentExtensionTest {
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
-        assertEquals(67, LocketSettings.appliedCount());
+        assertEquals(68, LocketSettings.appliedCount());
         assertFalse(LocketSettings.isActiveById("lk_kx_screenshot_pii"));
         assertFalse(LocketSettings.isActiveById("lk_kx_torch_mic"));
         assertTrue(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
-        assertEquals(60, LocketSettings.liveControlCount());
-        assertEquals(60, LocketSettings.activeCount());
+        assertEquals(61, LocketSettings.liveControlCount());
+        assertEquals(61, LocketSettings.activeCount());
         LocketSettings.setMasterPaused(true);
         assertTrue(LocketSettings.isActive(LocketPatchFeature.APP_LOCK));
         assertEquals(1, LocketSettings.activeCount());
-        assertEquals(60, LocketSettings.liveControlCount());
+        assertEquals(61, LocketSettings.liveControlCount());
     }
 
     @Test
@@ -75,6 +75,22 @@ public class LocketIndependentExtensionTest {
         assertEquals(combined - 1, LocketStudioSheets.captionItems(true, "12:34:56").length);
         LocketSettings.setMasterPaused(true);
         assertEquals(0, LocketStudioSheets.captionItems(true, "12:34:56").length);
+    }
+
+    @Test
+    public void privateUploadOnlyRewritesTheSendWhileOn() {
+        java.util.List<String> friends = java.util.Arrays.asList("a");
+        Object group = new Object();
+        LocketSettings.markApplied(LocketPatchFeature.PRIVATE_UPLOAD.id);
+        assertFalse(LocketHooks.privateUploadSelfOnly(false));
+        assertTrue(LocketHooks.privateUploadAllSelected(true));
+        assertEquals(friends, LocketHooks.privateUploadRecipients(friends));
+        assertEquals(group, LocketHooks.privateUploadGroup(group));
+        LocketSettings.setEnabled(LocketPatchFeature.PRIVATE_UPLOAD, true);
+        assertTrue(LocketHooks.privateUploadSelfOnly(false));
+        assertFalse(LocketHooks.privateUploadAllSelected(true));
+        assertTrue(LocketHooks.privateUploadRecipients(friends).isEmpty());
+        assertEquals(null, LocketHooks.privateUploadGroup(group));
     }
 
     @Test
@@ -115,7 +131,7 @@ public class LocketIndependentExtensionTest {
 
     @Test
     public void featureIdsAndLocalizedStringsArePresent() {
-        assertEquals(67, LocketPatchFeature.values().length);
+        assertEquals(68, LocketPatchFeature.values().length);
         for (LocketPatchFeature f : LocketPatchFeature.values()) {
             assertTrue(f.id.startsWith("lk_kx_"));
             assertNotNull(LocketPatchFeature.fromId(f.id));

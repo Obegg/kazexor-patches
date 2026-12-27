@@ -540,6 +540,26 @@ public final class LocketHooks {
         return true;
     }
 
+    /** The host treats an empty recipient list as "everyone", so self-only must be set with it. */
+    public static boolean privateUploadSelfOnly(boolean stock) {
+        if (!LocketSettings.isActive(LocketPatchFeature.PRIVATE_UPLOAD)) return stock;
+        AuroraHookHealth.recordHookHit("locket_private_upload");
+        return true;
+    }
+
+    public static boolean privateUploadAllSelected(boolean stock) {
+        return !LocketSettings.isActive(LocketPatchFeature.PRIVATE_UPLOAD) && stock;
+    }
+
+    public static java.util.List<?> privateUploadRecipients(java.util.List<?> stock) {
+        return LocketSettings.isActive(LocketPatchFeature.PRIVATE_UPLOAD) ? java.util.Collections.emptyList() : stock;
+    }
+
+    /** Drops the group target and its membership stamp. */
+    public static Object privateUploadGroup(Object stock) {
+        return LocketSettings.isActive(LocketPatchFeature.PRIVATE_UPLOAD) ? null : stock;
+    }
+
     public static float historyVideoVolume(float stock) {
         if (!LocketSettings.isActive(LocketPatchFeature.HISTORY_SOUND)) return stock;
         AuroraHookHealth.recordHookHit("locket_history_sound");

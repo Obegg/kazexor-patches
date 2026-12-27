@@ -18,6 +18,7 @@ import app.zaxor.patches.locket.settings.locketConfigReaderPatch
 import app.zaxor.patches.locket.setup.locketLiveFlagLabPatch
 import app.zaxor.patches.locket.shared.filterHistoryVideoVolume
 import app.zaxor.patches.locket.shared.filterReadReceipts
+import app.zaxor.patches.locket.shared.forcePrivateUpload
 import app.zaxor.patches.locket.shared.guardMomentViewReport
 import app.zaxor.patches.locket.shared.reportZoomState
 import app.zaxor.patches.locket.shared.torchPath
@@ -29,6 +30,8 @@ import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction11x
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction22c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction35c
+import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction3rc
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
@@ -130,6 +133,27 @@ class LocketReceiptHookTest {
         assertTrue(patched.references()[0].contains("->historyVideoVolume(F)F"))
         assertEquals(Opcode.MOVE_RESULT, patched.instructions.elementAt(1).opcode)
         assertEquals("Locket History Video Sound", locketHistoryVideoSoundPatch.name)
+    }
+
+    @Test
+    fun `private upload rewrites the arguments of the full send constructor`() {
+        val strings = List(6) { "Ljava/lang/String;" }
+        val types = strings + listOf("J", "Ljava/util/List;", "Z", "Z") + List(9) { "I" } +
+            listOf("Ljava/lang/Long;", "Z", "Lcom/example/Group;", "Ljava/lang/Long;")
+        val full = ImmutableMethodReference("Lcom/example/Caller;", "<init>", types, "V")
+        val patched = method(emptyList()) {
+            addInstruction(BuilderInstruction3rc(Opcode.INVOKE_DIRECT_RANGE, 2, 27, full))
+            addInstruction(BuilderInstruction10x(Opcode.RETURN_VOID))
+        }.apply { forcePrivateUpload() }
+        val hooked = patched.instructions.filterIsInstance<RegisterRangeInstruction>()
+            .dropLast(1)
+            .associate { it.startRegister to (it as ReferenceInstruction).reference.toString().substringAfter("->") }
+
+        assertTrue(hooked.getValue(11).startsWith("privateUploadRecipients"))
+        assertTrue(hooked.getValue(12).startsWith("privateUploadSelfOnly"))
+        assertTrue(hooked.getValue(13).startsWith("privateUploadAllSelected"))
+        assertTrue(hooked.getValue(25).startsWith("privateUploadGroup"))
+        assertTrue(hooked.getValue(26).startsWith("privateUploadGroup"))
     }
 
     @Test

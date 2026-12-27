@@ -776,6 +776,58 @@ internal fun MutableMethod.filterHistoryVideoVolume() {
     )
 }
 
+private val newSendOperationFingerprint = Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    custom = { method, _ ->
+        val types = method.parameterTypes.map { it.toString() }
+        types.size > 20 && types.take(6).all { it == "Ljava/lang/String;" } &&
+            types.subList(6, 9) == listOf("J", "Ljava/util/List;", "Z") && types.takeLast(2) == listOf("I", "I")
+    },
+)
+
+internal fun BytecodePatchContext.installPrivateUploadHook() =
+    newSendOperationFingerprint.method.forcePrivateUpload()
+
+/**
+ * The defaulting constructor of a new send operation forwards to the full one and passes a literal
+ * `false` for self-only. Registers below are offsets from that call's receiver.
+ */
+internal fun MutableMethod.forcePrivateUpload() {
+    val call = instructions.withIndex().single { (_, instruction) ->
+        instruction.opcode == Opcode.INVOKE_DIRECT_RANGE &&
+            ((instruction as ReferenceInstruction).reference as MethodReference).definingClass == definingClass
+    }
+    val types = ((call.value as ReferenceInstruction).reference as MethodReference).parameterTypes.map { it.toString() }
+    check(types.subList(6, 10) == listOf("J", "Ljava/util/List;", "Z", "Z") && types[19] == "Ljava/lang/Long;") {
+        "Send operation constructor changed"
+    }
+    val start = (call.value as RegisterRangeInstruction).startRegister
+    val list = start + 9
+    val selfOnly = start + 10
+    val all = start + 11
+    val group = start + 23
+    val joinedAt = start + 24
+    check(types[21].startsWith("L") && types[22] == "Ljava/lang/Long;") { "Send operation group fields changed" }
+    addInstructions(
+        call.index,
+        """
+            invoke-static/range {v$list .. v$list}, $HOOKS_CLASS->privateUploadRecipients(Ljava/util/List;)Ljava/util/List;
+            move-result-object v$list
+            invoke-static/range {v$selfOnly .. v$selfOnly}, $HOOKS_CLASS->privateUploadSelfOnly(Z)Z
+            move-result v$selfOnly
+            invoke-static/range {v$all .. v$all}, $HOOKS_CLASS->privateUploadAllSelected(Z)Z
+            move-result v$all
+            invoke-static/range {v$group .. v$group}, $HOOKS_CLASS->privateUploadGroup(Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object v$group
+            check-cast v$group, ${types[21]}
+            invoke-static/range {v$joinedAt .. v$joinedAt}, $HOOKS_CLASS->privateUploadGroup(Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object v$joinedAt
+            check-cast v$joinedAt, Ljava/lang/Long;
+        """.trimIndent(),
+    )
+}
+
 private val cameraZoomTextFingerprint = Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",

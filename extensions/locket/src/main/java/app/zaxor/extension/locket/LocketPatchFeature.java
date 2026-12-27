@@ -286,6 +286,15 @@ public enum LocketPatchFeature {
             "Dùng ngón tay vẽ lên bản sao trong phòng ảnh.",
             false
     ),
+    PRIVATE_UPLOAD(
+            "lk_kx_private_upload",
+            Section.PRIVACY_SECURITY,
+            "Private upload",
+            "G\u1eedi ri\u00eang cho t\u00f4i",
+            "While on, new photos and videos are sent only to you, even when friends are selected.",
+            "Khi b\u1eadt, \u1ea3nh v\u00e0 video m\u1edbi ch\u1ec9 g\u1eedi cho b\u1ea1n, k\u1ec3 c\u1ea3 khi \u0111ang ch\u1ecdn b\u1ea1n b\u00e8.",
+            false
+    ),
     HISTORY_SOUND(
             "lk_kx_history_sound",
             Section.APPEARANCE_PERF,
