@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.11** (`dev`) · **319 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.11** (`dev`) · **320 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -150,6 +150,7 @@
 | **Locket Time Caption Offset** | Shift the time caption by the minutes you set. |
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |
+| **Locket Upload Failure Notice** | Show a notification when a send fails. |
 | **Locket Video Upload Size** | Show the local video size in bytes before a new upload. |
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Volume Key Countdown** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
