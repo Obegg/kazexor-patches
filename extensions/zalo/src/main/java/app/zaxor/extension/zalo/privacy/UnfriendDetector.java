@@ -30,6 +30,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -47,7 +48,9 @@ public final class UnfriendDetector {
     private static final String TAG = "UnfriendDetector";
     private static final String STORE = "zaxor_unfriend";
     private static final String CHANNEL = "zaxor_unfriend";
-    private static final long INTERVAL_MS = 10 * 60 * 1000L;
+    private static final long INTERVAL_MS = 60 * 1000L;
+    /** A suspicious drop counts once it still reads the same this much later. */
+    private static final long CONFIRM_MS = 60 * 1000L;
     private static final int MAX_HISTORY = 100;
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
     private static volatile long lastCheckMs;
@@ -60,7 +63,8 @@ public final class UnfriendDetector {
 
     public static void register(Application application) {
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override public void onActivityResumed(Activity activity) {
+            @Override public void onActivityResumed(Activity activity) { maybeCheck(activity); }
+            private void maybeCheck(Activity activity) {
                 long now = SystemClock.elapsedRealtime();
                 if (lastCheckMs != 0 && now - lastCheckMs < INTERVAL_MS) return;
                 if (!isEnabled(activity)) return;
@@ -72,13 +76,13 @@ public final class UnfriendDetector {
             @Override public void onActivityCreated(Activity activity, Bundle state) { }
             @Override public void onActivityStarted(Activity activity) { }
             @Override public void onActivityPaused(Activity activity) { }
-            @Override public void onActivityStopped(Activity activity) { }
+            @Override public void onActivityStopped(Activity activity) { maybeCheck(activity); }
             @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
             @Override public void onActivityDestroyed(Activity activity) { }
         });
     }
 
-    /** Friends removed since {@code previous}, or null when the new list cannot be trusted. */
+    /** Friends removed since {@code previous}, or null when the new list needs confirming first. */
     static Map<String, String> diff(Map<String, String> previous, Map<String, String> current) {
         if (current == null || current.isEmpty()) return null;
         Map<String, String> removed = new LinkedHashMap<>();
@@ -94,8 +98,12 @@ public final class UnfriendDetector {
 
     /** Applies one reading for one account. Returns the newly removed names. */
     static List<String> apply(Context context, String account, Map<String, String> current) {
+        return apply(context, account, current, System.currentTimeMillis());
+    }
+
+    static List<String> apply(Context context, String account, Map<String, String> current, long now) {
         List<String> names = new ArrayList<>();
-        if (account == null || account.isEmpty()) return names;
+        if (account == null || account.isEmpty() || current == null) return names;
         SharedPreferences store = context.getSharedPreferences(STORE, Context.MODE_PRIVATE);
         try {
             String saved = store.getString("snap_" + account, null);
@@ -108,8 +116,20 @@ public final class UnfriendDetector {
                 }
             }
             Map<String, String> removed = diff(previous, current);
-            if (removed == null) return names;
+            if (removed == null) {
+                if (previous.isEmpty()) return names;
+                // Half-synced, or really removed? Only the same reading a while later tells.
+                String reading = new TreeSet<>(current.keySet()).toString();
+                if (!reading.equals(store.getString("pend_" + account, null))) {
+                    store.edit().putString("pend_" + account, reading).putLong("pendAt_" + account, now).apply();
+                    return names;
+                }
+                if (now - store.getLong("pendAt_" + account, now) < CONFIRM_MS) return names;
+                removed = new LinkedHashMap<>(previous);
+                removed.keySet().removeAll(current.keySet());
+            }
             SharedPreferences.Editor edit = store.edit()
+                .remove("pend_" + account).remove("pendAt_" + account)
                 .putString("snap_" + account, new JSONObject(current).toString());
             if (!removed.isEmpty()) {
                 JSONArray old = new JSONArray(store.getString("log_" + account, "[]"));
@@ -145,6 +165,10 @@ public final class UnfriendDetector {
         try {
             int tracked = new JSONObject(store.getString("snap_" + account, "{}")).length();
             text.append(vi ? "Đang theo dõi " + tracked + " bạn bè" : "Tracking " + tracked + " friends");
+            if (store.contains("pend_" + account)) {
+                text.append(vi ? "\n\nDanh sách thay đổi nhiều, mở lại mục này sau 1 phút để xác nhận."
+                    : "\n\nBig change in the list; open this again in 1 minute to confirm it.");
+            }
             JSONArray log = new JSONArray(store.getString("log_" + account, "[]"));
             if (log.length() == 0) text.append(vi ? "\n\nChưa ghi nhận ai." : "\n\nNothing recorded yet.");
             DateFormat time = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);

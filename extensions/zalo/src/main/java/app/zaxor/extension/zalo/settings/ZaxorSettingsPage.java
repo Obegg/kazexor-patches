@@ -954,8 +954,8 @@ public final class ZaxorSettingsPage {
                     if (checked) SETTINGS_BG.execute(() -> app.zaxor.extension.zalo.privacy.UnfriendDetector.check(appContext));
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(friendRow), friendLabel, vietnamese
-                ? "So danh sách bạn bè trên máy khi mở Zalo. Tên mất khỏi danh sách có thể do họ hoặc do bạn xóa"
-                : "Compares the on-device friend list when Zalo opens. A removal may be theirs or yours", darkMode);
+                ? "So danh sách bạn bè trên máy khi mở hoặc rời Zalo. Tên mất khỏi danh sách có thể do họ hoặc do bạn xóa"
+                : "Compares the on-device friend list when you open or leave Zalo. A removal may be theirs or yours", darkMode);
             SettingsSearch.tagKeywords(friendRow, "unfriend xoa ket ban thong bao");
             String historyTitle = vietnamese ? "Lịch sử xóa kết bạn" : "Unfriend history";
             View historyRow = ZaloUi.row(context, historyTitle, ZaloUi.zdsIcon(context, "history", darkMode),
