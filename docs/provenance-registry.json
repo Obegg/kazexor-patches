@@ -4254,19 +4254,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 45,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Camera Torch Hold\",",
-        "originalLine": 45,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 45
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketTorch.java",
           "line": 30,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "private static boolean wanted() {",
-          "originalLine": 30,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 30
         }
       ],
       "scope": "CameraX torch control follows the bound camera and stops on pause or detach. Device behavior remains unverified."
@@ -4400,19 +4398,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 101,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Double Tap Like\",",
-        "originalLine": 101,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 101
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketMoments.java",
           "line": 130,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "public static Object photo(Object modifier, Object photo, String binding) {",
-          "originalLine": 130,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 130
         }
       ],
       "scope": "A Compose gesture invokes the existing reaction callback for an eligible History photo. Device behavior remains unverified."
@@ -4567,19 +4563,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 116,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket History Search and Bookmarks\",",
-        "originalLine": 116,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 116
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketMoments.java",
           "line": 188,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "private static void library(Activity host, Snapshot state) {",
-          "originalLine": 188,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 188
         }
       ],
       "scope": "Search and filtering use loaded authorized History rows. Bookmarks are scoped to the account. Device behavior remains unverified."
@@ -4862,19 +4856,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 87,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Motion Photo Still\",",
-        "originalLine": 87,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 87
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketGalleryVideo.java",
           "line": 98,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": ": LocketSettings.isActive(LocketPatchFeature.MOTION_STILL) ? null : motionPart(context, uri);",
-          "originalLine": 98,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 98
         }
       ],
       "scope": "The gallery picker skips motion extraction when still import is enabled. Device behavior remains unverified."
@@ -5378,19 +5370,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 73,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Square Video Import\",",
-        "originalLine": 73,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 73
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketGalleryVideo.java",
           "line": 151,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "private static boolean copySquare(File clip, File video, File image) {",
-          "originalLine": 151,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 151
         }
       ],
       "scope": "Eligible square H.264 clips use the existing local remux path with an encoder fallback. Device behavior remains unverified."
@@ -5575,19 +5565,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 59,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Viewfinder Tools\",",
-        "originalLine": 59,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 59
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketViewfinderOverlay.java",
           "line": 46,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "private void syncTools(View preview) {",
-          "originalLine": 46,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 46
         }
       ],
       "scope": "A popup on the camera preview exposes installed controls. Device behavior remains unverified."
@@ -5623,19 +5611,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 130,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Widget Double Tap Like\",",
-        "originalLine": 130,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 130
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketWidgetTap.java",
           "line": 90,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "@Override public void onReceive(Context context, Intent intent) {",
-          "originalLine": 90,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 90
         }
       ],
       "scope": "An immutable widget intent distinguishes taps and checks the current moment before reacting. Device behavior remains unverified."
@@ -5647,19 +5633,17 @@
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketMomentPatches.kt",
         "line": 144,
-        "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+        "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
         "anchor": "name = \"Locket Widget Friend Filter\",",
-        "originalLine": 144,
-        "commitRole": "parent baseline; anchor introduced in this change"
+        "originalLine": 144
       },
       "implementation": [
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketWidgetTap.java",
           "line": 47,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "static boolean allowed(String id) {",
-          "originalLine": 47,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 47
         }
       ],
       "scope": "The widget renderer hides unselected or unidentified owners behind a placeholder. Device behavior remains unverified."
@@ -10299,10 +10283,9 @@
         {
           "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketMoments.java",
           "line": 149,
-          "commit": "ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595",
+          "commit": "91cb090b2a6996bdb1bf86a8520426e6ed43605b",
           "anchor": "public static Object hold(String body, Object original) {",
-          "originalLine": 149,
-          "commitRole": "parent baseline; anchor introduced in this change"
+          "originalLine": 149
         }
       ]
     },

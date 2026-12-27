@@ -93,16 +93,16 @@ public final class LocketMoments {
         Object target = reaction == null ? null : reaction.target.get();
         try {
             if (target != null) {
-                Method call = target.getClass().getDeclaredMethod(reaction.method, Object.class, Object.class, Object.class);
-                call.setAccessible(true);
+                Method call = AuroraReflectCache.findMethod(target.getClass(), reaction.method, Object.class, Object.class, Object.class);
+                if (call == null) return false;
                 call.invoke(target, "❤️", 0.0d, false);
                 return true;
             }
             Object host = controller.get();
             if (widget && host != null && sendMethod != null) {
-                Method send = host.getClass().getDeclaredMethod(sendMethod, String.class, String.class,
+                Method send = AuroraReflectCache.findMethod(host.getClass(), sendMethod, String.class, String.class,
                         double.class, boolean.class, String.class);
-                send.setAccessible(true);
+                if (send == null) return false;
                 send.invoke(host, id, "❤️", 0.0d, false, null);
                 return true;
             }
