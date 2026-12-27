@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "generatedUtc": "2026-12-23T07:00:53.405184+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "catalogVersion": "1.165.0-dev.14",
+  "catalogVersion": "1.165.0-dev.16",
   "summary": {
     "totalApps": 7,
-    "totalPatches": 329,
+    "totalPatches": 337,
     "singleTargetPerAppEnforced": false,
     "reaVerifiedApps": 7,
     "deviceVerifiedApps": 0,
@@ -65,7 +65,7 @@
         ]
       },
       "patchRegistry": {
-        "patchCount": 73,
+        "patchCount": 81,
         "declaredStableVersions": [
           "2.6.2",
           "2.6.0"

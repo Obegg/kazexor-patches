@@ -79,6 +79,7 @@ public final class LocketSettingsDialog {
     }
 
     private static void applyLiveState(Activity activity) {
+        LocketHooks.refreshTorch();
         LocketRuntime.applyWindowPreferences(activity);
         LocketViewfinderOverlay.syncForActivity(activity);
     }
@@ -127,6 +128,14 @@ public final class LocketSettingsDialog {
             return true;
         }
 
+        @Override public android.view.View details(AuroraControlHub.Feature feature, AuroraTokens.AuroraPalette p,
+                Runnable rebuild) {
+            LocketPatchFeature f = (LocketPatchFeature) feature.tag();
+            return AuroraControlHub.onOffBlock(activity, p, AuroraI18n.resolveForAurora(activity,
+                    LocketSettings.isVietnamese()), LocketSettings.isActive(f),
+                    f.getWhenOnDescription(), f.getWhenOffDescription());
+        }
+
         @Override public boolean matches(AuroraControlHub.Feature feature, String query) {
             return ((LocketPatchFeature) feature.tag()).matchesQuery(query);
         }
@@ -173,7 +182,8 @@ public final class LocketSettingsDialog {
     ) {
         AuroraSafeMode.registerAppHandler(brand.appName, (ctx, safe) -> {
             LocketSettings.setMasterPaused(safe);
-            LocketRuntime.applyWindowPreferences(activity);
+            LocketHooks.refreshTorch();
+        LocketRuntime.applyWindowPreferences(activity);
             LocketViewfinderOverlay.syncForActivity(activity);
         });
 
@@ -190,7 +200,8 @@ public final class LocketSettingsDialog {
                 if (raw == null) return 0;
                 boolean ok = LocketSettings.importProfileJson(String.valueOf(raw));
                 if (ok) {
-                    LocketRuntime.applyWindowPreferences(activity);
+                    LocketHooks.refreshTorch();
+        LocketRuntime.applyWindowPreferences(activity);
                     LocketViewfinderOverlay.syncForActivity(activity);
                     return 1;
                 }
@@ -218,7 +229,8 @@ public final class LocketSettingsDialog {
                 changed += enableIfApplied(LocketPatchFeature.REFRESH_AWAKE, false);
             }
             if (changed > 0) {
-                LocketRuntime.applyWindowPreferences(activity);
+                LocketHooks.refreshTorch();
+        LocketRuntime.applyWindowPreferences(activity);
                 LocketViewfinderOverlay.syncForActivity(activity);
             }
             return changed;
@@ -302,6 +314,13 @@ public final class LocketSettingsDialog {
                     () -> activity.startActivity(new Intent(activity, LocketArchiveActivity.class))));
         }
 
+        for (LocketPatchFeature f : new LocketPatchFeature[] {LocketPatchFeature.HISTORY_LIBRARY,
+                LocketPatchFeature.WIDGET_FRIENDS, LocketPatchFeature.BATTERY_CAPTION}) {
+            if (LocketSettings.isActive(f)) list.add(new AuroraControlHub.Studio(true, false,
+                    AuroraGraphics.Icon.SLIDERS, p.accent, f.getTitle(), f.getDescription(),
+                    resolveInlineAction(activity, f, rebuildAll)));
+        }
+
         if (LocketSettings.isActive(LocketPatchFeature.TIME_OFFSET)) {
             list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.SLIDERS, 0xFF38BDF8,
                     LocketPatchFeature.TIME_OFFSET.getTitle(), String.valueOf(LocketSettings.getTimeShiftMinutes()),
@@ -314,18 +333,6 @@ public final class LocketSettingsDialog {
                     LocketPatchFeature.WEATHER_LOCATION.getTitle(), LocketSettings.getWeatherLocation(),
                     () -> LocketStudioSheets.editValue(activity, LocketPatchFeature.WEATHER_LOCATION.getTitle(),
                             LocketSettings.getWeatherLocation(), "21.0285,105.8542", LocketSettings::setWeatherLocation, rebuildAll)));
-        }
-
-        if (LocketSettings.isActive(LocketPatchFeature.GALLERY_VIDEO)) {
-            boolean still = LocketSettings.isMotionPhotoStill();
-            list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.LAYERS, 0xFF38BDF8,
-                    AuroraI18n.localize("Motion Photo", "\u1ea2nh chuy\u1ec3n \u0111\u1ed9ng"),
-                    still ? AuroraI18n.localize("Sent as still photo", "G\u1eedi d\u1ea1ng \u1ea3nh t\u0129nh")
-                            : AuroraI18n.localize("Sent as video", "G\u1eedi d\u1ea1ng video"),
-                    () -> {
-                        LocketSettings.setMotionPhotoStill(!still);
-                        rebuildAll.run();
-                    }));
         }
 
         if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) {
@@ -467,6 +474,11 @@ public final class LocketSettingsDialog {
                 return () -> LocketAppLock.promptSetPin(activity, rebuildAll);
             case FLAG_LAB:
                 return () -> LocketStudioSheets.showFlagLabDialog(activity, false, rebuildAll);
+            case HISTORY_LIBRARY:
+                return () -> LocketMoments.show(activity);
+            case WIDGET_FRIENDS:
+                return () -> LocketMoments.chooseFriends(activity);
+            case BATTERY_CAPTION:
             case CAPTION_PACKS:
             case TIMESTAMPS_COPY:
                 return () -> LocketStudioSheets.showCaptionPacksDialog(activity);

@@ -54,7 +54,7 @@ class CatalogTests(unittest.TestCase):
         self.assert_candidate_catalog_and_baseline(data)
 
     def assert_candidate_catalog_and_baseline(self, data):
-        expected = {'com.locket.Locket': 73, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 81, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 15,
                     'com.facebook.orca': 62, 'com.booking': 9}
         names = set()
@@ -98,7 +98,15 @@ class CatalogTests(unittest.TestCase):
                     preview_zalo.add(patch["name"])
             if patch["name"] in {"Locket Widget Image Styling", "Locket Camera Zoom Stops", "Locket Profile Contact Mask",
                                  "Locket Camera JPEG Size Limit", "Locket Pocket Shutter Protection", "Locket Video Upload Size", "Locket Photo Upload Size",
-                                 "Locket Hardware Button Zoom"}:
+                                 "Locket Hardware Button Zoom",
+                                 "Locket Camera Torch Hold",
+                                 "Locket Viewfinder Tools",
+                                 "Locket Square Video Import",
+                                 "Locket Motion Photo Still",
+                                 "Locket Double Tap Like",
+                                 "Locket History Search and Bookmarks",
+                                 "Locket Widget Double Tap Like",
+                                 "Locket Widget Friend Filter"}:
                 target, = package["targets"]
                 self.assertEqual(target["version"], "2.6.2")
                 self.assertEqual(target["versionCodes"], {"ARM64_V8A": 688})
@@ -262,7 +270,15 @@ class CatalogTests(unittest.TestCase):
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",
                      "locket-monthly-media-zip", "locket-profile-contact-mask",
-                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom", "locket-full-photo-fit", "locket-extended-captions", "locket-auto-save-moments", "locket-chat-peek", "locket-friend-nicknames", "locket-history-video-sound", "locket-gallery-video-upload", "locket-private-upload", "locket-upload-failure-notice", "locket-default-back-camera", "locket-battery-time-caption", "locket-time-caption-offset", "locket-weather-location-override"):
+                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom", "locket-full-photo-fit", "locket-extended-captions", "locket-auto-save-moments", "locket-chat-peek", "locket-friend-nicknames", "locket-history-video-sound", "locket-gallery-video-upload", "locket-private-upload", "locket-upload-failure-notice", "locket-default-back-camera", "locket-battery-time-caption", "locket-time-caption-offset", "locket-weather-location-override",
+                     "locket-camera-torch-hold",
+                     "locket-viewfinder-tools",
+                     "locket-square-video-import",
+                     "locket-motion-photo-still",
+                     "locket-double-tap-like",
+                     "locket-history-search-and-bookmarks",
+                     "locket-widget-double-tap-like",
+                     "locket-widget-friend-filter"):
             addition = json.loads((ROOT / f"engineering/provenance-decisions/{slug}.json").read_bytes())
             self.assertEqual(addition["classification"], "ORIGINAL")
             locket_additions.add((addition["package"], addition["patch"]))

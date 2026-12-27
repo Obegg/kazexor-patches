@@ -307,6 +307,9 @@ def extract_app_strings(ext_dir: pathlib.Path) -> List[str]:
         if not keys:
             raise ValueError("Missing Locket feature or section keys")
         keys.update(shared_hub_strings(ext_dir))
+        keys.update(re.findall(r'return AuroraI18n.localize\("([^"\n]+)",', sections))
+        moments = ext_dir / "src/main/java/app/zaxor/extension/locket/LocketMoments.java"
+        keys.update(re.findall(r'AuroraI18n.localize\("([^"\n]+)",', moments.read_text(encoding="utf8")))
         return sorted(keys)
 
     found: Set[str] = set()
@@ -637,6 +640,13 @@ def main() -> int:
     filled = complete = 0
     for ext_name, keys in sorted(app_strings.items()):
         translations = lang_caches
+        if ext_name == "locket":
+            labels = json.loads((ROOT / "docs/l10n/locket-controls.json").read_text(encoding="utf8"))
+            if not CORE_CODES <= labels.keys():
+                raise ValueError("Missing Locket locale")
+            translations = {code: {**cache, **labels.get(code, {})} for code, cache in lang_caches.items()}
+            if args.app == "locket":
+                lang_caches = translations
         if ext_name == "booking":
             source = ROOT / "research/apps/booking/versions/71.8.1/labels.json"
             reviewed = json.loads(source.read_text(encoding="utf-8"))

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/LocketConstants.kt
-// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 56 feature IDs
+// Kotlin / Morphe Patcher 2.7 / Native 2.6.x Locket constants & 81 feature IDs
 
 package app.zaxor.patches.locket.shared
 
@@ -52,6 +52,14 @@ internal object LocketFeatureId {
     const val ZOOM_BAR = "lk_kx_zoom_bar"
     const val ZOOM_TAP_STOPS = "lk_kx_zoom_tap_stops"
     const val EXPOSURE_FOCUS = "lk_kx_exposure_focus"
+    const val KEEP_FLASH = "lk_kx_keep_flash"
+    const val VIEWFINDER_TOOLS = "lk_kx_viewfinder_tools"
+    const val SKIP_CROP = "lk_kx_skip_crop"
+    const val MOTION_STILL = "lk_kx_motion_still"
+    const val FEED_LIKE = "lk_kx_feed_like"
+    const val HISTORY_LIBRARY = "lk_kx_history_library"
+    const val WIDGET_LIKE = "lk_kx_widget_like"
+    const val WIDGET_FRIENDS = "lk_kx_widget_friends"
     const val GRID_HORIZON = "lk_kx_grid_horizon"
     const val SELFIE_FLASH = "lk_kx_selfie_flash"
     const val VOLUME_TIMER = "lk_kx_volume_timer"

@@ -7,7 +7,7 @@
 
 package app.zaxor.patches.locket.camera
 
-import app.zaxor.patches.locket.shared.installVolumeZoomHooks
+import app.zaxor.patches.locket.shared.cameraBinding
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
@@ -274,10 +274,9 @@ val locketVolumeZoomPatch = bytecodePatch(
         )),
     ))
     category(CATEGORY_CAMERA)
-    dependsOn(locketAuroraHubPatch, locketVolumeKeyInputPatch)
+    dependsOn(cameraBinding, locketVolumeKeyInputPatch)
     execute {
         markLocketFeatureApplied(LocketFeatureId.VOLUME_ZOOM)
-        installVolumeZoomHooks()
     }
 }
 

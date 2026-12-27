@@ -70,6 +70,7 @@ public final class LocketRuntime {
                 if (activity == null) return;
                 resumedActivities++;
                 foreground = new java.lang.ref.WeakReference<>(activity);
+                if (!(activity instanceof LocketSettingsActivity)) LocketHooks.refreshTorch();
                 LocketPocketShutter.syncForeground();
                 if (!(activity instanceof LocketSettingsActivity)) {
                     LocketAppLock.onActivityResumed(activity);
@@ -91,6 +92,7 @@ public final class LocketRuntime {
             public void onActivityPaused(Activity activity) {
                 if (foreground.get() == activity) {
                     foreground.clear();
+                    LocketTorch.stop();
                     LocketPocketShutter.syncForeground();
                 }
                 resumedActivities = Math.max(0, resumedActivities - 1);

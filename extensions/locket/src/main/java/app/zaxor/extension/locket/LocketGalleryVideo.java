@@ -86,7 +86,8 @@ public final class LocketGalleryVideo {
 
     /** Stands in for the import's openInputStream: a video is answered with its first frame. */
     public static InputStream openPicked(ContentResolver resolver, Uri uri) throws FileNotFoundException {
-        pending = null;
+        File previous = takePending();
+        if (previous != null) previous.delete();
         Context context = LocketSettings.getAppContext();
         if (context == null || !enabled()) return resolver.openInputStream(uri);
         String type = resolver.getType(uri);
@@ -94,10 +95,13 @@ public final class LocketGalleryVideo {
         File clip = null;
         try {
             clip = video ? trim(context, uri)
-                    : LocketSettings.isMotionPhotoStill() ? null : motionPart(context, uri);
+                    : LocketSettings.isActive(LocketPatchFeature.MOTION_STILL) ? null : motionPart(context, uri);
             if (clip == null) return resolver.openInputStream(uri);
             InputStream poster = new ByteArrayInputStream(poster(clip));
-            pending = clip;
+            synchronized (LocketGalleryVideo.class) {
+                if (pending != null) pending.delete();
+                pending = clip;
+            }
             return poster;
         } catch (IOException | RuntimeException failed) {
             if (clip != null) clip.delete();
@@ -110,16 +114,16 @@ public final class LocketGalleryVideo {
 
     /** Runs before the host commits a draft; only the library import that staged a clip is changed. */
     public static void beforeCommit(Object draft) throws IOException {
-        File clip = pending;
-        pending = null;
+        File clip = takePending();
         if (clip == null) return;
         try {
+            if (!enabled()) return;
             Field source = field(draft, "e");
             Enum<?> current = (Enum<?>) source.get(draft);
             if (current == null || current.ordinal() == 0) return;          // a camera capture, not ours
             File image = (File) field(draft, "c").get(draft);
             File video = new File(image.getParentFile(), "capture.pending.mp4");
-            encode(clip, video, image);
+            if (!copySquare(clip, video, image)) encode(clip, video, image);
             field(draft, "d").set(draft, video);
             source.set(draft, current.getDeclaringClass().getEnumConstants()[0]);
             AuroraHookHealth.recordHookHit("locket_gallery_video");
@@ -129,6 +133,51 @@ public final class LocketGalleryVideo {
             throw new IOException("Could not prepare the video", failed);
         } finally {
             clip.delete();
+        }
+    }
+
+    private static synchronized File takePending() {
+        File result = pending;
+        pending = null;
+        return result;
+    }
+
+    static boolean compatibleSquare(int width, int height, int rotation, long duration, int limit) {
+        return width >= 240 && width == height && width <= limit && (width & 1) == 0
+                && rotation == 0 && duration > 0 && duration <= MAX_CLIP_US;
+    }
+
+    // Remux instead of copying the source container, which can include GPS and extra tracks.
+    private static boolean copySquare(File clip, File video, File image) {
+        if (!LocketSettings.isActive(LocketPatchFeature.SKIP_CROP) || image.length() == 0
+                || clip.length() > (8L << 20)) return false;
+        android.media.MediaExtractor extractor = new android.media.MediaExtractor();
+        File clean = null;
+        try {
+            extractor.setDataSource(clip.getPath());
+            boolean found = false;
+            for (int i = 0; i < extractor.getTrackCount(); i++) {
+                android.media.MediaFormat format = extractor.getTrackFormat(i);
+                String mime = format.getString(android.media.MediaFormat.KEY_MIME);
+                if ("audio/mp4a-latm".equals(mime)) continue;
+                if (found || !"video/avc".equals(mime) || !compatibleSquare(format.getInteger("width"),
+                        format.getInteger("height"), format.containsKey("rotation-degrees")
+                                ? format.getInteger("rotation-degrees") : 0,
+                        format.getLong(android.media.MediaFormat.KEY_DURATION), side(camera.get()))) return false;
+                found = true;
+            }
+            if (!found) return false;
+            clean = LocketVideoTrim.prepare(LocketSettings.getAppContext(), Uri.fromFile(clip), 0, MAX_CLIP_US);
+            try (InputStream in = new FileInputStream(clean); OutputStream out = new FileOutputStream(video)) {
+                byte[] bytes = new byte[32768];
+                for (int n; (n = in.read(bytes)) != -1;) out.write(bytes, 0, n);
+            }
+            return video.length() == clean.length();
+        } catch (IOException | RuntimeException invalid) {
+            return false;
+        } finally {
+            extractor.release();
+            if (clean != null) clean.delete();
         }
     }
 

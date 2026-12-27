@@ -110,6 +110,14 @@ public final class LocketSettings {
             case WEATHER_LOCATION:
             case TIME_OFFSET:
             case BATTERY_CAPTION:
+            case KEEP_FLASH:
+            case VIEWFINDER_TOOLS:
+            case SKIP_CROP:
+            case MOTION_STILL:
+            case FEED_LIKE:
+            case HISTORY_LIBRARY:
+            case WIDGET_LIKE:
+            case WIDGET_FRIENDS:
             case DEFAULT_BACK_CAMERA:
             case VOLUME_ZOOM:
             case WIDGET_BATTERY:
@@ -209,7 +217,8 @@ public final class LocketSettings {
 
     public static boolean isEnabled(LocketPatchFeature feature) {
         if (feature == null) return false;
-        return getBool("feat_" + feature.id, feature.defaultEnabled);
+        return getBool("feat_" + feature.id, feature == LocketPatchFeature.MOTION_STILL
+                ? "1".equals(getString("locket_motion_still", "0")) : feature.defaultEnabled);
     }
 
     public static void setEnabled(LocketPatchFeature feature, boolean enabled) {
@@ -401,7 +410,7 @@ public final class LocketSettings {
     static Integer parseTimeShift(String raw) {
         try {
             int value = Integer.parseInt(raw == null ? "" : raw.trim());
-            return Math.abs(value) <= 525_600 ? value : null;
+            return value >= -525_600 && value <= 525_600 ? value : null;
         } catch (NumberFormatException invalid) {
             return null;
         }
@@ -438,15 +447,16 @@ public final class LocketSettings {
 
     /** Sub-option of the library video switch: keep a Motion Photo as its still image. */
     public static boolean isMotionPhotoStill() {
-        return "1".equals(getString("locket_motion_still", "0"));
+        return isEnabled(LocketPatchFeature.MOTION_STILL);
     }
 
     public static void setMotionPhotoStill(boolean still) {
-        setString("locket_motion_still", still ? "1" : "0");
+        setEnabled(LocketPatchFeature.MOTION_STILL, still);
     }
 
     /** Persisted, because the host rebuilds old failed sends on every launch. */
     static synchronized boolean firstFailureReport(String id) {
+        if (id == null || id.trim().isEmpty() || id.length() > 256 || id.indexOf('|') >= 0) return false;
         String seen = getString("locket_failed_sends", "|");
         if (seen.contains("|" + id + "|")) return false;
         seen += id + "|";
@@ -532,7 +542,7 @@ public final class LocketSettings {
         static UiFlag[] group(boolean additional) {
             java.util.ArrayList<UiFlag> group = new java.util.ArrayList<>();
             for (UiFlag flag : values()) {
-                if (flag.additional == additional) group.add(flag);
+                if (flag.additional == additional && (flag != TORCH || !isApplied(LocketPatchFeature.KEEP_FLASH))) group.add(flag);
             }
             return group.toArray(new UiFlag[0]);
         }

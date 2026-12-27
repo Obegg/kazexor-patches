@@ -134,9 +134,16 @@ public final class LocketHooks {
     private static final String WIDGET_SCOPE_KEY = "app.zaxor.locket.localWidgetId";
     private static final ThreadLocal<Integer> WIDGET_SCOPE = new ThreadLocal<>();
 
+    static Integer currentWidgetId() { return WIDGET_SCOPE.get(); }
+
+    private static boolean needsWidgetScope() {
+        return LocketSettings.isActive(LocketPatchFeature.WIDGET_IMAGE_STYLE)
+                || LocketSettings.isActive(LocketPatchFeature.WIDGET_LIKE);
+    }
+
     public static android.os.Bundle widgetOptionsWithId(android.appwidget.AppWidgetManager manager, int id) {
         android.os.Bundle original = manager.getAppWidgetOptions(id);
-        if (original == null || id <= 0 || !LocketSettings.isActive(LocketPatchFeature.WIDGET_IMAGE_STYLE)) return original;
+        if (original == null || id <= 0 || !needsWidgetScope()) return original;
         android.os.Bundle local = new android.os.Bundle(original);
         local.putInt(WIDGET_SCOPE_KEY, id);
         return local;
@@ -144,7 +151,7 @@ public final class LocketHooks {
 
     public static void enterWidgetRender(android.os.Bundle options) {
         WIDGET_SCOPE.remove();
-        if (options == null || !LocketSettings.isActive(LocketPatchFeature.WIDGET_IMAGE_STYLE)) return;
+        if (options == null || !needsWidgetScope()) return;
         int id = options.getInt(WIDGET_SCOPE_KEY, 0);
         if (id > 0) WIDGET_SCOPE.set(id);
     }
@@ -505,7 +512,10 @@ public final class LocketHooks {
 
     private static String[] torchNames;
 
+    static void refreshTorch() { LocketTorch.follow(zoomCamera.get(), torchNames); }
+
     public static void detachZoomCamera() {
+        LocketTorch.stop();
         zoomCamera.clear();
         zoomRatio = 0f;
     }

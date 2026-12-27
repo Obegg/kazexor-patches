@@ -468,7 +468,7 @@
     }
   },
   "com.locket.Locket": {
-    "targetSha256": "348d5b7a8a1202a1764bca687d5ed35ee92834f2240437a60f7253b41fec7485",
+    "targetSha256": "8cc5974a101de1209a7865056ac5f912f550dee781e21aabc1074da96838165d",
     "referenceVersion": "2.6.2",
     "requiredPatches": [
       "Locket 3D LUT Photo Grading",
@@ -478,10 +478,12 @@
       "Locket Camera Grid and Level",
       "Locket Camera JPEG Size Limit",
       "Locket Camera Model for JPEG Copies",
+      "Locket Camera Torch Hold",
       "Locket Camera Zoom Stops",
       "Locket Caption Templates",
       "Locket Copy Current Time",
       "Locket Custom Quick Emoji Reactions",
+      "Locket Double Tap Like",
       "Locket Email Sign-In Unlocker",
       "Locket Extended Captions",
       "Locket Film Strip Poster",
@@ -492,6 +494,7 @@
       "Locket Gallery Photo Studio",
       "Locket Hardware Button Zoom",
       "Locket History Catch Up",
+      "Locket History Search and Bookmarks",
       "Locket History Video Sound",
       "Locket Horizontal Photo Flip",
       "Locket JPEG Metadata Cleanup",
@@ -504,6 +507,7 @@
       "Locket Manual Cache Cleanup",
       "Locket Moment Recall & Deleted Vault",
       "Locket Monthly Media ZIP",
+      "Locket Motion Photo Still",
       "Locket Multi-Window Support",
       "Locket Music Captions",
       "Locket Mute Camera Sounds",
@@ -523,6 +527,7 @@
       "Locket Screen and Notification Privacy",
       "Locket Shorter Shutter Delay",
       "Locket Silent Video Copy",
+      "Locket Square Video Import",
       "Locket Stealth Moment & Chat Ghost",
       "Locket Studio Share Sheet",
       "Locket Text Size",
@@ -530,7 +535,10 @@
       "Locket Ultra-Wide Lens",
       "Locket Video Upload Size",
       "Locket Viewfinder Rotation",
+      "Locket Viewfinder Tools",
       "Locket Volume Key Countdown",
+      "Locket Widget Double Tap Like",
+      "Locket Widget Friend Filter",
       "Locket Widget Image Styling",
       "Locket Widget Refresh & Battery Guard"
     ],
@@ -597,8 +605,16 @@
       "za2.U0:(Ld5h;Z)Lcb2; -> Lapp/zaxor/extension/locket/LocketHooks;.attachZoomCamera:(Ljava/lang/Object;Ljava/lang/String;)V": 1,
       "za2.U0:(Ld5h;Z)Lcb2; -> Lapp/zaxor/extension/locket/LocketHooks;.zoomState:(Ljava/lang/Object;)V": 3,
       "za2.close:()V -> Lapp/zaxor/extension/locket/LocketHooks;.detachZoomCamera:()V": 1,
-      "zm9.w:(Landroid/graphics/Bitmap;)[B -> Lapp/zaxor/extension/locket/LocketHooks;.compressBitmapWithPolicy:(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z": 1
-    }
+      "zm9.w:(Landroid/graphics/Bitmap;)[B -> Lapp/zaxor/extension/locket/LocketHooks;.compressBitmapWithPolicy:(Landroid/graphics/Bitmap;Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z": 1,
+      "qq7.<init>:(Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZZLcj7;ZLhx3;Lhx3;ZZLhx3;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ZZLjava/util/Set;Lhx3;Ljh7;Ljava/util/Map;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;Z)V -> Lapp/zaxor/extension/locket/LocketMoments;.history:(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V": 1,
+      "do7.<init>:(ZZLhm7;Lqd;Lkotlin/jvm/functions/Function2;Lcn7;)V -> Lapp/zaxor/extension/locket/LocketMoments;.reaction:(Ljava/lang/Object;ZZLjava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V": 1,
+      "arf.r:(Ln0a;ZLjava/lang/String;ZZLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Ly70;ZLa5a;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ln5a;ZLjava/lang/String;Ly57;ZZZZLso6;III)V -> Lapp/zaxor/extension/locket/LocketMoments;.hold:(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;": 1,
+      "gl7.c:(Lhm7;ZZZFFFFLhn7;Ljava/time/Instant;Ljava/lang/String;Lwt1;ZZLbn6;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lvpb;Ldc3;Lso6;I)V -> Lapp/zaxor/extension/locket/LocketMoments;.photo:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;": 1,
+      "w6a.<init>:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lf7a;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;Lhzg;)V -> Lapp/zaxor/extension/locket/LocketWidgetTap;.owner:(Ljava/lang/String;Ljava/lang/String;)V": 1,
+      "kug.k:(Lkug;ILptg;Lctg;Landroid/app/PendingIntent;Landroid/util/SizeF;)Landroid/widget/RemoteViews; -> Lapp/zaxor/extension/locket/LocketWidgetTap;.content:(Ljava/lang/Object;Ljava/lang/String;)V": 1,
+      "kug.k:(Lkug;ILptg;Lctg;Landroid/app/PendingIntent;Landroid/util/SizeF;)Landroid/widget/RemoteViews; -> Lapp/zaxor/extension/locket/LocketWidgetTap;.bind:(Landroid/widget/RemoteViews;ILandroid/app/PendingIntent;)Landroid/widget/RemoteViews;": 1
+    },
+    "coverageNote": "Reference SHA identifies the prior patched APK. Additional required sites are expectations from stock build 688, pending a patched APK scan."
   },
   "com.netflix.mediaclient": {
     "targetSha256": "c48bd5b749e5f175597a66a02a53e95a9d555b53334ccc7228f03a9a2b8ca604",

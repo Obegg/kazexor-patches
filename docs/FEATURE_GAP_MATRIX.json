@@ -5,7 +5,7 @@
   "repositories_probed": 400,
   "active_external_providers": 21,
   "portfolio_apps_count": 7,
-  "total_live_kazexor_patches": 329,
+  "total_live_kazexor_patches": 337,
   "total_unique_external_candidates": 269,
   "global_status_counts": {
     "EXCLUDED": 105,
@@ -292,7 +292,7 @@
       "target_version": "2.6.2",
       "target_version_code": 688,
       "apk_sha256": "1b7b2868c935472312e6373013adf2e58762a803b83b8cb4d7a33c2793972c47",
-      "our_patch_count": 73,
+      "our_patch_count": 81,
       "external_providers_count": 4,
       "external_providers": [
         {
@@ -2220,7 +2220,45 @@
             "Locket Biometric & PIN Vault Lock"
           ]
         }
-      ]
+      ],
+      "native_688_controls": {
+        "Camera Torch Hold": {
+          "scope": "CameraX torch control follows the bound camera and stops on pause or detach.",
+          "device_verified": false
+        },
+        "Viewfinder Tools": {
+          "scope": "A popup on the camera preview exposes installed controls.",
+          "device_verified": false
+        },
+        "Square Video Import": {
+          "scope": "Eligible square H.264 clips use the existing local remux path with an encoder fallback.",
+          "device_verified": false
+        },
+        "Motion Photo Still": {
+          "scope": "The gallery picker skips motion extraction when still import is enabled.",
+          "device_verified": false
+        },
+        "Double Tap Like": {
+          "scope": "A Compose gesture invokes the existing reaction callback for an eligible History photo.",
+          "device_verified": false
+        },
+        "History Search and Bookmarks": {
+          "scope": "Search and filtering use loaded authorized History rows. Bookmarks are scoped to the account.",
+          "device_verified": false
+        },
+        "Widget Double Tap Like": {
+          "scope": "An immutable widget intent distinguishes taps and checks the current moment before reacting.",
+          "device_verified": false
+        },
+        "Widget Friend Filter": {
+          "scope": "The widget renderer hides unselected or unidentified owners behind a placeholder.",
+          "device_verified": false
+        },
+        "Chat Peek": {
+          "scope": "Long press a message bubble for a text preview. The original menu is available from the preview.",
+          "device_verified": false
+        }
+      }
     },
     "com.zing.zalo": {
       "app_name": "Zalo",

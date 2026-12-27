@@ -9,6 +9,7 @@ package app.zaxor.patches.locket.privacy
 
 import app.zaxor.patches.locket.shared.installPrivateUploadHook
 import app.zaxor.patches.locket.shared.installReadReceiptHooks
+import app.zaxor.patches.locket.shared.installChatHold
 import app.zaxor.patches.locket.shared.installViewReceiptHook
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
@@ -70,7 +71,10 @@ val locketChatPeekPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_PRIVACY)
     dependsOn(locketAuroraHubPatch, locketReadReceiptHooksPatch)
-    execute { markLocketFeatureApplied(LocketFeatureId.CHAT_PEEK) }
+    execute {
+        installChatHold()
+        markLocketFeatureApplied(LocketFeatureId.CHAT_PEEK)
+    }
 }
 
 @Suppress("unused")

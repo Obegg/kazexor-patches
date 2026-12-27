@@ -10,7 +10,7 @@
   ],
   "implementation": {
     "author": "KazeXor contributors",
-    "basis": "Own analysis of the 688 markAsRead request; shares the read receipt hook with Ghost Mode.",
+    "basis": "Independent analysis of build 688 markAsRead and the Compose message row. Shares receipt suppression with Ghost Mode and wraps the original long press.",
     "third_party_source_viewed": false
   },
   "upstream": [],
@@ -18,6 +18,6 @@
     "date": "2026-12-27",
     "device": "arm64 Android phone, Locket 2.6.2 (688)",
     "result": "Hook installed by the patcher; see the engineering notes for device checks.",
-    "not_checked": "Behaviour that needs a second account or an incoming moment."
+    "not_checked": "Long press on the new build and receipt behavior with a second account."
   }
 }

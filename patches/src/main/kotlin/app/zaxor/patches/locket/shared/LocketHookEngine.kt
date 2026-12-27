@@ -25,12 +25,14 @@ import app.zaxor.patches.locket.settings.locketAuroraHubPatch
 import app.zaxor.patches.locket.shared.LocketConstants.APP_CLASS_TYPE
 import app.zaxor.patches.locket.shared.LocketConstants.HOOKS_CLASS
 import app.zaxor.patches.shared.isParamIntact
+import app.zaxor.patches.shared.isParamIntactBefore
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -620,12 +622,13 @@ internal fun BytecodePatchContext.installWidgetImageStyling() {
         else -> throw PatchException("Unexpected widget bitmap invoke: ${instruction.opcode}")
     }
     method.replaceInstruction(index, "$call, $HOOKS_CLASS->setStyledWidgetBitmap(${REMOTE_VIEWS}I$WIDGET_BITMAP)V")
-    installWidgetFrameScope(method)
+
 }
 
 private const val WIDGET_OPTIONS = "Landroid/os/Bundle;"
 
-private fun BytecodePatchContext.installWidgetFrameScope(bitmapComposer: MutableMethod) {
+internal fun BytecodePatchContext.installWidgetFrameScope() {
+    val bitmapComposer = widgetBitmapComposer.method
     val renderer = mutableClassDefBy(bitmapComposer.definingClass).methods.single { candidate ->
         candidate.returnType == REMOTE_VIEWS && candidate.parameterTypes.firstOrNull() == WIDGET_OPTIONS &&
             !AccessFlags.STATIC.isSet(candidate.accessFlags) && candidate.implementation?.instructions?.any { instruction ->
@@ -1135,3 +1138,146 @@ internal fun MutableMethod.reportHistoryPhoto() = addInstructions(
         "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JI" +
         "Ljava/lang/String;Ljava/lang/String;Z)V",
 )
+
+private const val MOMENTS = "Lapp/zaxor/extension/locket/LocketMoments;"
+private const val OBJECT = "Ljava/lang/Object;"
+private const val TEXT = "Ljava/lang/String;"
+private const val FN = "Lkotlin/jvm/functions/Function0;"
+private const val TAP = "Lapp/zaxor/extension/locket/LocketWidgetTap;"
+
+private fun MutableMethod.storedFields() = instructions.mapNotNull {
+    val field = (it as? ReferenceInstruction)?.reference as? FieldReference
+    if (it.opcode in setOf(Opcode.IPUT, Opcode.IPUT_BOOLEAN, Opcode.IPUT_OBJECT, Opcode.IPUT_WIDE) && field?.definingClass == definingClass) field else null
+}.toList()
+
+internal fun BytecodePatchContext.installHistoryBinding() {
+    val photo = mutableClassDefBy(historyPhotoFingerprint.method.definingClass).methods.single {
+        it.name == "<init>" && it.parameterTypes.take(9) == historyPhotoParameters
+    }.storedFields()
+    check(photo.take(9).map { it.type } == historyPhotoParameters)
+    val fields = listOf(0, 1, 3, 4, 7, 8, 11).joinToString(",") { photo[it].name }
+    val state = mutableClassDefBy(toStringWith("HistoryState(photos=").method.definingClass).methods.single {
+        it.name == "<init>" && it.parameterTypes.size == 28 && it.parameterTypes[1] == "Ljava/util/List;" &&
+            it.parameterTypes[14] == TEXT
+    }
+    val end = state.instructions.toList().indexOfLast { it.opcode == Opcode.RETURN_VOID }
+    check(state.implementation!!.registerCount == 29 && state.isParamIntactBefore(2, end) && state.isParamIntactBefore(15, end))
+    state.addInstructions(end, """
+        const-string v1, "$fields"
+        invoke-static {p2, p15, v1}, $MOMENTS->history(Ljava/util/List;${TEXT}${TEXT})V
+    """.trimIndent())
+}
+
+internal fun BytecodePatchContext.installReactions() {
+    val screen = Fingerprint(strings = listOf("history zoom fade", "reaction bar collapse", "own moment activity")).method
+    val model = historyPhotoFingerprint.method.definingClass
+    val target = screen.instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }.single {
+        it.name == "<init>" && it.parameterTypes.size == 6 && it.parameterTypes.take(3) == listOf("Z", "Z", model) &&
+            it.parameterTypes[4] == "Lkotlin/jvm/functions/Function2;"
+    }
+    val cls = mutableClassDefBy(target.definingClass)
+    val callback = cls.methods.single { it.parameterTypes == listOf(OBJECT, OBJECT, OBJECT) && it.returnType == OBJECT }
+    val send = callback.instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }.single {
+        it.parameterTypes == listOf(TEXT, TEXT, "D", "Z", TEXT) && it.definingClass == target.parameterTypes[3]
+    }
+    val ctor = cls.methods.single { it.name == "<init>" && it.parameterTypes == target.parameterTypes }
+    check(ctor.implementation!!.registerCount == 7 && ctor.instructions.last().opcode == Opcode.RETURN_VOID)
+    val end = ctor.instructions.count() - 1
+    check((0..4).all { ctor.isParamIntactBefore(it, end) })
+    ctor.addInstructions(end, """
+        const-string v5, "${callback.name},${send.name}"
+        invoke-static/range {p0 .. p5}, $MOMENTS->reaction(${OBJECT}ZZ${OBJECT}${OBJECT}${TEXT})V
+    """.trimIndent())
+}
+
+internal fun MethodReference.isCombinedClick() = definingClass.startsWith("Landroidx/compose/foundation/") &&
+    parameterTypes.size == 8 && parameterTypes.first() == returnType &&
+    parameterTypes.drop(2) == listOf("Z", TEXT, FN, FN, FN, "I")
+
+private fun BytecodePatchContext.chatRow(): MutableMethod? {
+    val message = toStringWith("MessagePresentation(id=").methodOrNull?.definingClass ?: return null
+    return Fingerprint(returnType = "V", custom = { method, _ ->
+        method.parameterTypes.firstOrNull() == message && method.implementation?.instructions?.any {
+            ((it as? ReferenceInstruction)?.reference as? MethodReference)?.isCombinedClick() == true
+        } == true
+    }).methodOrNull
+}
+
+private fun MutableMethod.combinedSite() = instructions.withIndex().single {
+    ((it.value as? ReferenceInstruction)?.reference as? MethodReference)?.isCombinedClick() == true
+}
+
+internal fun BytecodePatchContext.installChatHold() {
+    // Older supported hosts keep their read-receipt hook if the Compose row is absent.
+    val row = chatRow() ?: return
+    val site = row.combinedSite()
+    val longPress = (site.value as? RegisterRangeInstruction)?.startRegister?.plus(4) ?: return
+    val fields = mutableClassDefBy(row.parameterTypes.first().toString()).methods.singleOrNull {
+        it.name == "<init>" && it.parameterTypes.size == 12 && it.parameterTypes.take(3) == listOf(TEXT, TEXT, "Z")
+    }?.storedFields() ?: return
+    if (fields.getOrNull(1)?.type != TEXT || !row.isParamIntactBefore(0, site.index)) return
+    // The range already contains all eight arguments. Reuse the two zero temporaries and restore them.
+    val code = row.instructions.toList()
+    if (longPress > 255 || (code.getOrNull(site.index - 1) as? TwoRegisterInstruction)?.registerB != 15 ||
+        (code.getOrNull(site.index - 2) as? TwoRegisterInstruction)?.registerB != 14) return
+    row.addInstructions(site.index, """
+        move-object/from16 v14, p0
+        iget-object v14, v14, ${fields[1].definingClass}->${fields[1].name}:$TEXT
+        move-object/from16 v15, v$longPress
+        invoke-static {v14, v15}, $MOMENTS->hold($TEXT$OBJECT)$OBJECT
+        move-result-object v$longPress
+        check-cast v$longPress, $FN
+        const/4 v14, 0x0
+        const/4 v15, 0x0
+    """.trimIndent())
+}
+
+internal fun BytecodePatchContext.installPhotoGesture() {
+    val click = (checkNotNull(chatRow()).combinedSite().value as ReferenceInstruction).reference as MethodReference
+    val card = Fingerprint(strings = listOf("history-card-photo", "photo zoom")).method
+    val code = card.instructions.toList()
+    val tag = code.indexOfFirst { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == "history-card-photo" }
+    val after = tag + 3
+    check(tag >= 0 && card.isParamIntactBefore(0, after) && card.parameterTypes.first() == historyPhotoFingerprint.method.definingClass)
+    check(code[after - 1].opcode == Opcode.MOVE_RESULT_OBJECT && code[after].opcode == Opcode.CONST_4 &&
+        code[after + 2].opcode == Opcode.MOVE_RESULT_OBJECT)
+    val result = (code[after - 1] as OneRegisterInstruction).registerA
+    val tmp = (code[after] as OneRegisterInstruction).registerA
+    val spare = (code[after + 2] as OneRegisterInstruction).registerA
+    val next = code[after + 1] as FiveRegisterInstruction
+    check(next.registerCount == 2 && spare !in listOf(next.registerC, next.registerD) && maxOf(result, tmp, spare) < 16)
+    val owner = click.definingClass.drop(1).dropLast(1).replace('/', '.')
+    card.addInstructions(after, """
+        move-object/from16 v$tmp, p0
+        const-string v$spare, "$owner,${click.name}"
+        invoke-static {v$result, v$tmp, v$spare}, $MOMENTS->photo($OBJECT$OBJECT$TEXT)$OBJECT
+        move-result-object v$result
+        check-cast v$result, ${click.returnType}
+    """.trimIndent())
+}
+
+internal fun BytecodePatchContext.installWidgetBinding() {
+    val record = mutableClassDefBy(toStringWith("MomentRecord(<redacted>)").method.definingClass).methods.single {
+        it.name == "<init>" && it.parameterTypes.take(4) == listOf("I", TEXT, TEXT, TEXT)
+    }
+    record.addInstructions(0, "invoke-static/range {p2 .. p3}, $TAP->owner($TEXT$TEXT)V")
+    val content = toStringWith("WidgetView(<redacted>)").method.definingClass
+    val id = mutableClassDefBy(content).methods.single { it.name == "<init>" }.storedFields().first()
+    val render = widgetBitmapComposer.method
+    val code = render.instructions.toList()
+    val read = code.indices.single { code[it].opcode == Opcode.IGET_OBJECT &&
+        ((code[it] as ReferenceInstruction).reference as FieldReference).type == content }
+    val click = code.indices.single { code[it].calls(REMOTE_VIEWS, "setOnClickPendingIntent") }
+    val call = code[click] as FiveRegisterInstruction
+    check(id.type == TEXT && read < click && code[read + 1].opcode == Opcode.IGET_OBJECT &&
+        code[click + 1].opcode == Opcode.RETURN_OBJECT && (code[click + 1] as OneRegisterInstruction).registerA == call.registerC)
+    val model = (code[read] as OneRegisterInstruction).registerA
+    val tmp = (code[read + 1] as OneRegisterInstruction).registerA
+    render.replaceInstruction(click, "invoke-static {v${call.registerC}, v${call.registerD}, v${call.registerE}}, " +
+        "$TAP->bind(${REMOTE_VIEWS}ILandroid/app/PendingIntent;)$REMOTE_VIEWS")
+    render.addInstructions(click + 1, "move-result-object v${call.registerC}")
+    render.addInstructions(read + 1, """
+        const-string v$tmp, "${id.name}"
+        invoke-static {v$model, v$tmp}, $TAP->content($OBJECT$TEXT)V
+    """.trimIndent())
+}

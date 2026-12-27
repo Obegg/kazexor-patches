@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchFeature.java
-// Java / Android API 26+ / 56 Native 2.6.0 Locket feature descriptors & 55+ AuroraI18n localization
+// Java / Android API 26+ / 81 Native 2.6.x Locket feature descriptors & 55+ AuroraI18n localization
 
 package app.zaxor.extension.locket;
 
@@ -293,6 +293,78 @@ public enum LocketPatchFeature {
             "G\u1eedi ri\u00eang cho t\u00f4i",
             "While on, new photos and videos are sent only to you, even when friends are selected.",
             "Khi b\u1eadt, \u1ea3nh v\u00e0 video m\u1edbi ch\u1ec9 g\u1eedi cho b\u1ea1n, k\u1ec3 c\u1ea3 khi \u0111ang ch\u1ecdn b\u1ea1n b\u00e8.",
+            false
+    ),
+    KEEP_FLASH(
+            "lk_kx_keep_flash",
+            Section.CAMERA_CAPTURE,
+            "Camera Torch Hold",
+            "Giữ đèn flash",
+            "Keep the torch on while the camera is visible.",
+            "Giữ đèn sáng khi camera đang hiển thị.",
+            false
+    ),
+    VIEWFINDER_TOOLS(
+            "lk_kx_viewfinder_tools",
+            Section.CAMERA_CAPTURE,
+            "Viewfinder Tools",
+            "Ngăn công cụ camera",
+            "Open camera controls from the viewfinder.",
+            "Mở các công cụ ngay trên kính ngắm.",
+            false
+    ),
+    SKIP_CROP(
+            "lk_kx_skip_crop",
+            Section.CAMERA_CAPTURE,
+            "Square Video Import",
+            "Nhập video vuông",
+            "With Gallery Video on, skip encoding compatible square videos.",
+            "Khi bật Video từ thư viện, bỏ qua mã hóa lại video vuông tương thích.",
+            false
+    ),
+    MOTION_STILL(
+            "lk_kx_motion_still",
+            Section.CAMERA_CAPTURE,
+            "Motion Photo Still",
+            "Ảnh tĩnh từ Motion Photo",
+            "With Gallery Video on, import only the still frame of a Motion Photo.",
+            "Khi bật Video từ thư viện, chỉ lấy ảnh tĩnh của Motion Photo.",
+            false
+    ),
+    FEED_LIKE(
+            "lk_kx_feed_like",
+            Section.FEED_GOLD,
+            "Double Tap Like",
+            "Chạm hai lần để thích",
+            "Double tap a History photo to send a heart.",
+            "Chạm hai lần vào ảnh trong Lịch sử để gửi tim.",
+            false
+    ),
+    HISTORY_LIBRARY(
+            "lk_kx_history_library",
+            Section.FEED_GOLD,
+            "History Search and Bookmarks",
+            "Tìm và đánh dấu Lịch sử",
+            "Search loaded moments by friend or date and bookmark them.",
+            "Tìm khoảnh khắc đã tải theo bạn bè hoặc ngày và đánh dấu.",
+            false
+    ),
+    WIDGET_LIKE(
+            "lk_kx_widget_like",
+            Section.WIDGET_PACKAGING,
+            "Widget Double Tap Like",
+            "Chạm hai lần trên widget",
+            "Double tap a widget to send a heart for that moment.",
+            "Chạm hai lần lên widget để thả tim cho khoảnh khắc đó.",
+            false
+    ),
+    WIDGET_FRIENDS(
+            "lk_kx_widget_friends",
+            Section.WIDGET_PACKAGING,
+            "Widget Friend Filter",
+            "Lọc bạn bè trên widget",
+            "Show only selected friends on the widget.",
+            "Chỉ hiện bạn bè đã chọn trên widget.",
             false
     ),
     DEFAULT_BACK_CAMERA(
@@ -583,8 +655,8 @@ public enum LocketPatchFeature {
             Section.PRIVACY_SECURITY,
             "Chat peek",
             "Xem trộm tin nhắn",
-            "Read chats without sending read receipts. Moment views are still reported.",
-            "Đọc tin nhắn mà không gửi trạng thái đã đọc. Lượt xem khoảnh khắc vẫn được báo.",
+            "Hold a message to preview it and suppress chat read receipts.",
+            "Giữ tin nhắn để xem trước và chặn báo đã đọc trong chat.",
             false
     ),
     FRIEND_DND(
@@ -761,10 +833,32 @@ public enum LocketPatchFeature {
         return AuroraI18n.localize(descEn, descVi);
     }
 
+    public String getWhenOnDescription() { return getDescription(); }
+
+    public String getWhenOffDescription() {
+        switch (this) {
+            case DEFAULT_BACK_CAMERA: return AuroraI18n.localize("Use the original camera direction.", "Dùng hướng camera gốc.");
+            case TIME_OFFSET: return AuroraI18n.localize("Use the original capture time.", "Dùng giờ chụp gốc.");
+            case WEATHER_LOCATION: return AuroraI18n.localize("Use the original weather location.", "Dùng vị trí thời tiết gốc.");
+            case UPLOAD_NOTICE: return AuroraI18n.localize("Keep the original upload alerts.", "Giữ thông báo tải lên gốc.");
+            case BATTERY_CAPTION: return AuroraI18n.localize("Leave the battery level out of captions.", "Không thêm mức pin vào chú thích.");
+            case CHAT_PEEK: return AuroraI18n.localize("Keep the original chat gestures and receipt settings.", "Giữ cử chỉ và thiết lập báo đã đọc gốc.");
+            case KEEP_FLASH: return AuroraI18n.localize("Let the camera control the torch.", "Để camera điều khiển đèn.");
+            case VIEWFINDER_TOOLS: return AuroraI18n.localize("Hide the camera tools button.", "Ẩn nút công cụ trên kính ngắm.");
+            case SKIP_CROP: return AuroraI18n.localize("Encode every imported video.", "Mã hóa lại mọi video nhập vào.");
+            case MOTION_STILL: return AuroraI18n.localize("Import the motion clip when available.", "Lấy đoạn video chuyển động nếu có.");
+            case FEED_LIKE: return AuroraI18n.localize("Keep the original photo gestures.", "Giữ cử chỉ xem ảnh gốc.");
+            case HISTORY_LIBRARY: return AuroraI18n.localize("Hide History search and retain bookmarks.", "Ẩn tìm kiếm và giữ lại dấu trang.");
+            case WIDGET_LIKE: return AuroraI18n.localize("Open the widget with one tap.", "Mở widget bằng một lần chạm.");
+            case WIDGET_FRIENDS: return AuroraI18n.localize("Show all eligible widget updates.", "Hiện mọi cập nhật widget hợp lệ.");
+            default: return AuroraI18n.localize("Use the original app behavior.", "Dùng hành vi gốc của ứng dụng.");
+        }
+    }
+
     public boolean matchesQuery(String query) {
         if (query == null || query.trim().isEmpty()) return true;
         String q = query.trim().toLowerCase(Locale.ROOT);
-        if (id.toLowerCase(Locale.ROOT).contains(q)) return true;
+        if (id.toLowerCase(Locale.ROOT).contains(q) || getWhenOffDescription().toLowerCase(Locale.ROOT).contains(q)) return true;
         return AuroraI18n.matchesCrossLanguage(q, getTitle(), titleEn, titleVi, id)
                 || AuroraI18n.matchesCrossLanguage(q, getDescription(), descEn, descVi, id)
                 || AuroraI18n.matchesCrossLanguage(q, section.getLocalizedTitle(), section.titleEn, section.titleVi, section.name());

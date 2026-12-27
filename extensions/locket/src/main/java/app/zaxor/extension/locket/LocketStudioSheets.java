@@ -329,9 +329,11 @@ public final class LocketStudioSheets {
         boolean stamp = LocketSettings.isActive(LocketPatchFeature.TIMESTAMPS_COPY);
         boolean captions = LocketSettings.isActive(LocketPatchFeature.CAPTION_PACKS);
         String[] base = vi ? CAPTION_PRESETS_VI : CAPTION_PRESETS_EN;
-        int offset = stamp ? 1 : 0;
+        String battery = LocketHooks.timeCaption("").replace("·", "").trim();
+        int offset = (stamp ? 1 : 0) + (battery.isEmpty() ? 0 : 1);
         String[] items = new String[offset + (captions ? base.length : 0)];
         if (stamp) items[0] = "◷ " + now;
+        if (!battery.isEmpty()) items[offset - 1] = battery;
         if (captions) System.arraycopy(base, 0, items, offset, base.length);
         return items;
     }
