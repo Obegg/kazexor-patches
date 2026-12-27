@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.8** (`dev`) · **314 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.8** (`dev`) · **315 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -133,6 +133,7 @@
 | **Locket Play Store Update Shield** | Raises the APK version code to discourage automatic replacement by the Play Store. |
 | **Locket Pocket Shutter Protection** | Block camera taps when the proximity sensor detects a cover. |
 | **Locket Private Photo Draft** | Save one photo draft on this device. Saving again replaces it. |
+| **Locket Private Upload** | While on, new photos and videos are sent only to you, even when friends are selected. |
 | **Locket Private Widget Placeholder** | Replace the next widget update with a private placeholder until disabled and refreshed. |
 | **Locket Profile Contact Mask** | Hide phone and email on the profile screen. |
 | **Locket Quick Tile &amp; Shortcut Launcher** | Registers a Quick Settings tile and dynamic launcher shortcut for 1-tap Locket Aurora Hub access. |
