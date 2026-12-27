@@ -5,6 +5,7 @@
  */
 package app.zaxor.patches.zalo
 
+import com.android.tools.smali.dexlib2.iface.Method
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -753,15 +754,7 @@ internal val chatHeadsPatch = patch {
             }
             if (controllerClassType != null) {
                 val controllerCls = mutableClassDefBy(controllerClassType)
-                val visToggle = controllerCls.methods.firstOrNull { m ->
-                    m.returnType == "V" && m.parameterTypes == listOf("Z") &&
-                        m.implementation?.instructions?.any { ins ->
-                            ((ins as? ReferenceInstruction)?.reference as? MethodReference)?.let { ref ->
-                                ref.name == "setVisibility" && ref.parameterTypes == listOf("I") &&
-                                    ref.definingClass == ZALO_HOST_FRAME_LAYOUT
-                            } == true
-                        } == true
-                }
+                val visToggle = controllerCls.methods.firstOrNull(::isOverlayVisibilityToggle)
                 if (visToggle != null) {
                     val vInsns = visToggle.implementation!!.instructions.toList()
                     var patchedVis = false
@@ -841,5 +834,16 @@ internal val chatHeadsPatch = patch {
             registerHooks(PatchId.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, initializer, service, posture, router, *wmHookedMethods.toTypedArray())
             attachZaxorSettings("attachChatHeads")
             return@execute
+    }
+}
+
+/** The controller method that shows or hides the Mini Chat host. R8 may type the call as `View`. */
+internal fun isOverlayVisibilityToggle(method: Method): Boolean {
+    if (method.returnType != "V" || method.parameterTypes.map(CharSequence::toString) != listOf("Z")) return false
+    val refs = method.implementation?.instructions?.mapNotNull { (it as? ReferenceInstruction)?.reference } ?: return false
+    val castsHost = refs.any { it is TypeReference && it.type == ZALO_HOST_FRAME_LAYOUT }
+    return refs.any {
+        it is MethodReference && it.name == "setVisibility" && it.parameterTypes.map(CharSequence::toString) == listOf("I") &&
+            (it.definingClass == ZALO_HOST_FRAME_LAYOUT || (castsHost && it.definingClass == "Landroid/view/View;"))
     }
 }

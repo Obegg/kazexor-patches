@@ -3424,7 +3424,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ChatHeadsPatch.kt",
-          "line": 363,
+          "line": 364,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "initializer.addInstructionsWithLabels(returnIndex, \"\"\"",
           "originalLine": 89
