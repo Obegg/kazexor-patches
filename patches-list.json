@@ -10120,7 +10120,7 @@
           "key": "personalMapsKey",
           "title": "Android-restricted Maps SDK key",
           "description": "This key is embedded in the APK. Restrict it to your signed application.",
-          "required": true,
+          "required": false,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": null,
           "values": null

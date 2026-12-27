@@ -249,7 +249,7 @@ val labOcr = patch(
 
 private val personalMapsKey = stringOption(
     key = "personalMapsKey", default = null, title = "Android-restricted Maps SDK key",
-    description = "This key is embedded in the APK. Restrict it to your signed application.", required = true,
+    description = "This key is embedded in the APK. Restrict it to your signed application.", required = false,
 )
 
 private const val MAPS_KEY_METADATA = "com.google.android.geo.API_KEY"
@@ -285,6 +285,11 @@ val labMaps = patch(
     personalMapsKey()
     execute {
         val key = personalMapsKey.value?.trim().orEmpty()
+        // No key is not an error: "select all" includes this patch, and failing would abort the whole run.
+        if (key.isEmpty()) {
+            java.util.logging.Logger.getLogger("KazeXor").warning("Personal Maps SDK Credential skipped: no key supplied.")
+            return@execute
+        }
         require(mapsApiKeyOption.value.isNullOrBlank() || mapsApiKeyOption.value?.trim() == key) {
             "Choose one Maps SDK credential. Two different keys were supplied."
         }
