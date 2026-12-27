@@ -198,7 +198,10 @@ public class InboxSwipeRobolectricTest {
         assertEquals(preview, ChatTags.decoratePreviewWithTags(activity, "other", preview, false));
         // Tags and row badges are independent of the filter tabs (issue #404).
         InboxFilter.setEnabled(activity, false);
-        assertEquals(result, ChatTags.decoratePreviewWithTags(activity, "fixture", preview, false));
+        CharSequence filterOff = ChatTags.decoratePreviewWithTags(activity, "fixture", preview, false);
+        assertEquals(result.toString(), filterOff.toString());
+        assertEquals(1, ((android.text.Spanned) filterOff)
+            .getSpans(0, filterOff.length(), ChatTags.TagPillSpan.class).length);
         InboxFilter.setEnabled(activity, true);
         assertTrue(ChatTags.isEnabled(activity));
         ChatTags.setEnabled(activity, false);
