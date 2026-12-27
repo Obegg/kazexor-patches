@@ -1,3 +1,14 @@
+## [1.165.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.13...v1.165.0-dev.14) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **aurora:** translate app settings strings into 23 more languages ([b40a0d5](https://github.com/k4z3x0r/kazexor-patches/commit/b40a0d598d172bd9eae5f4c07ae2e2036085f83c))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.14/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.14/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.14/NOTICE)
+
 ## [1.165.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.12...v1.165.0-dev.13) (2026-12-27)
 
 ### 🐛 Bug Fixes
