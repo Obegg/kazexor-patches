@@ -1,3 +1,20 @@
+## [1.165.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.3...v1.165.0-dev.4) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** send a held-back view report on request while Ghost Mode is on ([e548c00](https://github.com/k4z3x0r/kazexor-patches/commit/e548c00bc895882d5dd6fd9e11ab6cd2ee60ddfe))
+
+### 🐛 Bug Fixes
+
+* **l10n:** join surrogate pairs and drop lone halves before writing packs ([3000e9c](https://github.com/k4z3x0r/kazexor-patches/commit/3000e9c3ce9d0e882d4e9da2b3de5c341fadea9d))
+* **locket:** describe Ghost Mode as it works; record Netflix clone startup finding ([c5dd72b](https://github.com/k4z3x0r/kazexor-patches/commit/c5dd72bdf81eabcebde2f40a14b7a5871fba6639))
+* **zalo:** keep the overflow button, drop the menu red dot, let chat tags work without filter tabs ([4d91b3d](https://github.com/k4z3x0r/kazexor-patches/commit/4d91b3dbedb0c809770d8491bc114494a5aaebb4)), references [#414](https://github.com/k4z3x0r/kazexor-patches/issues/414) [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401) [#404](https://github.com/k4z3x0r/kazexor-patches/issues/404)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.4/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.4/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.4/NOTICE)
+
 ## [1.165.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.2...v1.165.0-dev.3) (2026-12-26)
 
 ### ✨ New Features
