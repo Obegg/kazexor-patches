@@ -4,8 +4,8 @@
   "generated_at": "2026-12-16T17:02:17Z",
   "repositories_probed": 400,
   "active_external_providers": 21,
-  "portfolio_apps_count": 6,
-  "total_live_kazexor_patches": 277,
+  "portfolio_apps_count": 7,
+  "total_live_kazexor_patches": 329,
   "total_unique_external_candidates": 269,
   "global_status_counts": {
     "EXCLUDED": 105,
@@ -209,12 +209,6 @@
     {
       "app_name": "1.1.1.1 WARP",
       "package_name": "com.cloudflare.onedotonedotonedotone",
-      "status": "REMOVED_BY_OWNER",
-      "rationale": "Owner narrowed repository strictly to Zalo and Locket (PR #341)."
-    },
-    {
-      "app_name": "Booking",
-      "package_name": "com.booking",
       "status": "REMOVED_BY_OWNER",
       "rationale": "Owner narrowed repository strictly to Zalo and Locket (PR #341)."
     },
@@ -5356,6 +5350,17 @@
       "target_version_code": 348119500,
       "apk_sha256": "c86fbb8f11d259b5236fa6d823a28c922e5f185431f1bb251375fb883155b84f",
       "our_patch_count": 62,
+      "external_providers_count": 0,
+      "external_providers": [],
+      "candidates": []
+    },
+    "com.booking": {
+      "app_name": "Booking",
+      "package_name": "com.booking",
+      "target_version": "71.8.1",
+      "target_version_code": 32257,
+      "apk_sha256": "dedad017d76f47c8087e615c0dfa755640e9a3d2ef887cb1b5f5b0781f463203",
+      "our_patch_count": 9,
       "external_providers_count": 0,
       "external_providers": [],
       "candidates": []

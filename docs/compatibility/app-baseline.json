@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generatedUtc": "2026-12-23T07:00:53.405184+00:00",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
-  "catalogVersion": "1.161.0",
+  "catalogVersion": "1.165.0-dev.14",
   "summary": {
-    "totalApps": 6,
-    "totalPatches": 300,
+    "totalApps": 7,
+    "totalPatches": 329,
     "singleTargetPerAppEnforced": false,
-    "reaVerifiedApps": 6,
+    "reaVerifiedApps": 7,
     "deviceVerifiedApps": 0,
     "deviceTestedApps": 0,
     "deviceLaunchPassedApps": 0
@@ -225,6 +225,44 @@
         "590.0.0.61.199"
       ],
       "researchPath": "engineering/messenger-591.md"
+    },
+    {
+      "id": 7,
+      "slug": "booking",
+      "appName": "Booking",
+      "packageName": "com.booking",
+      "activeBaseline": {
+        "versionName": "71.8.1",
+        "versionCode": 32257,
+        "minSdk": 32,
+        "targetSdk": 37,
+        "baseApkSha256": "dedad017d76f47c8087e615c0dfa755640e9a3d2ef887cb1b5f5b0781f463203",
+        "splitSha256": {
+          "split_config.arm64_v8a.apk": "6d267c454313cee7117048c79b85edea6a5a6bf0ef30900dcea95b1f21122ffc",
+          "split_config.xxhdpi.apk": "144ed6bf4ce3dbd0e98623ef37668fa9b9d238098061e4d936015609c6b215d6"
+        },
+        "splitCount": 2,
+        "totalDexCount": 17,
+        "abis": [
+          "arm64-v8a"
+        ]
+      },
+      "patchRegistry": {
+        "patchCount": 9,
+        "declaredStableVersions": [
+          "71.8.1"
+        ],
+        "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt"
+      },
+      "verification": {
+        "status": "REAL_DEVICE_TEST_REQUIRED",
+        "deviceTested": false,
+        "note": "Stock split inventory only. Morphe application and on-device behavior require validation."
+      },
+      "historicalVersions": [
+        "71.8"
+      ],
+      "researchPath": "research/apps/booking"
     }
   ]
 }

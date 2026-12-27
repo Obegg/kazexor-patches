@@ -1,6 +1,26 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.14** (`dev`) · **320 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.14** (`dev`) · **329 patches** across **7 apps** · back to [README](README.md)
+
+---
+
+## Booking (com.booking)
+
+<img src="https://publicmetadata.co.uk/com.booking" width="48" height="48" alt="">
+
+**Supported versions:** `71.8.1`
+
+| Patch | Details |
+|---|---|
+| **Booking Attraction Schedule Privacy** | Optionally remove the visit date and time slot from shared attraction links. |
+| **Booking Flight Link Only** | Optionally share the flight URL without the introductory sentence. Keeps the chooser and title. |
+| **Booking Isolated Travel Profile** | Install a separate com.booking.x0r instance with independent provider authorities and local permissions. |
+| **Booking Readable Loading Status** | Optionally supplies a readable fallback when Booking's loading message is empty. |
+| **Booking Recent Search Limit** | Choose a limit of 1–9 recent searches on Home without deleting saved history. |
+| **Booking Reduced Press Motion** | Optionally skip the scale animation on Booking buttons, chips, checkboxes and radio controls. |
+| **Booking Stay Details Privacy** | Optionally omit dates, guest counts, child ages and room details from shared property links. |
+| **Booking Summary Spacing** | Set vertical gaps between sections on the first stay summary and the car rental summary. |
+| **Booking Travel Controls** | Adds local controls to Booking Settings with a launcher shortcut and an optional floating button. |
 
 ---
 

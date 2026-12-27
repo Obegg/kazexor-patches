@@ -1029,6 +1029,285 @@
       ]
     },
     {
+      "name": "Booking Attraction Schedule Privacy",
+      "description": "Optionally remove the visit date and time slot from shared attraction links.",
+      "default": true,
+      "category": "Booking · Sharing",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Flight Link Only",
+      "description": "Optionally share the flight URL without the introductory sentence. Keeps the chooser and title.",
+      "default": true,
+      "category": "Booking · Sharing",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Isolated Travel Profile",
+      "description": "Install a separate com.booking.x0r instance with independent provider authorities and local permissions.",
+      "default": false,
+      "category": "Booking · Packaging",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Readable Loading Status",
+      "description": "Optionally supplies a readable fallback when Booking's loading message is empty.",
+      "default": true,
+      "category": "Booking · Accessibility",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Recent Search Limit",
+      "description": "Choose a limit of 1–9 recent searches on Home without deleting saved history.",
+      "default": true,
+      "category": "Booking · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Reduced Press Motion",
+      "description": "Optionally skip the scale animation on Booking buttons, chips, checkboxes and radio controls.",
+      "default": true,
+      "category": "Booking · Display",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Stay Details Privacy",
+      "description": "Optionally omit dates, guest counts, child ages and room details from shared property links.",
+      "default": true,
+      "category": "Booking · Sharing",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Summary Spacing",
+      "description": "Set vertical gaps between sections on the first stay summary and the car rental summary.",
+      "default": true,
+      "category": "Booking · Accessibility",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Booking Travel Controls",
+      "description": "Adds local controls to Booking Settings with a launcher shortcut and an optional floating button.",
+      "default": true,
+      "category": "Booking · Settings",
+      "compatiblePackages": [
+        {
+          "packageName": "com.booking",
+          "name": "Booking",
+          "description": "Booking.com travel and accommodation",
+          "apkFileType": "APKS",
+          "appIconColor": "#003B95",
+          "signatures": [
+            "6ac8c8a9e6f36e14e52a0a0515a36b7066e720a1b0c8a1b059e0781750a87199"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "71.8.1",
+              "versionCodes": {
+                "ARM64_V8A": 32257
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Bottom Navigation Customizer & Minimal Top Bar",
       "description": "Hides and reorders Zalo bottom navigation tabs and streamlines the top bar for a cleaner workspace.",
       "default": true,

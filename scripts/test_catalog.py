@@ -1,4 +1,7 @@
 """Regression tests for the release catalog, issue forms and offline Markdown checks."""
+import base64
+import gzip
+import re
 import hashlib
 import importlib.util
 import json
@@ -53,7 +56,7 @@ class CatalogTests(unittest.TestCase):
     def assert_candidate_catalog_and_baseline(self, data):
         expected = {'com.locket.Locket': 73, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 15,
-                    'com.facebook.orca': 62}
+                    'com.facebook.orca': 62, 'com.booking': 9}
         names = set()
         counts = {}
         preview_contract = load_zalo_preview_verifier()
@@ -67,6 +70,14 @@ class CatalogTests(unittest.TestCase):
             names.add(name)
             package, = patch["compatiblePackages"]
             key = package["packageName"]
+            if key == "com.booking":
+                target, = package["targets"]
+                self.assertEqual((target["version"], target["versionCodes"], target["minSdk"], target["isExperimental"]),
+                                 ("71.8.1", {"ARM64_V8A": 32257}, 32, False))
+                self.assertEqual(package["apkFileType"], "APKS")
+                self.assertEqual(patch["default"], patch["name"] != "Booking Isolated Travel Profile")
+                inventory = json.loads((ROOT / "research/apps/booking/versions/71.8.1/inventory.json").read_bytes())
+                self.assertEqual(package["signatures"], [inventory["signerSha256"]])
             if key == "com.zing.zalo":
                 old, *extra = package["targets"]
                 self.assertEqual((old["version"], old["minSdk"], old["isExperimental"]),
@@ -106,6 +117,35 @@ class CatalogTests(unittest.TestCase):
         self.assertFalse(capcut["verification"]["deviceTested"])
         registry = json.loads((ROOT / "docs/provenance-registry.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchCount"] for a in registry["applications"]}, expected)
+
+    def test_booking_offline_pack_and_evidence(self):
+        from build_all_apps_l10n import CORE_CODES, extract_app_strings
+        ext = ROOT / "extensions/booking"
+        keys = extract_app_strings(ext)
+        self.assertEqual(len(keys), 18)
+        generated = (ext / "src/main/java/app/zaxor/aurora/AuroraAppL10nGenerated.java").read_text(encoding="utf8")
+        key_block, packed = generated.split("PACKED_CHUNKS = new String[] {", 1)
+        self.assertEqual(re.findall(r'"([^"\n]+)"', key_block.split("KEYS = new String[] {")[1]), keys)
+        raw = gzip.decompress(base64.b64decode("".join(re.findall(r'"([A-Za-z0-9+/=]+)"', packed)))).decode()
+        rows = [line.split("\t") for line in raw.splitlines()]
+        self.assertEqual(len(rows), len({row[0] for row in rows}))
+        labels = json.loads((ROOT / "research/apps/booking/versions/71.8.1/labels.json").read_bytes())
+        self.assertTrue(CORE_CODES <= labels.keys())
+        table = {row[0]: row[1:] for row in rows}
+        for code, values in labels.items():
+            self.assertEqual(set(values), set(keys))
+            self.assertEqual(table[code], [values[key] for key in keys])
+            self.assertTrue(all(value.strip() for value in table[code]))
+        baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
+        app, = (a for a in baseline["apps"] if a["slug"] == "booking")
+        stock = app["activeBaseline"]
+        inventory = json.loads((ROOT / "research/apps/booking/versions/71.8.1/inventory.json").read_bytes())
+        self.assertEqual({f["file"]: f["sha256"] for f in inventory["files"]},
+                         {"base.apk": stock["baseApkSha256"], **stock["splitSha256"]})
+        for path in (ROOT / "engineering/provenance-decisions").glob("booking-*.json"):
+            decision = json.loads(path.read_bytes())
+            self.assertEqual(decision["target"], {k: stock[k] for k in ("versionName", "versionCode", "baseApkSha256")})
+            self.assertTrue(all((ROOT / file).is_file() for file in decision["evidence"]))
 
     def test_zalo_bundle_preview_verifier(self):
         verifier = load_zalo_preview_verifier()
@@ -239,7 +279,10 @@ class CatalogTests(unittest.TestCase):
         messenger = {(p["packageName"], p["name"]) for p in registry["patches"]
                      if p["packageName"] == "com.facebook.orca" and p["classification"] == "ORIGINAL"}
         self.assertEqual(len(messenger), 62)
-        self.assertEqual(allowed | restored | research | capcut | locket_additions | zalo_ui | messenger,
+        decisions = [json.loads(p.read_bytes()) for p in (ROOT / "engineering/provenance-decisions").glob("booking-*.json")]
+        booking = {(d["package"], d["patch"]) for d in decisions if d["classification"] == "ORIGINAL"}
+        self.assertEqual(len(booking), 9)
+        self.assertEqual(booking | allowed | restored | research | capcut | locket_additions | zalo_ui | messenger,
                          {(p["compatiblePackages"][0]["packageName"], p["name"]) for p in catalog})
         for patch in catalog:
             package, = patch["compatiblePackages"]

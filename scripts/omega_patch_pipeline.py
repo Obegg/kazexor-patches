@@ -47,7 +47,7 @@ DEFAULT_LOCAL_TEST_PASS_FILE = pathlib.Path.home() / ".kazexor" / "signing" / "k
 CLONE_PATCH_NAMES: Dict[str, str] = {
     "capcut": "CapCut Isolated Workspace",
     "warp1111": "WARP Side-by-Side Clone Package",
-    "booking": "Booking Side-by-Side Clone Package",
+    "booking": "Booking Isolated Travel Profile",
     "duolingo": "Duolingo Side-by-Side Clone Package",
     "facebook": "Facebook Side-by-Side Clone Package",
     "fblite": "Facebook Lite Side-by-Side Clone Package",
@@ -122,8 +122,8 @@ def prepare_stock_input(app_entry: Dict[str, Any]) -> Dict[str, Any]:
         if [p.name for p in splits] != ["split_executorch.apk"] or sha256_file(splits[0]) != baseline["executorchSha256"]:
             raise RuntimeError("Messenger requires the verified executorch split from the same installation")
     pinned = baseline.get("splitSha256")
-    if slug == "capcut" and not pinned:
-        raise RuntimeError("Missing verified CapCut split inventory")
+    if slug in {"capcut", "booking"} and not pinned:
+        raise RuntimeError(f"Missing verified {slug} split inventory")
     if pinned is not None:
         if len(splits) != baseline["splitCount"] or {sp.name for sp in splits} != set(pinned):
             raise RuntimeError(f"Unexpected split inventory for {slug}")

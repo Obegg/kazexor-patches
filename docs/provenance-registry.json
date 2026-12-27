@@ -5,13 +5,12 @@
   "kazexorSection7AdditionalTerms": false,
   "morpheSection7cPreserved": true,
   "summary": {
-    "totalApplications": 6,
-    "totalPatches": 314,
+    "totalApplications": 7,
+    "totalPatches": 329,
     "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
       "com.amazon.mp3",
-      "com.booking",
       "com.cloudflare.onedotonedotonedotone",
       "com.duolingo",
       "com.facebook.katana",
@@ -182,6 +181,17 @@
       "license": "GPL-3.0-or-later",
       "upstreamRepos": [],
       "evidence": "Written for this repository against the inspected stock APK; see engineering/messenger-591.md."
+    },
+    {
+      "slug": "booking",
+      "appName": "Booking",
+      "packageName": "com.booking",
+      "targetVersion": "71.8.1",
+      "patchCount": 9,
+      "classification": "VERIFIED_ORIGINAL",
+      "license": "GPL-3.0-or-later",
+      "upstreamRepos": [],
+      "evidence": "Stock split inventory and DEX selectors in research/apps/booking/versions/71.8.1/. See the nine Booking decisions in engineering/provenance-decisions/."
     }
   ],
   "removedComponents": [
@@ -10328,6 +10338,204 @@
           "originalLine": 610
         }
       ]
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Attraction Schedule Privacy",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 125,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Attraction Schedule Privacy\",",
+        "originalLine": 108
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 132,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 115
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Flight Link Only",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 157,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Flight Link Only\",",
+        "originalLine": 137
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 164,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 144
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Isolated Travel Profile",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 335,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Isolated Travel Profile\",",
+        "originalLine": 298
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 341,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 304
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Readable Loading Status",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 183,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Readable Loading Status\",",
+        "originalLine": 160
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 190,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 167
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Recent Search Limit",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 217,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Recent Search Limit\",",
+        "originalLine": 191
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 224,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 198
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Reduced Press Motion",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 250,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Reduced Press Motion\",",
+        "originalLine": 219
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 257,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 226
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Stay Details Privacy",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 97,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Stay Details Privacy\",",
+        "originalLine": 84
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 104,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 91
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Summary Spacing",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 313,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Summary Spacing\",",
+        "originalLine": 281
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 320,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 288
+        }
+      ],
+      "upstream": []
+    },
+    {
+      "packageName": "com.booking",
+      "name": "Booking Travel Controls",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+        "line": 79,
+        "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+        "anchor": "name = \"Booking Travel Controls\",",
+        "originalLine": 69
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
+          "line": 86,
+          "commit": "4139f04fb03d4a970fa64bd5a68050ab8b645ff7",
+          "anchor": "execute {",
+          "originalLine": 76
+        }
+      ],
+      "upstream": []
     }
   ]
 }

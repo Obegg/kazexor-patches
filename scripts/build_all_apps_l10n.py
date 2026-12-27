@@ -274,6 +274,14 @@ def shared_hub_strings(ext_dir: pathlib.Path) -> Set[str]:
 
 def extract_app_strings(ext_dir: pathlib.Path) -> List[str]:
     """Extract all translatable English UI strings for a given extension."""
+    if ext_dir.name == "booking":
+        source = (ext_dir / "src/main/java/app/zaxor/extension/booking/BookingPatchFeature.java").read_text(encoding="utf8")
+        labels = set(re.findall(r'localized\(\s*"([^"\n]+)"', source))
+        for block in re.findall(r'(?ms)^    [A-Z_]+\(BookingHooks\..*?\)[,;]', source):
+            title, _, detail, _ = JAVA_STR_RE.findall(block)
+            labels.update((title, detail))
+        return sorted(labels)
+
     if ext_dir.name == "capcut":
         source = (ext_dir / "src/main/java/app/zaxor/extension/capcut/CreatorSettings.java").read_text(encoding="utf8")
         labels = set(re.findall(r'AuroraI18n\.localize\(\s*"([^"\n]+)"', source))
@@ -632,7 +640,16 @@ def main() -> int:
         if ext_name == "booking":
             source = ROOT / "research/apps/booking/versions/71.8.1/labels.json"
             reviewed = json.loads(source.read_text(encoding="utf-8"))
+            if not CORE_CODES <= reviewed.keys() or not keys:
+                raise ValueError("Booking core locale or UI keys missing")
+            for code, row in reviewed.items():
+                if set(row) != set(keys) or any(not isinstance(v, str) or not v.strip() or
+                                                any(c in v for c in "\t\r\n\ufffd") for v in row.values()):
+                    raise ValueError(f"Invalid Booking labels for {code}")
             translations = {code: {**cache, **reviewed.get(code, {})} for code, cache in lang_caches.items()}
+            if args.app == "booking":
+                lang_caches = translations
+            print(f"  Booking reviewed labels: {len(reviewed)} locales x {len(keys)} keys")
         out_path, gz_len = emit_app_java(EXTENSIONS_DIR / ext_name, keys, translations)
         total_gz += gz_len
         print(f"  {ext_name:14s}: {len(keys):4d} keys -> {gz_len / 1024:5.1f} KB GZIP ({out_path.relative_to(ROOT).as_posix()})")

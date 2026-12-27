@@ -35,7 +35,7 @@ HISTORICAL_VERSIONS: Dict[str, List[str]] = {
 
 CONSTANTS_FILES: Dict[str, str] = {
     "warp1111": "patches/src/main/kotlin/app/zaxor/patches/warp1111/shared/Warp1111Constants.kt",
-    "booking": "patches/src/main/kotlin/app/zaxor/patches/booking/shared/BookingConstants.kt",
+    "booking": "patches/src/main/kotlin/app/zaxor/patches/booking/BookingPatches.kt",
     "duolingo": "patches/src/main/kotlin/app/zaxor/patches/duolingo/shared/DuolingoConstants.kt",
     "facebook": "patches/src/main/kotlin/app/zaxor/patches/facebook/shared/FacebookConstants.kt",
     "fblite": "patches/src/main/kotlin/app/zaxor/patches/fblite/shared/FbLiteConstants.kt",

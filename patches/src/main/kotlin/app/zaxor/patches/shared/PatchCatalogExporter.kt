@@ -40,6 +40,18 @@ private fun exportCatalogJson(version: String, patches: Set<Patch>, destination:
         .setPrettyPrinting()
         .create()
 
+    // Verify the bundle against the same pinned Booking target used by the patch declarations.
+    val booking = patches.filter { patch -> patch.compatibility.orEmpty().any { it.packageName == "com.booking" } }
+    require(booking.size == 9 && booking.map { it.name }.distinct().size == booking.size) {
+        "Expected nine distinct Booking patches, found ${booking.size}"
+    }
+    booking.forEach { patch ->
+        val compat = requireNotNull(patch.compatibility).single()
+        val target = compat.targets.single()
+        require(compat.apkFileType?.name == "APKS" && target.version == "71.8.1" && target.minSdk == 32 &&
+            target.versionCodes?.mapKeys { it.key.name } == mapOf("ARM64_V8A" to 32257) &&
+            patch.default == (patch.name != "Booking Isolated Travel Profile")) { "Invalid Booking target: ${patch.name}" }
+    }
     val patchesArray = JsonArray()
     patches.sortedBy { it.name.orEmpty() }.forEach { patch ->
         val entry = JsonObject()
