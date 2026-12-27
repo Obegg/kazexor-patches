@@ -74,6 +74,27 @@ public class PhotosExtensionLogicTest {
     }
 
     @Test
+    public void testSanitizeSharedLinksDefaultOnRespectsSavedPreferenceAndAppliedGate() {
+        PhotosPatchFeature feature = PhotosPatchFeature.SANITIZE_SHARED_LINKS;
+        PhotosSettings.resetForTesting(mockPrefs);
+        assertTrue(PhotosSettings.isFeatureToggledOn(feature));
+        assertFalse(PhotosSettings.isFeatureActive(feature));
+
+        PhotosSettings.markApplied(feature.id);
+        assertTrue(PhotosSettings.isFeatureActive(feature));
+        PhotosSettings.setFeatureToggledOn(feature, false);
+        assertFalse(PhotosSettings.isFeatureToggledOn(feature));
+        assertFalse(PhotosSettings.isFeatureActive(feature));
+
+        PhotosSettings.resetForTesting(mockPrefs);
+        PhotosSettings.markApplied(feature.id);
+        assertFalse(PhotosSettings.isFeatureToggledOn(feature));
+        PhotosSettings.resetNonSecurityDefaults();
+        assertTrue(PhotosSettings.isFeatureToggledOn(feature));
+        assertTrue(PhotosSettings.isFeatureActive(feature));
+    }
+
+    @Test
     public void testShareUrlSanitizer() {
         String dirty = "Check out (https://photos.app.goo.gl/abc123?utm_source=android&si=xyz99&key=keepMe#top) and HTTPS://example.com/#/album?utm_source=x.";
         String clean = PhotosHooks.sanitizeTextUrls(dirty);

@@ -39,6 +39,8 @@
 
 ## 5. Privacy & Security (2 Patches)
 
+The `sanitize_shared_links` in-app switch defaults to ON when no preference is saved. This does not change the defaults of the other Clean Share features.
+
 | Patch Name | Default | Controlled Feature IDs | Behavior |
 | :--- | :---: | :--- | :--- |
 | **Clean share & EXIF privacy guard** | ON | `auto_scrub_exif_on_share`, `exif_privacy_scrubber`, `sanitize_shared_links` | **Auto-Scrub EXIF/GPS on Share:** transparently strips GPS coordinates, camera EXIF, XMP, IPTC & Motion trailers losslessly on JPEG shares (`ACTION_SEND` / `ACTION_SEND_MULTIPLE`) while preserving Orientation & ICC color via owned read-only `PhotosCleanShareProvider` (Clone-compatible), strips URL tracking parameters (`utm_*`, `fbclid`, `gclid`, `si`, `igsh`), includes the manual SAF EXIF Privacy Lab, and binds the **Real-Time Auto-Geo Upload Interceptor** (`PhotosPatchKernel.bindUploadGeoUriInterceptor` -> `PhotosGeoCaptureGuardian.prepareGeoStampedUploadUri`) so newly captured Photos (`JPEG`), Videos (`MP4/MOV/3GP`), `PNG`, and `WebP` missing camera GPS automatically embed the device's real live Fused/Network/GPS coordinates, address, and authentic unspoofed camera hardware before cloud backup (while preserving existing real GPS and leaving old unrelated media untouched). |
