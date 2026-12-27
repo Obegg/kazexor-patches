@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.10** (`dev`) · **315 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.10** (`dev`) · **319 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -88,6 +88,7 @@
 | **Locket Account Export &amp; ZIP Media Saver** | Request an account export in Locket settings and save supported media from a ZIP you select. Archive contents depend on Locket. |
 | **Locket Aurora Control Hub** | Installs an exclusive native Settings entry, dynamic launcher shortcut, Aurora v6.0 Hub (222+ languages &amp; .kxprof backup), and opt-in floating pill (default OFF). |
 | **Locket Auto-Save Moments** | Save new photos and videos from friends to the gallery, once each. |
+| **Locket Battery Time Caption** | Add the battery level to the time caption. |
 | **Locket Black System Bars** | Request black status and navigation bars where Android allows it. |
 | **Locket Camera Grid and Level** | Show a rule-of-thirds grid and a tilt indicator. |
 | **Locket Camera JPEG Size Limit** | Limit camera JPEGs to 1600 pixels on the longest side. |
@@ -98,6 +99,7 @@
 | **Locket Copy Current Time** | Add the current time with seconds to the caption menu. |
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
+| **Locket Default Back Camera** | Open the camera facing away from you. |
 | **Locket Email Sign-In Unlocker** | Keeps direct Email sign-in visible alongside phone authentication on Locket login screens. |
 | **Locket Extended Captions** | Raise the caption limit to 1000 characters and 100 lines. The server may still reject it. |
 | **Locket Film Strip Poster** | Arrange 2 to 4 selected photos in a vertical film strip. |
@@ -145,11 +147,13 @@
 | **Locket Stealth Moment &amp; Chat Ghost** | Stops moment view reports and chat read receipts. |
 | **Locket Studio Share Sheet** | Save a JPEG copy and open the Android share sheet. |
 | **Locket Text Size** | Apply the text scale selected in advanced settings. |
+| **Locket Time Caption Offset** | Shift the time caption by the minutes you set. |
 | **Locket Two-Photo Collage** | Place a second photo beside the first in the studio. |
 | **Locket Ultra-Wide Lens** | Request the separate ultra-wide lens on supported devices. |
 | **Locket Video Upload Size** | Show the local video size in bytes before a new upload. |
 | **Locket Viewfinder Rotation** | Allow the viewfinder to follow screen rotation. |
 | **Locket Volume Key Countdown** | Uses either volume key in Locket to display a 3-second countdown without taking a photo. |
+| **Locket Weather Location Override** | Use the coordinates you set for weather captions. |
 | **Locket Widget Image Styling** | Round widget photo corners or dim photos at night on their next update. |
 | **Locket Widget Refresh &amp; Battery Guard** | Limit repeated updates separately for each home widget while battery saver is active. |
 
