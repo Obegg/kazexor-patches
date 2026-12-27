@@ -679,8 +679,7 @@ public final class PhotosSettingsDialog extends Dialog {
                                 ? PhotosI18n.hub("sub_auto_scrub_on")
                                 : PhotosI18n.hub("sub_manual_saf"), "violet", "PRIVACY", "1"},
                 {"local_vault", PhotosI18n.hub("studio_local_vault"),
-                        PhotosLocalVaultEngine.listLocalVaultEntries(host).size()
-                                + PhotosI18n.hub("sub_locked_decoy"), "violet", "PRIVACY", "1"},
+                        PhotosI18n.t("Browse encrypted files", "Xem tệp đã mã hóa"), "violet", "PRIVACY", "1"},
                 {"hygiene", PhotosI18n.hub("studio_hygiene"),
                         PhotosI18n.hub("sub_hygiene"), "amber", "TOOLS", "1"},
                 {"viewer", PhotosI18n.hub("studio_viewer"),

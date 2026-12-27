@@ -250,41 +250,43 @@ class PhotosExtensionSyncTest {
         assertFalse(PhotosPatchKernel.isAmoledEligibleSurfaceColor("gm3_sys_color_dark_primary", "#ffa8c7fa", false))
 
         assertEquals(
-            "app.revanced.android.gms",
+            "app.morphe.android.gms",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms"),
         )
         assertEquals(
-            "content://app.revanced.android.gms.phenotype/photos",
+            "content://app.morphe.android.gms.phenotype/photos",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("content://com.google.android.gms.phenotype/photos"),
         )
         assertEquals(
-            "app.revanced.android.gms.phenotype.service.START",
+            "app.morphe.android.gms.phenotype.service.START",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.service.START"),
         )
         assertEquals(
-            "app.revanced.android.mdd.service.START",
+            "app.morphe.android.mdd.service.START",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.mdd.service.START"),
         )
         assertEquals(
-            "app.revanced.android.gms.auth.service.START",
+            "app.morphe.android.gms.auth.service.START",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.auth.service.START"),
         )
         assertEquals(
-            "app.revanced.android.gms.accounts.ACCOUNT_SERVICE",
+            "app.morphe.android.gms.accounts.ACCOUNT_SERVICE",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.accounts.ACCOUNT_SERVICE"),
         )
         assertEquals(
-            "app.revanced.android.gms.auth.account.authapi.START",
+            "app.morphe.android.gms.auth.account.authapi.START",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.auth.account.authapi.START"),
         )
         assertEquals(
-            "app.revanced.android.gsf",
+            "app.morphe.android.gsf",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gsf"),
         )
         assertEquals(
-            "content://app.revanced.android.gms.common.appdoctor/fixes",
+            "content://app.morphe.android.gms.common.appdoctor/fixes",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("content://com.google.android.gms.common.appdoctor/fixes"),
         )
+        val legacy = PhotosPatchKernel.MicroGRouteTable(PhotosPatchKernel.MicroGRouteTable.LEGACY_VENDOR_NAMESPACE)
+        assertEquals("app.revanced.android.gms", legacy.mapDexString("com.google.android.gms"))
         val morpheTable = PhotosPatchKernel.MicroGRouteTable(PhotosPatchKernel.MicroGRouteTable.MORPHE_VENDOR_NAMESPACE)
         assertEquals("app.morphe", morpheTable.mapDexString("com.google"))
         assertEquals("app.morphe.android.gms", morpheTable.mapDexString("com.google.android.gms"))
@@ -297,7 +299,7 @@ class PhotosExtensionSyncTest {
 
         // Non-root Photos default: GmsCore / MicroG-RE support must default ON & Clone must depend on it (#120)
         assertTrue(photosGmsCoreSupportPatch.default, "GmsCore / MicroG-RE support must default ON for non-root Photos sign-in (#120).")
-        assertEquals("microg_re", photosGmsCoreSupportPatch.options["microgVariant"].default)
+        assertEquals("morphe_gms", photosGmsCoreSupportPatch.options["microgVariant"].default)
         assertTrue(
             photosChangePackageNamePatch.dependencies.contains(photosGmsCoreSupportPatch),
             "Install beside stock Photos (Clone) must depend on GmsCore / MicroG-RE support (#120).",

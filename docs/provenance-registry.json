@@ -2943,7 +2943,7 @@
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosHooks.java",
           "line": 971,
           "commit": "9c0cd38a39936f43f65a10ad3499d28e3fda4799",
-          "anchor": "if (ctx != null && (PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_SCRUB_EXIF_ON_SHARE) || profileScrub)) {",
+          "anchor": "if (PhotosCleanShareProvider.scrubShareIntentStreams(ctx, intent) && profileScrub) {",
           "originalLine": 952
         }
       ]
@@ -3806,7 +3806,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSettingsDialog.java",
-          "line": 813,
+          "line": 812,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "PhotosWave26SignatureEngine.openNasBridgeDialog(host);",
           "originalLine": 1272
@@ -3967,7 +3967,7 @@
       "implementation": [
         {
           "path": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosBackupHealthMonitor.java",
-          "line": 339,
+          "line": 338,
           "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
           "anchor": "boolean cap10Gb = PhotosSettings.isFeatureActive(PhotosPatchFeature.LIFT_200MB_MEDIA_CAP);",
           "originalLine": 338

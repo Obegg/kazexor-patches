@@ -782,4 +782,58 @@ public final class PhotosExifScrubber {
         long den = readU32(data, p + 4, little) & 0xFFFFFFFFL;
         return new long[]{num, den};
     }
+    static boolean supportedStill(String mime) {
+        return "image/jpeg".equals(mime) || "image/png".equals(mime) || "image/webp".equals(mime)
+                || "image/gif".equals(mime) || "image/heic".equals(mime) || "image/heif".equals(mime)
+                || "image/avif".equals(mime);
+    }
+
+    // Parse every scan, including progressive JPEG inter-scan markers. Only coding segments survive.
+    static void streamPrivateJpeg(java.io.InputStream source, java.io.OutputStream out) throws java.io.IOException {
+        java.io.DataInputStream in = new java.io.DataInputStream(source);
+        if (in.readUnsignedShort() != 0xffd8) throw new java.io.IOException("Invalid JPEG");
+        out.write(255); out.write(216);
+        boolean scan = false, seenScan = false, frame = false, oriented = false;
+        byte[] segment = new byte[65535];
+        while (true) {
+            int next = in.readUnsignedByte();
+            if (next != 255) {
+                if (!scan) throw new java.io.IOException("Expected marker");
+                out.write(next);
+                continue;
+            }
+            int marker;
+            do { marker = in.readUnsignedByte(); } while (marker == 255);
+            if (scan && (marker == 0 || (marker >= 208 && marker <= 215))) {
+                out.write(255); out.write(marker);
+                continue;
+            }
+            if (marker == 217 && seenScan) { out.write(255); out.write(217); return; }
+            scan = false;
+            int length = in.readUnsignedShort() - 2;
+            if (length < 0) throw new java.io.IOException("Invalid segment");
+            in.readFully(segment, 0, length);
+            if ((marker >= 224 && marker <= 239) || marker == 254) {
+                if (!oriented && !seenScan && marker == 225 && startsWithAscii(segment, 0, length, "Exif\u0000\u0000")) {
+                    int value = inspectTiffIfd0(segment, 6, length - 6)[1];
+                    if (value >= 2 && value <= 8) {
+                        ByteArrayOutputStream minimal = new ByteArrayOutputStream(36);
+                        writeMinimalOrientationExif(minimal, value);
+                        minimal.writeTo(out);
+                        oriented = true;
+                    }
+                }
+                continue;
+            }
+            if (marker == 192 || marker == 193 || marker == 194) {
+                if (length < 9 || length != 6 + 3 * (segment[5] & 255)) throw new java.io.IOException("Invalid frame");
+                frame = true;
+            } else if (marker == 218) {
+                if (!frame || length < 6 || length != 4 + 2 * (segment[0] & 255)) throw new java.io.IOException("Invalid scan");
+                scan = seenScan = true;
+            } else if (marker != 196 && marker != 219 && marker != 221) throw new java.io.IOException("Unsupported marker");
+            out.write(255); out.write(marker); out.write((length + 2) >>> 8); out.write(length + 2);
+            out.write(segment, 0, length);
+        }
+    }
 }

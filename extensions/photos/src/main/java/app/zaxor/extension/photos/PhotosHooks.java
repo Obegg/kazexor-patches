@@ -966,13 +966,13 @@ public final class PhotosHooks {
         }
         Context ctx = PhotosSettings.getAppContext();
         boolean profileScrub = PhotosSettings.isFeatureActive(PhotosPatchFeature.QUICK_SHARE_PROFILES)
-                && ("privacy_scrub".equals(PhotosSettings.getQuickShareProfile())
-                        || "copyright_stamp".equals(PhotosSettings.getQuickShareProfile()));
-        if (ctx != null && (PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_SCRUB_EXIF_ON_SHARE) || profileScrub)) {
-            if (profileScrub) recordHit("quick_share_profile_applied");
-            PhotosCleanShareProvider.scrubShareIntentStreams(ctx, intent);
+                && PhotosWave26SignatureEngine.requiresCleanCopy(PhotosSettings.getQuickShareProfile());
+        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_SCRUB_EXIF_ON_SHARE) || profileScrub) {
+            if (PhotosCleanShareProvider.scrubShareIntentStreams(ctx, intent) && profileScrub) {
+                recordHit("quick_share_profile_applied");
+            }
         }
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SANITIZE_SHARED_LINKS)) {
+        if (!profileScrub && !PhotosSettings.isFeatureActive(PhotosPatchFeature.SANITIZE_SHARED_LINKS)) {
             return;
         }
         try {

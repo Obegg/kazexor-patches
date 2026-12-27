@@ -43,7 +43,6 @@ import java.util.Set;
 @SuppressWarnings("unused")
 public final class PhotosBackupHealthMonitor {
 
-    private static final String MICROG_PKG = "app.revanced.android.gms";
 
     public static final class HealthSnapshot {
         public final boolean spoofPatchActive;
@@ -350,7 +349,7 @@ public final class PhotosBackupHealthMonitor {
                 if (pm != null) {
                     appUnrestricted = pm.isIgnoringBatteryOptimizations(ctx.getPackageName());
                     if (microG) {
-                        microGUnrestricted = pm.isIgnoringBatteryOptimizations(MICROG_PKG);
+                        microGUnrestricted = pm.isIgnoringBatteryOptimizations(PhotosMicroGNotice.installedPackage(ctx));
                     }
                 }
             } catch (Throwable ignored) {
@@ -781,7 +780,7 @@ public final class PhotosBackupHealthMonitor {
                                 () -> PhotosMicroGNotice.openMicroGSettingsOrDownload(activity),
                                 PhotosI18n.t("Close", "Đóng"), null, null, null);
                     } else if (which == 4) {
-                        openAppDetails(activity, MICROG_PKG);
+                        openAppDetails(activity, PhotosMicroGNotice.installedPackage(activity));
                     } else if (which == 5) {
                         PhotosBackupDoctor.open(activity);
                     } else if (which == 6) {
@@ -837,10 +836,10 @@ public final class PhotosBackupHealthMonitor {
         String pkg = ctx.getPackageName();
         boolean isClone = !"com.google.android.apps.photos".equals(pkg);
         android.content.pm.PackageManager pm = ctx.getPackageManager();
-        boolean cleanShareOk = pm != null && pm.resolveContentProvider(pkg + ".photos.cleanshare", 0) != null;
+        boolean cleanShareOk = pm != null && pm.resolveContentProvider(PhotosCleanShareProvider.authority(ctx), 0) != null;
         boolean marsOk = pm != null && (pm.resolveContentProvider(pkg + ".mars.files", 0) != null
                 || pm.resolveContentProvider(pkg + ".fileprovider", 0) != null);
-        boolean fontsOk = pm != null && (pm.resolveContentProvider("app.revanced.android.gms.fonts", 0) != null
+        boolean fontsOk = pm != null && (pm.resolveContentProvider(PhotosMicroGNotice.installedPackage(ctx) + ".fonts", 0) != null
                 || pm.resolveContentProvider("com.google.android.gms.fonts", 0) != null);
         boolean phenoOk = false;
         try {

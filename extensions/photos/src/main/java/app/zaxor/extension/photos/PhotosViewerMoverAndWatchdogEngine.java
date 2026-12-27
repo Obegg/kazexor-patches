@@ -133,7 +133,7 @@ public final class PhotosViewerMoverAndWatchdogEngine {
 
         boolean autoGeo = PhotosSettings.isGeoAutoStampEnabled();
         boolean locPerm = PhotosGeoCaptureGuardian.hasLocationPermission(ctx);
-        boolean microg = isPackageInstalled(ctx, "app.revanced.android.gms")
+        boolean microg = PhotosMicroGNotice.isMicroGInstalled(ctx)
                 || isPackageInstalled(ctx, "com.google.android.gms");
 
         int camCount = 0;
