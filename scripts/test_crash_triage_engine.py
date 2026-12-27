@@ -4,14 +4,12 @@
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import time
 import unittest
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crash_triage_engine as cte  # noqa: E402
 import verify_return_hooks_audit as vrha  # noqa: E402
 

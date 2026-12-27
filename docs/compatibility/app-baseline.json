@@ -139,7 +139,8 @@
         ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloPolicyKernel.kt",
         "declaredExperimentalVersions": [
-          "26.12.02"
+          "26.12.02",
+          "26.12.02.r1"
         ]
       },
       "verification": {
@@ -213,7 +214,9 @@
       },
       "patchRegistry": {
         "patchCount": 62,
-        "declaredStableVersions": [],
+        "declaredStableVersions": [
+          "591.1.0.72.94"
+        ],
         "constantsFile": "patches/src/main/kotlin/app/zaxor/patches/messenger/MessengerPatches.kt"
       },
       "verification": {

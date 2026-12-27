@@ -113,7 +113,7 @@ class CatalogTests(unittest.TestCase):
                           for a in baseline["apps"]}, expected)
         zalo = next(a for a in baseline["apps"] if a["slug"] == "zalo")
         self.assertEqual(zalo["patchRegistry"]["declaredExperimentalVersions"],
-                         [preview_contract.PREVIEW_TARGET[0]])
+                         [preview_contract.PREVIEW_TARGET[0], preview_contract.R1_PREVIEW_TARGET[0]])
         capcut = next(a for a in baseline["apps"] if a["slug"] == "capcut")
         self.assertEqual(capcut["activeBaseline"]["versionCode"], 20800100)
         self.assertFalse(capcut["verification"]["deviceTested"])

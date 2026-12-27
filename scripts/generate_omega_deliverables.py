@@ -26,7 +26,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Set
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+from repo_paths import ROOT, inventory_path
 OMEGA = ROOT / "engineering" / "omega"
 REPORTS = ROOT / "build" / "omega-pipeline" / "reports"
 OMEGA_RESEARCH = pathlib.Path.home() / ".kazexor" / "omega-research"
@@ -114,7 +114,7 @@ def extract_patch_dependency_graph(patches_list: List[Dict[str, Any]]) -> Dict[s
 
 def main() -> int:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    inv = load_json(ROOT / "rea" / "APK_INVENTORY.json") or load_json(ROOT / "research" / "reports" / "APK_INVENTORY.json")
+    inv = load_json(inventory_path())
     apps = inv["apps"]
     plist_raw = load_json(ROOT / "patches-list.json", {})
     patches_list = plist_raw.get("patches", plist_raw) if isinstance(plist_raw, dict) else plist_raw

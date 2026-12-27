@@ -22,7 +22,7 @@ import sys
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+from repo_paths import ROOT, inventory_path
 REA_DIR = ROOT / "rea"
 RESEARCH_REPORTS = ROOT / "research" / "reports"
 
@@ -32,13 +32,14 @@ def load_json(path: pathlib.Path, default: Any = None) -> Any:
 
 
 def write_dual(filename: str, content: str) -> None:
+    REA_DIR.mkdir(parents=True, exist_ok=True)
     (REA_DIR / filename).write_text(content, encoding="utf-8", newline="\n")
     RESEARCH_REPORTS.mkdir(parents=True, exist_ok=True)
     (RESEARCH_REPORTS / filename).write_text(content, encoding="utf-8", newline="\n")
 
 
 def main() -> int:
-    inv = load_json(REA_DIR / "APK_INVENTORY.json")
+    inv = load_json(inventory_path())
     if not inv:
         print("ERROR: Missing rea/APK_INVENTORY.json", file=sys.stderr)
         return 2
