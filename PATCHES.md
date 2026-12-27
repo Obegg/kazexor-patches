@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.18** (`dev`) · **337 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.18** (`dev`) · **339 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -118,6 +118,7 @@
 | **Locket Caption Templates** | Choose a preset caption to copy to the clipboard. |
 | **Locket Chat Peek** | Read chats without sending read receipts, while moment views are still reported. |
 | **Locket Copy Current Time** | Add the current time with seconds to the caption menu. |
+| **Locket Custom Accent Colour** | Replace the yellow accent with your colour. |
 | **Locket Custom Launcher Label** | Changes the launcher label while preserving Locket’s package for sign-in. A differently signed APK cannot update the Play Store installation.<br><sub>Options: Package mode, Launcher label</sub> |
 | **Locket Custom Quick Emoji Reactions** | Edit the default emoji list in the reaction menu. Reopen Locket to reload. |
 | **Locket Default Back Camera** | Open the camera facing away from you. |
@@ -143,6 +144,7 @@
 | **Locket Local Date Stamp** | Add the current local date to the photo copy. |
 | **Locket Local Gold &amp; Upsell Blocker** | Enables local Gold UI perks and celebrity star badge while hiding subscription upsell prompts. |
 | **Locket Local PIN Prompt** | Ask for the configured PIN when returning to Locket. |
+| **Locket Local Streak Number** | Change the streak shown on your send screen only. |
 | **Locket Manual Cache Cleanup** | Adds a button to clear temporary cache files from Locket settings. |
 | **Locket Moment Recall &amp; Deleted Vault** | Archives recalled moments and unsent chat messages locally so deleted memories stay viewable. |
 | **Locket Monthly Media ZIP** | Archive local photos and videos by month. |
