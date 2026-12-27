@@ -52,6 +52,20 @@ class SilentAnchorTest {
         assertFalse(isOverlayVisibilityToggle(toggle(hide(0), cast)))
     }
 
+    @Test fun onlyTheDisplayFormatterReadsThePeerUidAndCallsTheNameHelper() {
+        val context = "Landroid/content/Context;"
+        val string = "Ljava/lang/String;"
+        val uid = ImmutableInstruction22c(Opcode.IGET_WIDE, 0, 2, ImmutableFieldReference("Lmodel;", "id", "J"))
+        val format = ImmutableInstruction35c(Opcode.INVOKE_VIRTUAL, 3, 2, 3, 0, 0, 0,
+            ImmutableMethodReference("Lmodel;", "renamed", listOf(context, "I"), string))
+        fun candidate(vararg instructions: ImmutableInstruction) = ImmutableMethod(
+            "Lmodel;", "text", listOf(ImmutableMethodParameter(context, null, null)), string, 1, null, null,
+            ImmutableMethodImplementation(4, instructions.toList(), null, null))
+        assertTrue(isPeerDisplayName(candidate(format, uid)))
+        assertFalse(isPeerDisplayName(candidate(format)))
+        assertFalse(isPeerDisplayName(candidate(uid)))
+    }
+
     @Test fun connectedFlagUsesTheStateComparisonAfterRenaming() {
         val code = listOf(
             ImmutableInstruction22c(Opcode.IGET, 0, 2, ImmutableFieldReference("Lnew;", "state", "I")),

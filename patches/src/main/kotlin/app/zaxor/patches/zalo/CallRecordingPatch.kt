@@ -373,9 +373,8 @@ internal val callRecordingPatch = patch {
                 it.returnType.startsWith("L") && it.returnType != "Ljava/lang/String;"
         }
         val callModel = classDefBy(callModelGetter.returnType)
-        val displayName = callModel.methods.single {
-            it.parameterList() == listOf("Landroid/content/Context;") && it.returnType == "Ljava/lang/String;"
-        }
+        val displayName = callModel.methods.singleOrNull(::isPeerDisplayName)
+            ?: error("Call recording: expected one display formatter that reads the peer UID")
         val nameCode = displayName.implementation!!.instructions.toList()
         val peerUid = nameCode.filter { it.opcode == Opcode.IGET_WIDE }.map {
             (it as ReferenceInstruction).reference as FieldReference
@@ -804,4 +803,19 @@ internal fun isCallFlag(method: Method, value: Long): Boolean {
     return code.drop(3).map { it.opcode } == (if (code.size == 7) listOf(Opcode.CONST_4) else emptyList()) +
         listOf(Opcode.RETURN, Opcode.CONST_4, Opcode.RETURN) &&
         (code[code.lastIndex - 1] as? WideLiteralInstruction)?.wideLiteral == 0L
+}
+
+/** Other Context-to-string methods format call duration and status without reading the peer UID. */
+internal fun isPeerDisplayName(method: Method): Boolean {
+    if (AccessFlags.STATIC.isSet(method.accessFlags) || method.returnType != "Ljava/lang/String;" ||
+        method.parameterList() != listOf("Landroid/content/Context;")) return false
+    val code = method.implementation?.instructions ?: return false
+    return code.any {
+        val field = (it as? ReferenceInstruction)?.reference as? FieldReference
+        it.opcode == Opcode.IGET_WIDE && field?.definingClass == method.definingClass && field.type == "J"
+    } && code.any {
+        val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+        ref?.definingClass == method.definingClass && ref.returnType == method.returnType &&
+            ref.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "I")
+    }
 }
