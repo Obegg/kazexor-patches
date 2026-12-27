@@ -1,3 +1,14 @@
+## [1.165.0-dev.11](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.10...v1.165.0-dev.11) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** add back-camera start, caption extras and weather location ([dd48f9d](https://github.com/k4z3x0r/kazexor-patches/commit/dd48f9dbe17e6e4e073b5c28c9567db5f8a3d369))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.11/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.11/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.11/NOTICE)
+
 ## [1.165.0-dev.10](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.9...v1.165.0-dev.10) (2026-12-27)
 
 
