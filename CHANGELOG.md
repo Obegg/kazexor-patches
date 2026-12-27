@@ -1,3 +1,14 @@
+## [1.165.0-dev.9](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.8...v1.165.0-dev.9) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** add private upload switch for self-only sends ([dfa801c](https://github.com/k4z3x0r/kazexor-patches/commit/dfa801c7dd7d0a3d834af1627b1e2da55e027423))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.9/NOTICE)
+
 ## [1.165.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.7...v1.165.0-dev.8) (2026-12-27)
 
 ### ✨ New Features
