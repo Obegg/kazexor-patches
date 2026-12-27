@@ -1,6 +1,6 @@
 {
   "schema": "kazexor-release-state-v1",
-  "updated_utc": "2026-12-27T01:06:51Z",
+  "updated_utc": "2026-12-27T02:17:56Z",
   "repository": "https://github.com/k4z3x0r/kazexor-patches",
   "latest_stable_release": {
     "version": "v1.164.0",
@@ -27,14 +27,14 @@
     ]
   },
   "latest_dev_release": {
-    "version": "v1.165.0-dev.6",
-    "tag": "v1.165.0-dev.6",
-    "commit_sha": "f65108e99d363c5b0eb5cddff1810f711df1bafc",
-    "published_utc": "2026-12-27T01:06:51Z",
-    "url": "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.165.0-dev.6",
-    "asset_name": "patches-1.165.0-dev.6.mpp",
-    "asset_size_bytes": 15587850,
-    "asset_sha256": "4150209c3803569ac0b4fd67b9cec2f5ea1a3db0ea323a03646d50e6044d41a7",
+    "version": "v1.165.0-dev.7",
+    "tag": "v1.165.0-dev.7",
+    "commit_sha": "07218ef968d0ed8f1451969bc8874fdc86279dd0",
+    "published_utc": "2026-12-27T02:17:56Z",
+    "url": "https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.165.0-dev.7",
+    "asset_name": "patches-1.165.0-dev.7.mpp",
+    "asset_size_bytes": 15588456,
+    "asset_sha256": "3b9186a6264d5ce5f5d7b93f3828bba4cc599b8eb79a3c725407030d8e73a972",
     "status": "PUBLISHED_PRERELEASE"
   }
 }
