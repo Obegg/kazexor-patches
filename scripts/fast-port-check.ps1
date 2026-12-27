@@ -74,6 +74,8 @@ try {
             "python scripts/check_locket_credits.py --docs-only",
             "python scripts/check_docs.py",
             "python scripts/test_catalog.py",
+            "python scripts/portfolio_compatibility_report.py --root .",
+            "python scripts/feature_gap_gate.py --root . --strict",
             "python engineering/zalo-901-preview/catalog.py --check",
             "python scripts/omega_deep_patch_audit.py --strict",
             "python scripts/verify_return_hooks_audit.py --root . --strict",

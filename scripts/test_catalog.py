@@ -105,6 +105,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(target["minSdk"], 32)
             counts[key] = counts.get(key, 0) + 1
         self.assertEqual(counts, expected)
+        guard = (ROOT / "patches/src/test/kotlin/app/zaxor/patches/PatchNameOriginalityTest.kt").read_text(encoding="utf8")
+        self.assertIn(f'"booking" to {counts["com.booking"]}', guard)
         self.assertEqual(preview_zalo, preview_contract.PREVIEW_SELECTIONS)
         baseline = json.loads((ROOT / "docs/compatibility/app-baseline.json").read_bytes())
         self.assertEqual({a["packageName"]: a["patchRegistry"]["patchCount"]
