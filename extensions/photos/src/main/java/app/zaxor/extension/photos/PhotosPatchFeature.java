@@ -219,7 +219,7 @@ public enum PhotosPatchFeature {
             "Chuyển nền tối Google Photos thành đen tuyền #000000 tiết kiệm pin OLED, giữ nguyên chế độ Sáng.",
             "Uses Google Photos' standard Material dark-gray surfaces (#1F1F1F) whenever Dark Mode is active.",
             "Dùng lại nền xám tối Material mặc định của Google Photos khi máy ở chế độ Tối.",
-            false,
+            true,
             Section.VIEWER_DISPLAY,
             true
     ),

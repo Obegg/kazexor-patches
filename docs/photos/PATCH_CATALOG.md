@@ -31,6 +31,8 @@
 
 ## 4. Viewer & Display (3 Patches)
 
+The `amoled_dark_theme` in-app switch defaults to ON when no preference is saved. The existing patch-time dark resource transformation is independent of the runtime switch.
+
 | Patch Name | Default | Controlled Feature IDs | Behavior |
 | :--- | :---: | :--- | :--- |
 | **AMOLED pure black dark theme** | ON | `amoled_dark_theme` | Converts dark-theme surfaces, bars, and gallery viewer backdrops to pure `#000000` via KazeXor's semantic luminance classifier while keeping Light Mode untouched. |
