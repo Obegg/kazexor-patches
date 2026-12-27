@@ -6553,7 +6553,7 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CallRecordingPatch.kt",
-          "line": 313,
+          "line": 315,
           "commit": "87d537c109c3704ace20946fa3a5c980bea6a470",
           "anchor": "fun descToBinary(desc: String) = desc.removePrefix(\"L\").removeSuffix(\";\").replace('/', '.')",
           "originalLine": 322

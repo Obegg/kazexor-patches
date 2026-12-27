@@ -5,6 +5,8 @@
  */
 package app.zaxor.patches.zalo
 
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+import com.android.tools.smali.dexlib2.iface.Method
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -464,9 +466,31 @@ internal val callRecordingPatch = patch {
                     } == true
                 }
             }
-        val useCasePair = useCaseCandidates.distinct().singleOrNull()
-        if (useCasePair != null) {
-            val (sendFileUseCaseType, sendCallbackType) = useCasePair
+        var useCasePair = useCaseCandidates.distinct().singleOrNull()
+        if (useCasePair == null) {
+            // Newer builds rename the use case members; find it by what it does instead.
+            val factories = mutableMapOf<String, String>()
+            classDefForEach { cls ->
+                cls.methods.singleOrNull { isFactoryBuild(it, factoryParamsType) }?.let { factories[cls.type] = it.name }
+            }
+            val found = mutableListOf<List<String>>()
+            classDefForEach { cls ->
+                if (cls.methods.none { constructs(it, factoryParamsType) }) return@classDefForEach
+                val factory = cls.fields.singleOrNull { it.type in factories } ?: return@classDefForEach
+                val (queue, send) = cls.fields.mapNotNull { field ->
+                    classDefByOrNull(field.type)?.methods?.singleOrNull(::isQueueSend)?.let { field to it }
+                }.singleOrNull() ?: return@classDefForEach
+                found += listOf(cls.type, send.parameterTypes[1].toString(), factory.name, queue.name, factories.getValue(factory.type))
+            }
+            found.singleOrNull()?.let { (useCase, callback, factoryField, queueField, build) ->
+                useCasePair = useCase to callback
+                bakeStringStub(RECORDING_SENDER, "bakedFactoryField", factoryField)
+                bakeStringStub(RECORDING_SENDER, "bakedQueueField", queueField)
+                bakeStringStub(RECORDING_SENDER, "bakedFactoryBuild", build)
+            }
+        }
+        useCasePair?.let {
+            val (sendFileUseCaseType, sendCallbackType) = it
             bakeStringStub(RECORDING_SENDER, "bakedKClassOf", descToBinary(resolvedKClassOf))
             bakeStringStub(RECORDING_SENDER, "bakedKClass", descToBinary(kClassType))
             bakeStringStub(RECORDING_SENDER, "bakedSendFileUseCase", descToBinary(sendFileUseCaseType))
@@ -738,3 +762,22 @@ private fun applyGroupCallRecording() {
     registerTouched(PatchId.CALL_RECORDING, trackRun)
     registerTouched(PatchId.CALL_RECORDING, recordRun)
 }
+
+private fun Method.parameterList() = parameterTypes.map(CharSequence::toString)
+
+internal fun isFactoryBuild(method: Method, paramsType: String) =
+    method.returnType == "Ljava/lang/Object;" &&
+        method.parameterList() == listOf("Ljava/lang/Object;", "Lkotlin/coroutines/Continuation;") &&
+        method.implementation?.instructions?.any {
+            it.opcode == Opcode.CHECK_CAST && ((it as ReferenceInstruction).reference as TypeReference).type == paramsType
+        } == true
+
+internal fun constructs(method: Method, type: String) =
+    method.implementation?.instructions?.any {
+        it.opcode == Opcode.NEW_INSTANCE && ((it as ReferenceInstruction).reference as TypeReference).type == type
+    } == true
+
+internal fun isQueueSend(method: Method) =
+    method.name == "d" && method.returnType == "V" && method.parameterList().let {
+        it.size == 2 && it[0] == "Ljava/lang/Object;" && it[1].startsWith("L")
+    }

@@ -9,17 +9,23 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction11x
 import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction21c
 import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction35c
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReference
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** Shapes seen on Zalo 26.12.02.r1 that the earlier matchers skipped without an error. */
 class SilentAnchorTest {
     private val host = "Lcom/zing/zalo/comm/chathead/minichat/ui/container/HostFrameLayout;"
+
+    private fun call(ref: ImmutableMethodReference) =
+        ImmutableInstruction35c(Opcode.INVOKE_STATIC, 0, 0, 0, 0, 0, 0, ref)
 
     private fun toggle(vararg code: ImmutableInstruction) = ImmutableMethod(
         "Lx;", "K", listOf(ImmutableMethodParameter("Z", null, null)), "V", 1, null, null,
@@ -31,5 +37,19 @@ class SilentAnchorTest {
             ImmutableMethodReference("Landroid/view/View;", "setVisibility", listOf("I"), "V"))
         assertTrue(isOverlayVisibilityToggle(toggle(ImmutableInstruction21c(Opcode.CHECK_CAST, 0, ImmutableTypeReference(host)), hide)))
         assertFalse(isOverlayVisibilityToggle(toggle(hide)))
+    }
+
+    @Test fun submitMayCarryAQueueConstantAndAFlag() {
+        fun submit(vararg types: String) = isRunnableSubmit(ImmutableMethodReference("Lq;", "b", types.toList(), "V"))
+        assertTrue(submit("Ljava/lang/Runnable;"))
+        assertTrue(submit("Li;", "Ljava/lang/Runnable;", "I"))
+        assertFalse(submit("Li;", "Ljava/lang/Runnable;"))
+    }
+
+    @Test fun getterIsFoundAcrossTheExtraConstantLoad() {
+        val getter = call(ImmutableMethodReference("Lc;", "b", emptyList(), "Lc;"))
+        val filler = ImmutableInstruction11x(Opcode.MOVE_RESULT_OBJECT, 0)
+        assertEquals(0, singletonGetterIndex(listOf(getter, filler, filler, filler, filler, filler), 5))
+        assertNull(singletonGetterIndex(listOf(getter) + List(7) { filler }, 7))
     }
 }
