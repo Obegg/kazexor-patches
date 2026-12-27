@@ -1,3 +1,14 @@
+## [1.165.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.6...v1.165.0-dev.7) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **zalo:** report unfriends that were silently dropped or late ([b6c7f19](https://github.com/k4z3x0r/kazexor-patches/commit/b6c7f19f0c4b0ca5600926f307cae8e8b4eeb16f))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.7/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.7/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.7/NOTICE)
+
 ## [1.165.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.5...v1.165.0-dev.6) (2026-12-27)
 
 ### ✨ New Features
