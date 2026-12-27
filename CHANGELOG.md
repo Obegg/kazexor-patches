@@ -1,3 +1,15 @@
+## [1.165.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.12...v1.165.0-dev.13) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **zalo:** hook the Mini Chat visibility toggle on 26.12.02 ([0120d39](https://github.com/k4z3x0r/kazexor-patches/commit/0120d39fabe549c02d80abd6992a2706b2b0ad14))
+* **zalo:** rebind call recording send and auto mute on 26.12.02 ([ac7f13d](https://github.com/k4z3x0r/kazexor-patches/commit/ac7f13d7738484dcebc4c9f2377f47c5a65fa3ff))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.13/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.13/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.13/NOTICE)
+
 ## [1.165.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.11...v1.165.0-dev.12) (2026-12-27)
 
 ### ✨ New Features
