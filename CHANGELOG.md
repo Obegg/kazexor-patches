@@ -1,3 +1,18 @@
+## [1.165.0-dev.8](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.7...v1.165.0-dev.8) (2026-12-27)
+
+### ✨ New Features
+
+* **messenger:** show unsent message text and lock chats ([c25a732](https://github.com/k4z3x0r/kazexor-patches/commit/c25a732ce46500c3901a2ed6cec29da5bc1358d6))
+
+### 🐛 Bug Fixes
+
+* **messenger:** refuse row getters that overwrite their parameters ([2e511ec](https://github.com/k4z3x0r/kazexor-patches/commit/2e511ecd12611c70b426f0ac311afcccbf849c48))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.8/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.8/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.8/NOTICE)
+
 ## [1.165.0-dev.7](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.6...v1.165.0-dev.7) (2026-12-27)
 
 ### 🐛 Bug Fixes
