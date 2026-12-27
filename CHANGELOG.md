@@ -1,3 +1,15 @@
+## [1.165.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.4...v1.165.0-dev.5) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **aurora:** translate missing feature names and descriptions into id, ko, ja and zh-cn ([1b69907](https://github.com/k4z3x0r/kazexor-patches/commit/1b69907fbc9ce5833f62590ef424bed69eada6cd))
+* **netflix:** press renamed skip click and read XOM code before hooking ([cb6daa7](https://github.com/k4z3x0r/kazexor-patches/commit/cb6daa76ba65fb8fb43746200cc79d8654127d9b)), references [#420](https://github.com/k4z3x0r/kazexor-patches/issues/420) [#413](https://github.com/k4z3x0r/kazexor-patches/issues/413)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.5/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.5/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.5/NOTICE)
+
 ## [1.165.0-dev.4](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.3...v1.165.0-dev.4) (2026-12-27)
 
 ### ✨ New Features
