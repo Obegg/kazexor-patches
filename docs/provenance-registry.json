@@ -10761,6 +10761,118 @@
           "originalLine": 659
         }
       ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Custom Location Picker (Map, Search & Coordinates)",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
+        "line": 1030,
+        "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+        "anchor": "name = \"Custom Location Picker (Map, Search & Coordinates)\",",
+        "originalLine": 1030
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CustomLocationPickerPatch.kt",
+          "line": 120,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "invoke-static {p0, v$listReg}, $CUSTOM_LOCATION_PICKER->attachToPicker(Ljava/lang/Object;Landroid/widget/ListView;)V",
+          "originalLine": 120
+        },
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/CustomLocationPicker.java",
+          "line": 120,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "public static void attachToPicker(Object picker, ListView listView) {",
+          "originalLine": 120
+        }
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Per-Conversation Notifications & Inbox Typing",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
+        "line": 1045,
+        "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+        "anchor": "name = \"Per-Conversation Notifications & Inbox Typing\",",
+        "originalLine": 1045
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ConversationNotifGroupingPatch.kt",
+          "line": 45,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "invoke-static/range {p1 .. p2}, $CONV_NOTIF_GROUPING->shouldSkipAndRewrite(ILandroid/app/Notification;)Z",
+          "originalLine": 45
+        },
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ConversationNotifGrouping.java",
+          "line": 38,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "public static boolean shouldSkipAndRewrite(int notifId, Notification notification) {",
+          "originalLine": 38
+        },
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/InboxTypingIndicatorPatch.kt",
+          "line": 48,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "invoke-static/range {p1 .. p1}, $INBOX_TYPING_TRACKER->onIncomingTypingObject(Ljava/lang/Object;)V",
+          "originalLine": 48
+        },
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/InboxTypingTracker.java",
+          "line": 127,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "public static CharSequence interceptPreview(String conversationId, CharSequence originalPreview) {",
+          "originalLine": 127
+        }
+      ]
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "name": "Smartwatch Call Notice & Bluetooth Audio Guard",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ZaloFlagshipSuites.kt",
+        "line": 1061,
+        "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+        "anchor": "name = \"Smartwatch Call Notice & Bluetooth Audio Guard\",",
+        "originalLine": 1061
+      },
+      "implementation": [
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/SmartwatchCallNoticePatch.kt",
+          "line": 39,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "\"invoke-static {p2}, $SMARTWATCH_CALL_NOTICE->enhanceIfCall(Landroid/app/Notification;)V\",",
+          "originalLine": 39
+        },
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/SmartwatchCallNotice.java",
+          "line": 25,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "public static void enhanceIfCall(Notification notification) {",
+          "originalLine": 25
+        },
+        {
+          "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/CallAudioRouteGuardPatch.kt",
+          "line": 84,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "invoke-static {p1, p2}, $CALL_AUDIO_ROUTE_GUARD->shouldBlockAutoRoute(Ljava/lang/Enum;Z)Z",
+          "originalLine": 84
+        },
+        {
+          "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/call/CallAudioRouteGuard.java",
+          "line": 37,
+          "commit": "a367e61645b795a7c795de898a535ade9ddfe77c",
+          "anchor": "public static boolean shouldBlockAutoRoute(Enum<?> route, boolean isManual) {",
+          "originalLine": 37
+        }
+      ]
     }
   ]
 }

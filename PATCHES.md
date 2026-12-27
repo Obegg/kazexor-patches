@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.18** (`dev`) · **339 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.18** (`dev`) · **342 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -354,6 +354,7 @@
 | **Conversation Notification Groups and Quiet Hours** | Group ungrouped messages by account and chat, with scheduled redaction. |
 | **Conversation Tints and Bubble Contrast** | Choose chat-specific bubble colors and tune their contrast. |
 | **Custom &amp; Per-Contact Notification Ringtones** | Sets custom global alert sounds and distinct per-contact notification tones with Android 8+ channel sound-reset protection. |
+| **Custom Location Picker (Map, Search &amp; Coordinates)** | Adds 'Send custom location' inside Zalo's chat location sheet with interactive map pinning, address search, coordinate/URL parsing, and recent pins. |
 | **Custom Reactions, Thanos Delete &amp; Disable Chat FX** | Unlocks custom &amp; native expanded chat reaction emojis, hides quick media heart/forward icons (opt-in), adds Thanos snap instant-delete animations, and disables distracting chat effects. |
 | **Custom Wallpaper, Typeface, Font Scale &amp; Timestamps** | Applies custom per-chat wallpapers with WCAG AAA high-contrast timestamps, loads custom .ttf/.otf typefaces, and fine-tunes global font scaling from 89% to 160%. |
 | **Draft Countdown and Text Attachments** | Delay text sends, check the recipient and share long drafts as UTF-8 files after confirmation. |
@@ -385,6 +386,7 @@
 | **On-Device Image OCR, QR Scanner &amp; Media Inspector** | Extracts Vietnamese/English text and scans QR/VietQR codes offline from chat images, and inspects resolution, file size, EXIF camera metadata, and GPS risk live on photos &amp; videos. |
 | **Passcode Relock Grace Timer** | Configures background relock grace intervals before re-prompting for biometric/PIN lock. |
 | **Per-Contact Call Auto-Record &amp; Auto-Mute** | Confirm recording by contact. Optionally request mute after connection for listed foreground voice or video calls. Initial audio may be heard. |
+| **Per-Conversation Notifications &amp; Inbox Typing** | Separates message notifications into per-conversation stacks and displays live typing indicators directly on inbox conversation rows. |
 | **Personal Maps SDK Credential** | Set an Android-restricted Maps SDK key in the patched manifest. The key is visible in the APK. (requires option)<br><sub>Options: Android-restricted Maps SDK key</sub> |
 | **PrismGlass AGSL Nav Dock, Chat &amp; Context Menu** | Renders Cauchy-dispersion PrismGlass refractive glass across the navigation dock, chat chrome, and conversation context menus, plus an opt-in Full-Bleed iOS 26 Floating Glass mode. |
 | **Pro Camera &amp; 1080p Video Capture** | Upgrades Camera2/CameraX capture JPEG quality (95%/100% Pro Lossless) and unlocks 1080p/60fps video uploads. |
@@ -402,6 +404,7 @@
 | **Sculpted Glass Chat Controls** | Add a gradient rim to glass chat controls. Includes the navigation glass renderer. |
 | **Side-by-side app clone** | [Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo (requires option)<br><sub>Options: Clone package name, Clone app name</sub> |
 | **Smart Media &amp; Cache Auto-Purge** | Review old internal cache files and their size before confirming deletion. No unattended deletion. |
+| **Smartwatch Call Notice &amp; Bluetooth Audio Guard** | Enhances incoming call notifications with clean caller identity for smartwatches and blocks automatic Bluetooth audio route hijacking during speakerphone calls. |
 | **Stealth Hidden Chat Search &amp; Biometric Shield** | Authenticate before opening bookmarks. Hide locked conversations in recent suggestions, contact results and compact message results. |
 | **Stealth Story Viewer, Online Status &amp; Peek** | Views stories &amp; online status privately and adds Read-Only Peek &amp; Pop chat preview without triggering read receipts. |
 | **Sticker/GIF Saver, Hidden Packs &amp; Compact Tray** | Saves stickers &amp; GIFs, shares hidden sticker packs, disables sticker autoplay &amp; suggestion clutter, and compacts the sticker tray. |

@@ -180,5 +180,11 @@ final class SelectionCatalog {
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.CHANGE_APP_NAME),
         new SelectionReview("Zero-Telemetry, Background Trackers & QoS Blocker", true, "10307908, 31605d7d, efc20d2c", "ACCESS_ADSERVICES_AD_ID",
             SelectionReview.Origin.UPSTREAM_PERMITTED, Patch.BLOCK_BACKGROUND_TRACKERS, Patch.BLOCK_ZALO_TRACKING_ENDPOINTS, Patch.DISABLE_TELEMETRY_AD_ID),
+        new SelectionReview("Custom Location Picker (Map, Search & Coordinates)", true, "a367e616", "",
+            SelectionReview.Origin.ORIGINAL, Patch.CUSTOM_LOCATION_PICKER),
+        new SelectionReview("Per-Conversation Notifications & Inbox Typing", true, "a367e616", "",
+            SelectionReview.Origin.ORIGINAL, Patch.GROUP_NOTIFICATIONS_BY_CONVERSATION, Patch.INBOX_TYPING_INDICATOR),
+        new SelectionReview("Smartwatch Call Notice & Bluetooth Audio Guard", true, "a367e616", "",
+            SelectionReview.Origin.ORIGINAL, Patch.CALL_AUDIO_ROUTE_GUARD, Patch.SMARTWATCH_CALL_NOTICE),
     };
 }
