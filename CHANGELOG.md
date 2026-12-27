@@ -1,3 +1,20 @@
+## [1.165.0-dev.15](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.14...v1.165.0-dev.15) (2026-12-27)
+
+### ✨ New Features
+
+* **booking:** integrate nine 71.8.1 patches with Aurora, offline labels and provenance ([cd68274](https://github.com/k4z3x0r/kazexor-patches/commit/cd682742e8c37f9470d6380d2ed737b81fe143c7))
+
+### 🐛 Bug Fixes
+
+* **booking:** synchronize version watcher and portfolio test with nine declarations ([8a0c090](https://github.com/k4z3x0r/kazexor-patches/commit/8a0c090ad81ee964a5d38e05599d2230e378d03b))
+* **netflix:** isolate Android 15 startup, clone permissions and Aurora player controls ([98f7b1b](https://github.com/k4z3x0r/kazexor-patches/commit/98f7b1b3131f53604b2069c88056af0f8ce57fbe))
+* **photos:** isolate clean shares, stream authenticated vault records and default to MicroG-RE 8 ([f29503e](https://github.com/k4z3x0r/kazexor-patches/commit/f29503e980569874aeb8572d94df69b1db034da6))
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.15/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.15/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.15/NOTICE)
+
 ## [1.165.0-dev.14](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.13...v1.165.0-dev.14) (2026-12-27)
 
 ### 🐛 Bug Fixes

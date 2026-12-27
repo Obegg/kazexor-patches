@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.165.0-dev.14",
+  "version": "1.165.0-dev.15",
   "patches": [
     {
       "name": "1-Tap Master Ghost Mode & Stealth Receipts",
@@ -3394,13 +3394,13 @@
         {
           "key": "microgVariant",
           "title": "MicroG runtime variant",
-          "description": "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+          "description": "Choose MicroG-RE 8.0+ (app.morphe.android.gms) or legacy ReVanced (app.revanced.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "microg_re",
+          "default": "morphe_gms",
           "values": {
-            "MicroG-RE / ReVanced GmsCore (Non-Root — Recommended)": "microg_re",
-            "Morphe GmsCore (app.morphe.android.gms)": "morphe_gms",
+            "Legacy ReVanced GmsCore (fallback)": "microg_re",
+            "MicroG-RE 8.0+ (app.morphe.android.gms)": "morphe_gms",
             "Original MicroG ROM (Signature-Spoofing ROMs)": "original_microg"
           }
         }
