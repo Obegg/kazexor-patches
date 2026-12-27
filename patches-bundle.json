@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T04:27:44",
-  "description": "## [1.165.0-dev.12](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.11...v1.165.0-dev.12) (2026-12-27)\n\n### ✨ New Features\n\n* **locket:** report failed sends and allow still Motion Photo imports ([24dd152](https://github.com/k4z3x0r/kazexor-patches/commit/24dd1527abf0f32a3fcc9e5d5539446d6c54f667))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.12/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.12/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.12/NOTICE)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.12/patches-1.165.0-dev.12.mpp",
+  "created_at": "2026-12-27T04:38:33",
+  "description": "## [1.165.0-dev.13](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.12...v1.165.0-dev.13) (2026-12-27)\n\n### 🐛 Bug Fixes\n\n* **zalo:** hook the Mini Chat visibility toggle on 26.12.02 ([0120d39](https://github.com/k4z3x0r/kazexor-patches/commit/0120d39fabe549c02d80abd6992a2706b2b0ad14))\n* **zalo:** rebind call recording send and auto mute on 26.12.02 ([ac7f13d](https://github.com/k4z3x0r/kazexor-patches/commit/ac7f13d7738484dcebc4c9f2377f47c5a65fa3ff))\n\n\n### Nguồn mã của bản phát hành / Release credits\n\n[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.13/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.13/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.13/NOTICE)",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.165.0-dev.13/patches-1.165.0-dev.13.mpp",
   "signature_download_url": "",
-  "version": "1.165.0-dev.12"
+  "version": "1.165.0-dev.13"
 }
