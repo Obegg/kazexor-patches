@@ -5,6 +5,10 @@
 package app.zaxor.patches.zalo
 
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction11n
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction22c
+import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction22t
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
@@ -37,6 +41,38 @@ class SilentAnchorTest {
             ImmutableMethodReference("Landroid/view/View;", "setVisibility", listOf("I"), "V"))
         assertTrue(isOverlayVisibilityToggle(toggle(ImmutableInstruction21c(Opcode.CHECK_CAST, 0, ImmutableTypeReference(host)), hide)))
         assertFalse(isOverlayVisibilityToggle(toggle(hide)))
+    }
+
+    @Test fun visibilityOnlyRewritesTheHostReceiver() {
+        val cast = ImmutableInstruction21c(Opcode.CHECK_CAST, 0, ImmutableTypeReference(host))
+        fun hide(reg: Int) = ImmutableInstruction35c(Opcode.INVOKE_VIRTUAL, 2, reg, 1, 0, 0, 0,
+            ImmutableMethodReference("Landroid/view/View;", "setVisibility", listOf("I"), "V"))
+        assertEquals(listOf(1), overlayVisibilitySites(toggle(cast, hide(0), hide(2), hide(3))))
+        assertFalse(isOverlayVisibilityToggle(toggle(cast, hide(2))))
+        assertFalse(isOverlayVisibilityToggle(toggle(hide(0), cast)))
+    }
+
+    @Test fun connectedFlagUsesTheStateComparisonAfterRenaming() {
+        val code = listOf(
+            ImmutableInstruction22c(Opcode.IGET, 0, 2, ImmutableFieldReference("Lnew;", "state", "I")),
+            ImmutableInstruction11n(Opcode.CONST_4, 1, 5), ImmutableInstruction22t(Opcode.IF_NE, 0, 1, 4),
+            ImmutableInstruction11n(Opcode.CONST_4, 1, 1), ImmutableInstruction11x(Opcode.RETURN, 1),
+            ImmutableInstruction11n(Opcode.CONST_4, 1, 0), ImmutableInstruction11x(Opcode.RETURN, 1),
+        )
+        val method = ImmutableMethod("Lnew;", "flag", emptyList(), "Z", 1, null, null,
+            ImmutableMethodImplementation(3, code, null, null))
+        assertTrue(isCallFlag(method, 5L))
+        assertFalse(isCallFlag(method, 1L))
+    }
+
+    @Test fun queueSendIsStableAcrossMemberRenames() {
+        fun method(name: String, first: String, flags: Int) = ImmutableMethod(
+            "Lrenamed;", name, listOf(first, "Lcallback;").map { ImmutableMethodParameter(it, null, null) },
+            "V", flags, null, null, null,
+        )
+        assertTrue(isQueueSend(method("renamed", "Ljava/lang/Object;", 1)))
+        assertFalse(isQueueSend(method("d", "I", 1)))
+        assertFalse(isQueueSend(method("d", "Ljava/lang/Object;", 9)))
     }
 
     @Test fun submitMayCarryAQueueConstantAndAFlag() {

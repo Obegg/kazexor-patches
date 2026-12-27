@@ -119,18 +119,18 @@ private fun MutableMethod.filterResultAfter(key: String, opcode: Opcode, filter:
 
 private fun installServerDrivenGates(): Array<MutableMethod> {
     val hooked = mutableListOf<MutableMethod>()
-    TabMeFullZinstantFingerprint.matchAll(0..1).forEach {
+    TabMeFullZinstantFingerprint.matchAll(1..1).forEach {
         it.method.filterResultAfter(FULL_ZINSTANT_KEY, Opcode.MOVE_RESULT, "filterTabMeFullZinstant(I)I")
         hooked += it.method
     }
-    TabMePromoRowsFingerprint.matchAll(0..1).forEach {
+    TabMePromoRowsFingerprint.matchAll(1..1).forEach {
         it.method.filterResultAfter(
             "sections", Opcode.MOVE_RESULT_OBJECT,
             "filterTabMePromoSections(Lorg/json/JSONObject;)Lorg/json/JSONObject;",
         )
         hooked += it.method
     }
-    SwitchProfileGateFingerprint.matchAll(0..1).forEach { match ->
+    SwitchProfileGateFingerprint.matchAll(1..1).forEach { match ->
         val method = match.method
         val code = method.implementation!!.instructions.toList()
         code.indices.reversed().filter { code[it].opcode == Opcode.RETURN }.forEach { index ->

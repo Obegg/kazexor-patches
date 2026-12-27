@@ -46,7 +46,7 @@ public final class MessagesTab {
     }
 
     // Legacy defaults for other stable selections that do not yet bind the shared refresh call.
-    private static String bakedRefreshOwner() { return "gng"; }
+    private static String bakedRefreshOwner() { return ""; }
     private static String bakedRefreshGetter() { return "s"; }
     private static String bakedRefreshMethod() { return "M"; }
 }

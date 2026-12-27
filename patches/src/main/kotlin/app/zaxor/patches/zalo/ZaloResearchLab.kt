@@ -228,15 +228,15 @@ val labOcr = patch(
                 if(chinese && japanese && korean && m.parameterTypes.singleOrNull()?.toString()==str)engines+=cls.type
             }
         }
-        // Resolve both anchors before making any changes. Unknown layouts leave OCR controls hidden.
-        val engine = engines.singleOrNull()?.removePrefix("L")?.removeSuffix(";")?.replace('/', '.') ?: return@execute
-        val reader = stringReaders.singleOrNull() ?: return@execute
+        // Resolve both anchors before making any changes. Reject unknown layouts before registering OCR.
+        val engine = engines.singleOrNull()?.removePrefix("L")?.removeSuffix(";")?.replace('/', '.') ?: error("OCR: engine missing or ambiguous")
+        val reader = stringReaders.singleOrNull() ?: error("OCR: reader missing or ambiguous")
         val stringMethod = mutableClassDefBy(reader.definingClass).methods.singleOrNull {
             it.name == reader.name && it.parameterTypes == reader.parameterTypes && it.returnType == str
-        } ?: return@execute
-        val body = stringMethod.implementation ?: return@execute
-        if (!AccessFlags.STATIC.isSet(stringMethod.accessFlags) || body.registerCount <= 2) return@execute
-        val firstString = body.instructions.firstOrNull() ?: return@execute
+        } ?: error("OCR: reader signature changed")
+        val body = stringMethod.implementation ?: error("OCR: reader has no implementation")
+        check(AccessFlags.STATIC.isSet(stringMethod.accessFlags) && body.registerCount > 2) { "OCR: unsafe reader layout" }
+        val firstString = body.instructions.firstOrNull() ?: error("OCR: empty reader")
         stringMethod.addInstructionsWithLabels(0,"""
             invoke-static/range {p0 .. p0}, ${studio}->scripts($str)$str
             move-result-object v0

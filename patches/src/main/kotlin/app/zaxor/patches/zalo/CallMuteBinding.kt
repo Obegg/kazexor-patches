@@ -37,7 +37,7 @@ private fun Instruction?.fieldRef() = (this as? ReferenceInstruction)?.reference
 private fun String.binaryName() = removePrefix("L").removeSuffix(";").replace('/', '.')
 
 internal fun resolveMuteBinding(): String {
-    val activity = classDefByOrNull("Lzm/voip/ui/incall/ZmInCallActivity;") ?: return ""
+    val activity = classDefByOrNull("Lzm/voip/ui/incall/ZmInCallActivity;") ?: error("Call mute: in-call activity missing")
     val peer = ZaloVoipAndMessageAnchor.resolvePeerHolderChain()
     val matches = activity.methods.mapNotNull { method ->
         if (method.returnType != "V" || method.parameterTypes.map { it.toString() } != listOf("I")) return@mapNotNull null
@@ -102,7 +102,8 @@ internal fun resolveMuteBinding(): String {
             code[on + 3].fieldRef()?.name ?: return@mapNotNull null).plus(queue).joinToString(",")
         Triple(method, pairs, binding)
     }
-    val (method, sites, binding) = matches.singleOrNull() ?: return ""
+    val (method, sites, binding) = matches.singleOrNull()
+        ?: error("Call mute: expected one manual mute route, got ${matches.size}")
     val target = mutableClassDefBy(activity.type).methods.single {
         it.name == method.name && it.returnType == method.returnType && it.parameterTypes == method.parameterTypes
     }

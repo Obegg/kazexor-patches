@@ -4,6 +4,7 @@
  */
 package app.zaxor.extension.zalo.messages;
 
+import app.zaxor.aurora.AuroraI18n;
 import android.app.Notification;
 import android.app.RemoteInput;
 import android.content.Context;
@@ -141,41 +142,36 @@ public final class SmartAutoReply {
         }
     }
 
-    /** Opens the Aurora v5.0 Schedule-Linked Auto-Reply Profile Studio Glass Sheet. */
+    /** Opens the Aurora Schedule-Linked Auto-Reply Profile Studio Glass Sheet. */
     public static void openProfileStudio(android.app.Activity activity, boolean darkMode) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        boolean vi = ZaloEnv.isVietnamese(Patch.SMART_AUTO_REPLY, activity);
         int cur = activeProfile(activity);
         boolean linked = isLinkedToQuietSchedule(activity);
         String[] options = {
-            vi ? "Mẫu tự soạn (Mặc định)\nDùng nội dung bạn tự nhập trong cài đặt Auto-Reply"
-                : "Custom Message (Default)\nUses your own custom auto-reply text",
-            vi ? "Đang lái xe (Driving)\nBáo đang di chuyển, tới nơi sẽ nhắn lại ngay"
-                : "Driving Mode\nAuto-notifies contacts that you are on the road",
-            vi ? "Ngoài giờ làm việc (After Work)\nBáo lịch sự sẽ phản hồi vào sáng mai"
-                : "After Work Hours\nPolite notice that you will reply next morning",
-            vi ? "Đang trong cuộc họp (In Meeting)\nBáo ngắn gọn sẽ trả lời ngay khi xong họp"
-                : "In a Meeting\nBrief notice that you will reply right after",
-            vi ? "Nghỉ cuối tuần (Weekend)\nTạm gác tin công việc tới thứ 2 (luôn chừa VIP)"
-                : "Weekend Break\nPolite Monday follow-up (always skips VIPs)",
-            vi ? ("Gắn Lịch Im Lặng & Bỏ qua VIP (" + (linked ? "Đang BẬT" : "Đang TẮT") + ")\nKhông bao giờ gửi trả lời tự động cho gia đình/VIP")
-                : ("Link Quiet Schedule & Skip VIPs (" + (linked ? "ON" : "OFF") + ")\nNever sends robotic auto-replies to VIP family contacts")
+            AuroraI18n.localize("Custom Message (Default)\nUses your own custom auto-reply text", "Mẫu tự soạn (Mặc định)\nDùng nội dung bạn tự nhập trong cài đặt Auto-Reply"),
+            AuroraI18n.localize("Driving Mode\nAuto-notifies contacts that you are on the road", "Đang lái xe (Driving)\nBáo đang di chuyển, tới nơi sẽ nhắn lại ngay"),
+            AuroraI18n.localize("After Work Hours\nPolite notice that you will reply next morning", "Ngoài giờ làm việc (After Work)\nBáo lịch sự sẽ phản hồi vào sáng mai"),
+            AuroraI18n.localize("In a Meeting\nBrief notice that you will reply right after", "Đang trong cuộc họp (In Meeting)\nBáo ngắn gọn sẽ trả lời ngay khi xong họp"),
+            AuroraI18n.localize("Weekend Break\nPolite Monday follow-up (always skips VIPs)", "Nghỉ cuối tuần (Weekend)\nTạm gác tin công việc tới thứ 2 (luôn chừa VIP)"),
+            AuroraI18n.localize("Link Quiet Schedule & Skip VIPs (%s)\nNever auto-reply to VIP contacts",
+                "Gắn Lịch Im Lặng & Bỏ qua VIP (%s)\nKhông tự động trả lời liên hệ VIP")
+                .replace("%s", linked ? AuroraI18n.localize("ON", "BẬT") : AuroraI18n.localize("OFF", "TẮT"))
         };
         app.zaxor.extension.zalo.ui.ZaloUi.showGlassSingleChoice(activity,
-            vi ? "Kịch Bản Auto-Reply Theo Ngữ Cảnh" : "Context-Aware Auto-Reply Profiles",
-            vi ? "Tự động nối Lịch Im Lặng & né danh sách VIP" : "Schedule-linked & automatic VIP bypass",
+            AuroraI18n.localize("Context-Aware Auto-Reply Profiles", "Kịch Bản Auto-Reply Theo Ngữ Cảnh"),
+            AuroraI18n.localize("Schedule-linked & automatic VIP bypass", "Tự động nối Lịch Im Lặng & né danh sách VIP"),
             options, cur, which -> {
                 if (which == 5) {
                     setLinkedToQuietSchedule(activity, !linked);
                     android.widget.Toast.makeText(activity, !linked
-                        ? (vi ? "Đã bật tự né VIP & gắn Lịch Im Lặng" : "VIP skip & Quiet Schedule link ON")
-                        : (vi ? "Đã tắt liên kết Lịch Im Lặng" : "Quiet Schedule link OFF"),
+                        ? (AuroraI18n.localize("VIP skip & Quiet Schedule link ON", "Đã bật tự né VIP & gắn Lịch Im Lặng"))
+                        : (AuroraI18n.localize("Quiet Schedule link OFF", "Đã tắt liên kết Lịch Im Lặng")),
                         android.widget.Toast.LENGTH_SHORT).show();
                 } else {
                     setActiveProfile(activity, which);
                     setEnabled(activity, true);
                     android.widget.Toast.makeText(activity,
-                        vi ? "Đã kích hoạt kịch bản Auto-Reply!" : "Auto-Reply profile activated!",
+                        AuroraI18n.localize("Auto-Reply profile activated!", "Đã kích hoạt kịch bản Auto-Reply!"),
                         android.widget.Toast.LENGTH_SHORT).show();
                 }
             });
