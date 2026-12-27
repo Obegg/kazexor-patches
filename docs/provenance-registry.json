@@ -2578,7 +2578,7 @@
       "implementation": [
         {
           "path": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/passcode/BiometricLock.java",
-          "line": 160,
+          "line": 206,
           "commit": "c9c28a0cd6c3535c5ae464174634c98ab98c3cdb",
           "anchor": "public static boolean shouldRequireAppUnlock(boolean unlockedThisSession, long backgroundedAtMs, long nowMs, int timeoutSec) {",
           "originalLine": 151
@@ -5946,7 +5946,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/ShareSheetPinnedPatch.kt",
-          "line": 76,
+          "line": 83,
           "commit": "3ea9e5a2f32221a5719a060110dd3b20f12d311a",
           "anchor": "buildList.addInstructions(",
           "originalLine": 80
