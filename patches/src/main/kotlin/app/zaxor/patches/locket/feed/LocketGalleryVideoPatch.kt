@@ -171,6 +171,7 @@ val locketGalleryVideoPatch = bytecodePatch(
         }
         constructor.instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_VOID }
             .map { it.index }.asReversed().forEach {
+                check(constructor.isParamIntactBefore(0, it)) { "The Locket camera model is out of reach" }
                 constructor.addInstructions(it, "invoke-static/range {p0 .. p0}, $GALLERY->cameraModel(Ljava/lang/Object;)V")
             }
 
