@@ -10,7 +10,9 @@ import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_CAMERA
 import app.zaxor.patches.locket.shared.LocketConstants.CATEGORY_FEED_GOLD
 import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
+import app.zaxor.patches.locket.shared.installAccentColourHook
 import app.zaxor.patches.locket.shared.installDefaultBackCameraHook
+import app.zaxor.patches.locket.shared.installStreakDisplayHook
 import app.zaxor.patches.locket.shared.installTimeCaptionHook
 import app.zaxor.patches.locket.shared.installUploadNoticeHook
 import app.zaxor.patches.locket.shared.installWeatherLocationHook
@@ -88,5 +90,35 @@ val locketUploadFailureNoticePatch = bytecodePatch(
     execute {
         markLocketFeatureApplied(LocketFeatureId.UPLOAD_NOTICE)
         installUploadNoticeHook()
+    }
+}
+
+@Suppress("unused")
+val locketAccentColourPatch = bytecodePatch(
+    name = "Locket Custom Accent Colour",
+    description = "Replace the yellow accent with your colour.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_GOLD)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.GOLD_ACCENT)
+        installAccentColourHook()
+    }
+}
+
+@Suppress("unused")
+val locketStreakDisplayPatch = bytecodePatch(
+    name = "Locket Local Streak Number",
+    description = "Change the streak shown on your send screen only.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_GOLD)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.STREAK_DISPLAY)
+        installStreakDisplayHook()
     }
 }

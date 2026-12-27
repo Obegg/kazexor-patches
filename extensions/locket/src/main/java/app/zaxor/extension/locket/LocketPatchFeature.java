@@ -412,6 +412,24 @@ public enum LocketPatchFeature {
             "Hi\u1ec7n th\u00f4ng b\u00e1o khi g\u1eedi th\u1ea5t b\u1ea1i.",
             false
     ),
+    GOLD_ACCENT(
+            "lk_kx_gold_accent",
+            Section.PRIVACY_SECURITY,
+            "Accent colour",
+            "Màu nhấn",
+            "Replace the yellow accent with your colour.",
+            "Thay màu nhấn vàng bằng màu bạn chọn.",
+            false
+    ),
+    STREAK_DISPLAY(
+            "lk_kx_streak_display",
+            Section.PRIVACY_SECURITY,
+            "Streak number on this device",
+            "Số streak trên máy này",
+            "Change the streak shown on your send screen only.",
+            "Chỉ đổi số streak trên màn hình gửi của bạn.",
+            false
+    ),
     HISTORY_SOUND(
             "lk_kx_history_sound",
             Section.APPEARANCE_PERF,

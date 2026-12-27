@@ -951,6 +951,47 @@ internal fun MutableMethod.reportSendStage() {
     addInstructions(0, "invoke-static {p1, p14}, $HOOKS_CLASS->onSendStage(Ljava/lang/String;Ljava/lang/Object;)V")
 }
 
+/** The host's only ARGB-long to Color factory: a shift plus the colour space read. */
+private val colourFactoryFingerprint = Fingerprint(
+    returnType = "J",
+    parameters = listOf("J"),
+    custom = { method, _ ->
+        val code = method.implementation?.instructions?.toList()
+        AccessFlags.STATIC.isSet(method.accessFlags) && code != null && code.size <= 6 &&
+            code.any { (it as? NarrowLiteralInstruction)?.narrowLiteral == 32 } &&
+            code.any { it.opcode.name.startsWith("shl-long") } && code.any { it.opcode == Opcode.SGET_OBJECT }
+    },
+)
+
+internal fun BytecodePatchContext.installAccentColourHook() {
+    colourFactoryFingerprint.method.filterColourArgument()
+}
+
+internal fun MutableMethod.filterColourArgument() = addInstructions(
+    0,
+    """
+        invoke-static {p0, p1}, $HOOKS_CLASS->accentColour(J)J
+        move-result-wide p0
+    """.trimIndent(),
+)
+
+internal fun BytecodePatchContext.installStreakDisplayHook() {
+    val state = mutableClassDefBy(toStringWith("SendUiState(recipients=").method.definingClass)
+    state.methods.filter { method ->
+        val types = method.parameterTypes.map { it.toString() }
+        method.name == "<init>" && types.size > 15 &&
+            types.take(2) == listOf("Ljava/util/List;", "Ljava/util/Set;") && types[9] == "I"
+    }.single().filterStreakCount()
+}
+
+internal fun MutableMethod.filterStreakCount() = addInstructions(
+    0,
+    """
+        invoke-static/range {p10 .. p10}, $HOOKS_CLASS->streakCount(I)I
+        move-result p10
+    """.trimIndent(),
+)
+
 private val cameraZoomTextFingerprint = Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",

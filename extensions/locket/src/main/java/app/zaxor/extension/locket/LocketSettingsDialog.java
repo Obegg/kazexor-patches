@@ -335,6 +335,20 @@ public final class LocketSettingsDialog {
                             LocketSettings.getWeatherLocation(), "21.0285,105.8542", LocketSettings::setWeatherLocation, rebuildAll)));
         }
 
+        if (LocketSettings.isActive(LocketPatchFeature.GOLD_ACCENT)) {
+            list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.SLIDERS, 0xFF38BDF8,
+                    LocketPatchFeature.GOLD_ACCENT.getTitle(), LocketSettings.getAccentColour(),
+                    () -> LocketStudioSheets.editValue(activity, LocketPatchFeature.GOLD_ACCENT.getTitle(),
+                            LocketSettings.getAccentColour(), "#38BDF8", LocketSettings::setAccentColour, rebuildAll)));
+        }
+
+        if (LocketSettings.isActive(LocketPatchFeature.STREAK_DISPLAY)) {
+            list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.SLIDERS, 0xFF38BDF8,
+                    LocketPatchFeature.STREAK_DISPLAY.getTitle(), String.valueOf(LocketSettings.getStreakDisplay()),
+                    () -> LocketStudioSheets.editValue(activity, LocketPatchFeature.STREAK_DISPLAY.getTitle(),
+                            String.valueOf(LocketSettings.getStreakDisplay()), "0", LocketSettings::setStreakDisplay, rebuildAll)));
+        }
+
         if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) {
             list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.CHAT, 0xFFF59E0B,
                     vi ? "Biểu cảm nhanh" : "Quick Reactions",

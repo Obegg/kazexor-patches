@@ -646,6 +646,24 @@ public final class LocketHooks {
         }
     }
 
+    /** Called for every colour the host builds, so the literal check comes before any settings read. */
+    public static long accentColour(long argb) {
+        if (argb != 0xFFFFD566L && argb != 0xFFFFC700L && argb != 0xFFFFB800L && argb != 0xFFFFB703L) return argb;
+        if (!LocketSettings.isActive(LocketPatchFeature.GOLD_ACCENT)) return argb;
+        String chosen = LocketSettings.getAccentColour();
+        if (chosen.isEmpty()) return argb;
+        AuroraHookHealth.recordHookHit("locket_accent_colour");
+        return 0xFF000000L | Long.parseLong(chosen, 16);
+    }
+
+    public static int streakCount(int stock) {
+        if (!LocketSettings.isActive(LocketPatchFeature.STREAK_DISPLAY)) return stock;
+        int chosen = LocketSettings.getStreakDisplay();
+        if (chosen == 0) return stock;
+        AuroraHookHealth.recordHookHit("locket_streak_display");
+        return chosen;
+    }
+
     public static float historyVideoVolume(float stock) {
         if (!LocketSettings.isActive(LocketPatchFeature.HISTORY_SOUND)) return stock;
         AuroraHookHealth.recordHookHit("locket_history_sound");

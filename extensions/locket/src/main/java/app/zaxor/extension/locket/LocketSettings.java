@@ -106,6 +106,8 @@ public final class LocketSettings {
             case GHOST_MODE:
             case HISTORY_SOUND:
             case PRIVATE_UPLOAD:
+            case STREAK_DISPLAY:
+            case GOLD_ACCENT:
             case UPLOAD_NOTICE:
             case WEATHER_LOCATION:
             case TIME_OFFSET:
@@ -462,6 +464,34 @@ public final class LocketSettings {
         seen += id + "|";
         if (seen.length() > 4000) seen = seen.substring(seen.indexOf('|', seen.length() - 4000));
         setString("locket_failed_sends", seen);
+        return true;
+    }
+
+    /** "RRGGBB", or empty for the stock accent. */
+    public static String getAccentColour() {
+        return getString("locket_accent_colour", "");
+    }
+
+    public static boolean setAccentColour(String raw) {
+        String value = raw == null ? "" : raw.trim().replace("#", "");
+        if (!value.matches("[0-9a-fA-F]{6}")) return false;
+        setString("locket_accent_colour", value);
+        return true;
+    }
+
+    /** 0 keeps the real streak. */
+    public static int getStreakDisplay() {
+        try {
+            return Math.max(0, Integer.parseInt(getString("locket_streak_display", "0")));
+        } catch (NumberFormatException invalid) {
+            return 0;
+        }
+    }
+
+    public static boolean setStreakDisplay(String raw) {
+        String value = raw == null ? "" : raw.trim();
+        if (!value.matches("[0-9]{1,5}")) return false;
+        setString("locket_streak_display", value);
         return true;
     }
 

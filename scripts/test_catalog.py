@@ -54,7 +54,7 @@ class CatalogTests(unittest.TestCase):
         self.assert_candidate_catalog_and_baseline(data)
 
     def assert_candidate_catalog_and_baseline(self, data):
-        expected = {'com.locket.Locket': 81, 'com.google.android.apps.photos': 35,
+        expected = {'com.locket.Locket': 83, 'com.google.android.apps.photos': 35,
                     'com.netflix.mediaclient': 50, 'com.zing.zalo': 85, 'com.lemon.lvoverseas': 15,
                     'com.facebook.orca': 62, 'com.booking': 9}
         names = set()
@@ -270,7 +270,7 @@ class CatalogTests(unittest.TestCase):
         for slug in ("locket-widget-image-styling", "locket-camera-zoom-stops",
                      "locket-film-strip-poster", "locket-studio-share-sheet",
                      "locket-monthly-media-zip", "locket-profile-contact-mask",
-                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom", "locket-full-photo-fit", "locket-extended-captions", "locket-auto-save-moments", "locket-chat-peek", "locket-friend-nicknames", "locket-history-video-sound", "locket-gallery-video-upload", "locket-private-upload", "locket-upload-failure-notice", "locket-default-back-camera", "locket-battery-time-caption", "locket-time-caption-offset", "locket-weather-location-override",
+                     "locket-camera-jpeg-size-limit", "locket-offline-caption-phrases", "locket-pocket-shutter-protection", "locket-camera-model-for-jpeg-copies", "locket-video-upload-size", "locket-photo-upload-size", "locket-hardware-button-zoom", "locket-full-photo-fit", "locket-extended-captions", "locket-auto-save-moments", "locket-chat-peek", "locket-friend-nicknames", "locket-history-video-sound", "locket-gallery-video-upload", "locket-private-upload", "locket-custom-accent-colour", "locket-local-streak-number", "locket-upload-failure-notice", "locket-default-back-camera", "locket-battery-time-caption", "locket-time-caption-offset", "locket-weather-location-override",
                      "locket-camera-torch-hold",
                      "locket-viewfinder-tools",
                      "locket-square-video-import",
