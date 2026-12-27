@@ -1,3 +1,28 @@
+## [1.165.0-dev.17](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.16...v1.165.0-dev.17) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** integrate build 688 camera, History, chat and widget controls in Aurora v7 ([91cb090](https://github.com/k4z3x0r/kazexor-patches/commit/91cb090b2a6996bdb1bf86a8520426e6ed43605b))
+
+### 🐛 Bug Fixes
+
+* **locket:** cache reaction lookups and align the portfolio test with 81 patches ([3a7467b](https://github.com/k4z3x0r/kazexor-patches/commit/3a7467be780b7658b43ebd5603a0d771e80b44b3))
+* **zalo:** alert on unfriends while Zalo runs and read friends on 26.12.01 ([60256f2](https://github.com/k4z3x0r/kazexor-patches/commit/60256f29ca4314c016f54605445625fb0cfe8828))
+* **zalo:** distinguish the peer name formatter from two r1 status helpers ([ea589dc](https://github.com/k4z3x0r/kazexor-patches/commit/ea589dcd90806ce7e1e69ad2a4f2c3d29bd3d595))
+* **zalo:** keep the Personal tab header below the floating search pill ([fb48703](https://github.com/k4z3x0r/kazexor-patches/commit/fb48703b907b8dd373a7d8735771dd485afa5d5e))
+* **zalo:** skip the Maps SDK credential patch when no key is supplied ([4ba18ac](https://github.com/k4z3x0r/kazexor-patches/commit/4ba18acf6e84dd456d65e2c055a60fad7b424d5d))
+
+
+### Tiếng Việt
+
+* **zalo:** Ảnh đại diện ở tab Cá nhân không còn bị thanh tìm kiếm che
+* **zalo:** Lịch sử xóa kết bạn chạy được trên 26.12.01 và báo ngay khi Zalo đang mở, không cần vào cài đặt
+* **zalo:** Chọn bản vá Maps SDK mà không nhập key không còn làm hỏng cả lần vá
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.17/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.17/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.17/NOTICE)
+
 ## [1.165.0-dev.16](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.15...v1.165.0-dev.16) (2026-12-27)
 
 ### ✨ New Features
