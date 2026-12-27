@@ -414,6 +414,15 @@ public enum LocketPatchFeature {
             "Hiện mục yêu cầu xuất dữ liệu trong cài đặt Locket. Locket quyết định nội dung và thời điểm gửi.",
             false
     ),
+    GALLERY_VIDEO(
+            "lk_kx_gallery_video",
+            Section.FEED_GOLD,
+            "Library video and Motion Photo",
+            "Tải video, Motion Photo từ thư viện",
+            "Pick a video or Motion Photo from the library and send it as a Locket video of up to 10 seconds.",
+            "Chọn video hoặc Motion Photo trong thư viện và gửi thành video Locket tối đa 10 giây.",
+            false
+    ),
     AUTO_SAVE(
             "lk_kx_auto_save",
             Section.FEED_GOLD,

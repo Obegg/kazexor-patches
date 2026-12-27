@@ -6,7 +6,7 @@
   "morpheSection7cPreserved": true,
   "summary": {
     "totalApplications": 6,
-    "totalPatches": 311,
+    "totalPatches": 312,
     "upstreamDerivedSourceFiles": 216,
     "removedApplications": [
       "com.alphainventor.filemanager",
@@ -33,7 +33,7 @@
       "appName": "Locket Widget",
       "packageName": "com.locket.Locket",
       "targetVersion": "2.6.2",
-      "patchCount": 66,
+      "patchCount": 67,
       "classification": "VERIFIED_UPSTREAM_DERIVED",
       "license": "GPL-3.0-only",
       "upstreamRepos": [
@@ -10135,6 +10135,27 @@
           "commit": "1ddc6d611323afe82152779653a1c50346f6eb54",
           "anchor": "public static float historyVideoVolume(float stock) {",
           "originalLine": 543
+        }
+      ]
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "name": "Locket Gallery Video Upload",
+      "classification": "ORIGINAL",
+      "declaration": {
+        "path": "patches/src/main/kotlin/app/zaxor/patches/locket/feed/LocketGalleryVideoPatch.kt",
+        "line": 131,
+        "commit": "921910e5497f0b8c1111d9d88f95fe51d3ef6e6f",
+        "anchor": "name = \"Locket Gallery Video Upload\",",
+        "originalLine": "name = \"Locket Gallery Video Upload\","
+      },
+      "implementation": [
+        {
+          "path": "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketGalleryVideo.java",
+          "line": 88,
+          "commit": "921910e5497f0b8c1111d9d88f95fe51d3ef6e6f",
+          "anchor": "public static InputStream openPicked(ContentResolver resolver, Uri uri) throws FileNotFoundException {",
+          "originalLine": "public static InputStream openPicked(ContentResolver resolver, Uri uri) throws FileNotFoundException {"
         }
       ]
     }

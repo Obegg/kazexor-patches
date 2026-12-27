@@ -62,6 +62,7 @@ internal object LocketFeatureId {
     const val POCKET_SHUTTER = "lk_kx_pocket_shutter"
     const val CAMERA_JPEG_LIMIT = "lk_kx_camera_jpeg_limit"
     const val GALLERY_IMPORT = "lk_kx_gallery_import"
+    const val GALLERY_VIDEO = "lk_kx_gallery_video"
     const val AUTO_SAVE = "lk_kx_auto_save"
     const val CHAT_PEEK = "lk_kx_chat_peek"
     const val PHOTO_FIT = "lk_kx_photo_fit"

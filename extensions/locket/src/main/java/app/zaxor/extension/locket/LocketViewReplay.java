@@ -19,9 +19,7 @@ import android.widget.Toast;
 import app.zaxor.aurora.AuroraI18n;
 
 import java.lang.ref.WeakReference;
-import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
 
 /** Sends, on request, the one view report Ghost Mode held back, by re-running the host's own call. */
 final class LocketViewReplay {
@@ -50,47 +48,20 @@ final class LocketViewReplay {
         }
         if (create == null) throw new NoSuchMethodException("create");
         Class<?> continuation = create.getParameterTypes()[0];
-        Class<?> context = null;
         Method resume = null;
         for (Method method : continuation.getMethods()) {
-            if (method.getParameterCount() == 0) context = method.getReturnType();
-            else if (method.getParameterCount() == 1) resume = method;
+            if (method.getParameterCount() == 1) resume = method;
         }
-        if (context == null || resume == null) throw new NoSuchMethodException("continuation");
-        Object empty = emptyContext(context);
-        Object completion = proxy(continuation, (self, method, args) -> {
-            if (method.getDeclaringClass() == Object.class) return objectMethod(self, method, args);
-            if (args == null) return empty;
+        if (resume == null) throw new NoSuchMethodException("continuation");
+        Object completion = LocketContinuations.of(continuation, value -> {
             allowed = null;
-            done.accept(args[0]);
-            return null;
+            done.accept(value);
         });
         create.setAccessible(true);
         Object copy = create.invoke(call, completion);
         allowed = copy;
         resume.setAccessible(true);
         resume.invoke(copy, new Object[] {null});
-    }
-
-    /** An EmptyCoroutineContext stand-in: no job to be cancelled by, no dispatcher to move to. */
-    private static Object emptyContext(Class<?> type) {
-        return proxy(type, (self, method, args) -> {
-            if (method.getDeclaringClass() == Object.class) return objectMethod(self, method, args);
-            if (args == null) return null;
-            if (args.length == 2) return args[0];                       // fold(initial, operation)
-            if (type.isInstance(args[0])) return args[0];               // plus(context)
-            return method.getReturnType() == type ? self : null;        // minusKey(key) / get(key)
-        });
-    }
-
-    private static Object proxy(Class<?> type, InvocationHandler handler) {
-        return Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] {type}, handler);
-    }
-
-    private static Object objectMethod(Object self, Method method, Object[] args) {
-        if (method.getName().equals("equals")) return self == args[0];
-        if (method.getName().equals("hashCode")) return System.identityHashCode(self);
-        return "LocketViewReplay";
     }
 
     private static void show(Object call) {

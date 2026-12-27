@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — base version **v1.165.0-dev.5** (`dev`) · **311 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — base version **v1.165.0-dev.5** (`dev`) · **312 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
@@ -106,6 +106,7 @@
 | **Locket Friend Nicknames** | Give friends private nicknames and open their original avatar. |
 | **Locket Full Photo Fit** | Place a gallery photo on a blurred square instead of cropping it. |
 | **Locket Gallery Photo Studio** | Preview a gallery photo and save a JPEG copy up to 2048 px. No automatic posting. |
+| **Locket Gallery Video Upload** | Send a library video or Motion Photo as a Locket video of up to 10 seconds. |
 | **Locket Hardware Button Zoom** | Zoom the live camera with the phone's volume buttons. |
 | **Locket History Catch Up** | Use the native Catch Up viewer when available. |
 | **Locket History Video Sound** | Play videos in history with sound instead of muted. |
