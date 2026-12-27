@@ -79,26 +79,15 @@ public final class NetflixSettingsDialog {
     }
 
     static AuroraTokens.BrandSpec brandSpec(Context ctx) {
-        boolean vi = NetflixI18n.LANG_VI.equals(NetflixSettings.getLanguage())
-                || (NetflixI18n.LANG_AUTO.equals(NetflixSettings.getLanguage())
-                && Locale.getDefault().getLanguage().startsWith("vi"));
         String hostVer = AuroraHubChrome.resolveHostVersion(ctx);
-        String[] changelog = vi
-                ? new String[]{
-                        "Aurora v7.0 Spatial Glass: 50 bản vá Netflix, Kính 120Hz & API 31+ Blur",
-                        "Chế Độ An Toàn 1 Chạm, Khám Bệnh Hook & Sao lưu hồ sơ .kxprof xuyên thiết bị",
-                        "Thẻ giải thích kép Khi BẬT / Khi TẮT trực tiếp trên từng công tắc, hỗ trợ 222+ ngôn ngữ chuẩn RTL",
-                        "Hệ sinh thái Netflix Aurora: Tự động bỏ qua Intro/Recap, Chặn QC, HDR/Codec, Hẹn giờ ngủ & Khóa ứng dụng"
-                }
-                : new String[]{
-                        "Aurora v7.0 Spatial Glass: 50 Netflix patches & API 31+ Blur",
-                        "1-Tap Aurora Safe Mode, Live Hook Health & CrashGuard Telemetry, and Portable .kxprof Profile Backup",
-                        "Inline When ON / When OFF dual behavior cards on every toggle across 222+ languages & RTL",
-                        "Full Netflix Aurora suite: Auto-Skip, Ad Blocker, HDR/Codecs, Sleep Timer, Watch Stats & App Lock"
-                };
+        String[] changelog = {
+                NetflixI18n.t("Giao diện Aurora v7.0", "Aurora v7.0 interface"),
+                NetflixI18n.t("Hộp công cụ trình phát", "Player toolbox"),
+                NetflixI18n.t("Sao lưu hồ sơ", "Profile backup")
+        };
         return new AuroraTokens.BrandSpec(
                 "Netflix Aurora",
-                vi ? "Aurora v7.0 • 50 bản vá • Không cần Root" : "Aurora v7.0 • 50 patches • Non-Root",
+                "Aurora v7.0",
                 BuildConfig.BUNDLE_VERSION,
                 hostVer,
                 0xFFE50914,
@@ -107,6 +96,16 @@ public final class NetflixSettingsDialog {
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 changelog
         );
+    }
+
+    static boolean hasMediaLookup() {
+        return NetflixSettings.isApplied(NetflixPatchFeature.HIDDEN_CATEGORIES)
+                || NetflixSettings.isApplied(NetflixPatchFeature.WATCHLIST_NOTES);
+    }
+
+    static AuroraTokens.AuroraPalette toolboxPalette(Activity activity, AuroraConfig cfg) {
+        Host host = new Host(activity);
+        return host.palette(activity, cfg, host.brand());
     }
 
     private static AuroraTokens.AuroraPalette activePalette(Context ctx) {
@@ -1778,8 +1777,7 @@ public final class NetflixSettingsDialog {
                     NetflixI18n.t("🔄 Trakt.tv", "🔄 Trakt.tv"), NetflixPatchFeature.TRAKT_SCROBBLER.title(),
                     () -> NetflixTraktScrobbler.openConfigDialog(activity)));
         }
-        if (NetflixSettings.isApplied(NetflixPatchFeature.HIDDEN_CATEGORIES)
-                || NetflixSettings.isApplied(NetflixPatchFeature.WATCHLIST_NOTES)) {
+        if (hasMediaLookup()) {
             out.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.SEARCH, p.accent,
                     NetflixI18n.t("Tra IMDb / SubDL", "IMDb / SubDL"), "IMDb \u2022 SubDL",
                     () -> NetflixMediaLookup.openLookupDialog(activity, "")));

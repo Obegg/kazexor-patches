@@ -2296,7 +2296,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1576,
+          "line": 1578,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.UNLOCK_CODECS_HDR)) {",
           "originalLine": 1576
@@ -2373,7 +2373,7 @@
         },
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1017,
+          "line": 1019,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.SKIP_ADS)) {",
           "originalLine": 1017
@@ -2423,7 +2423,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 221,
+          "line": 223,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.ENABLE_PIP)) {",
           "originalLine": 221
@@ -2480,7 +2480,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSettingsDialog.java",
-          "line": 1771,
+          "line": 1770,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isApplied(NetflixPatchFeature.STORAGE_ARTWORK_CLEANER)) {",
           "originalLine": 2100
@@ -2501,7 +2501,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3197,
+          "line": 3199,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (onClickLambda == null || !NetflixSettings.isActive(NetflixPatchFeature.AUTO_SELECT_PROFILE)) {",
           "originalLine": 3197
@@ -2522,7 +2522,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 207,
+          "line": 209,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.BACKGROUND_PLAYBACK)) {",
           "originalLine": 207
@@ -2596,7 +2596,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3547,
+          "line": 3549,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.BLOCK_PROMO_NOTIFICATIONS)) {",
           "originalLine": 3547
@@ -2617,7 +2617,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3601,
+          "line": 3603,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!NetflixSettings.isActive(NetflixPatchFeature.BLOCK_UMA_POPUPS)) {",
           "originalLine": 3601
@@ -2670,7 +2670,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1948,
+          "line": 1950,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "return NetflixSettings.isActive(NetflixPatchFeature.BYPASS_FORCED_UPDATE);",
           "originalLine": 1948
@@ -2874,7 +2874,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPlayerToolbox.java",
-          "line": 1464,
+          "line": 1459,
           "commit": "83eab11dc6a708d6dec86ac92d1123907f9910a8",
           "anchor": "if (NetflixSettings.isApplied(NetflixPatchFeature.PER_DEVICE_AUDIO_PROFILES)) {",
           "originalLine": 905
@@ -3206,7 +3206,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 2595,
+          "line": 2597,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (container == null || !(child instanceof SurfaceView) || !NetflixSettings.isActive(NetflixPatchFeature.DEFAULT_VIDEO_ZOOM)) {",
           "originalLine": 2595
@@ -3227,7 +3227,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 228,
+          "line": 230,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "return NetflixSettings.isActive(NetflixPatchFeature.DISABLE_PAUSE_TIMEOUT);",
           "originalLine": 228
@@ -3252,7 +3252,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 239,
+          "line": 241,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.DISABLE_AUTOPLAY) && NetflixSettings.isDisableNextEpisode()) {",
           "originalLine": 239
@@ -3403,7 +3403,7 @@
         },
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSettingsDialog.java",
-          "line": 573,
+          "line": 572,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (f == NetflixPatchFeature.APP_LOCK) {",
           "originalLine": 881
@@ -3573,7 +3573,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 568,
+          "line": 570,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!NetflixSettings.isActive(NetflixPatchFeature.AUTO_PAUSE_NOISY)) {",
           "originalLine": 568
@@ -3648,7 +3648,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 2519,
+          "line": 2521,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!(origList instanceof Iterable<?>) || !NetflixSettings.isActive(NetflixPatchFeature.HIDE_PLAYER_BUTTONS)) {",
           "originalLine": 2519
@@ -3695,7 +3695,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3638,
+          "line": 3640,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!NetflixSettings.isActive(NetflixPatchFeature.HOUSEHOLD_PROMPT_GUARD)) {",
           "originalLine": 3638
@@ -3742,7 +3742,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1179,
+          "line": 1181,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "boolean hideGames = NetflixSettings.isActive(NetflixPatchFeature.HIDE_GAMES_ROWS);",
           "originalLine": 1179
@@ -3763,7 +3763,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1027,
+          "line": 1029,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "return NetflixSettings.isActive(NetflixPatchFeature.HIDE_PAUSE_ADS);",
           "originalLine": 1027
@@ -3784,7 +3784,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3554,
+          "line": 3556,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "boolean block = NetflixSettings.isActive(NetflixPatchFeature.HIDE_RATING_PROMPT);",
           "originalLine": 3554
@@ -3942,7 +3942,7 @@
         },
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPlayerToolbox.java",
-          "line": 1371,
+          "line": 1364,
           "commit": "93e18345174512b9b05d255793cba6240386a117",
           "anchor": "if (NetflixSettings.isApplied(NetflixPatchFeature.CINEMA_NIGHT_FILTER)) {",
           "originalLine": 771
@@ -5631,7 +5631,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 2357,
+          "line": 2359,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.HIDE_DEVICE_IDS) && NetflixSettings.isHideCarrier()) {",
           "originalLine": 2357
@@ -5732,7 +5732,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3497,
+          "line": 3499,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.MUTE_FEED_TRAILERS)) {",
           "originalLine": 3497
@@ -6196,7 +6196,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 292,
+          "line": 294,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!playWhenReady || session == null || !NetflixSettings.isActive(NetflixPatchFeature.PERSISTENT_PLAYBACK_SPEED)) {",
           "originalLine": 292
@@ -6309,7 +6309,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPlayerToolbox.java",
-          "line": 1415,
+          "line": 1408,
           "commit": "1407b61a5f04316274f8f5945c1419fc13bfcb36",
           "anchor": "if (NetflixSettings.isApplied(NetflixPatchFeature.PLAYER_ORIENTATION)) {",
           "originalLine": 800
@@ -6334,7 +6334,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPlayerToolbox.java",
-          "line": 1008,
+          "line": 1001,
           "commit": "943e32e9d7d679d400e577acab0632eab52cbfd3",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.SCENE_BOOKMARKS)) {",
           "originalLine": 818
@@ -6355,7 +6355,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 2887,
+          "line": 2889,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (langMgr == null || !NetflixSettings.isActive(NetflixPatchFeature.PREFERRED_LANGUAGE)) {",
           "originalLine": 2887
@@ -6698,7 +6698,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1066,
+          "line": 1068,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!NetflixSettings.isActive(NetflixPatchFeature.REMOVE_NAV_TABS) || tabKey == null) {",
           "originalLine": 1066
@@ -6817,7 +6817,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 2387,
+          "line": 2389,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (url == null || url.isEmpty() || !NetflixSettings.isActive(NetflixPatchFeature.SANITIZE_SHARE_LINKS)) {",
           "originalLine": 2387
@@ -6858,15 +6858,15 @@
       "classification": "ORIGINAL",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/ClonePackagePatch.kt",
-        "line": 25,
+        "line": 23,
         "commit": "6c1b69ce5ebaebcee3b2c3e235649da3f9c934b7",
         "anchor": "name = \"Side-by-Side Netflix Clone Package\",",
         "originalLine": 29
       },
       "implementation": [
         {
-          "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/ClonePackagePatch.kt",
-          "line": 84,
+          "path": "patches/src/main/kotlin/app/zaxor/patches/netflix/setup/NetflixCloneManifest.kt",
+          "line": 69,
           "commit": "6c1b69ce5ebaebcee3b2c3e235649da3f9c934b7",
           "anchor": "root.setAttribute(\"package\", targetPkg)",
           "originalLine": 53
@@ -6912,7 +6912,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 647,
+          "line": 649,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (onClickZeroArg == null || !NetflixSettings.isActive(NetflixPatchFeature.SKIP_STILL_WATCHING)) {",
           "originalLine": 647
@@ -6933,7 +6933,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3461,
+          "line": 3463,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "boolean skip = NetflixSettings.isActive(NetflixPatchFeature.SKIP_STARTUP_SPLASH);",
           "originalLine": 3461
@@ -7039,7 +7039,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 500,
+          "line": 502,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (!NetflixSettings.isActive(NetflixPatchFeature.DOUBLE_BACK_EXIT)) {",
           "originalLine": 500
@@ -7379,7 +7379,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1867,
+          "line": 1869,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (activity == null || !NetflixSettings.isActive(NetflixPatchFeature.AMOLED_DARK_THEME)) {",
           "originalLine": 1867
@@ -7425,7 +7425,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 2660,
+          "line": 2662,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.REMOVE_BITRATE_CAP)) {",
           "originalLine": 2660
@@ -7467,7 +7467,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 3086,
+          "line": 3088,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (json == null || !NetflixSettings.isActive(NetflixPatchFeature.UNLOCK_CATALOG_LANGUAGES)) {",
           "originalLine": 3086
@@ -7755,7 +7755,7 @@
       "implementation": [
         {
           "path": "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java",
-          "line": 1941,
+          "line": 1943,
           "commit": "d41c0ed067e2d8396e234f6274ab7740bbbfcbfb",
           "anchor": "if (NetflixSettings.isActive(NetflixPatchFeature.BLOCK_TELEMETRY)) {",
           "originalLine": 1941
