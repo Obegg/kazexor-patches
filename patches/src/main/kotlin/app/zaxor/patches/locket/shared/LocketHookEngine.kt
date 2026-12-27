@@ -931,6 +931,23 @@ internal fun MutableMethod.filterCoordinates() = addInstructions(
     """.trimIndent(),
 )
 
+internal fun BytecodePatchContext.installUploadNoticeHook() {
+    val operation = mutableClassDefBy(newSendOperationFingerprint.method.definingClass)
+    operation.methods.single { method ->
+        val types = method.parameterTypes.map { it.toString() }
+        method.name == "<init>" && types.size > 20 && types.first() == "Ljava/lang/String;" &&
+            types.subList(6, 10) == listOf("J", "Ljava/util/List;", "Z", "Z") && types.last() == "Z"
+    }.reportSendStage()
+}
+
+/** The send id is the first argument; the stage is the thirteenth (p14, after the wide timestamp). */
+internal fun MutableMethod.reportSendStage() {
+    check(parameterTypes[12].toString().startsWith("L") && implementation!!.registerCount <= parameterTypes.size + 2) {
+        "Send operation stage register changed"
+    }
+    addInstructions(0, "invoke-static {p1, p14}, $HOOKS_CLASS->onSendStage(Ljava/lang/String;Ljava/lang/Object;)V")
+}
+
 private val cameraZoomTextFingerprint = Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",

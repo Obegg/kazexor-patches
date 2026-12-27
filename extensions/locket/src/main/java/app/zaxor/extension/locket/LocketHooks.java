@@ -606,6 +606,36 @@ public final class LocketHooks {
         return chosen;
     }
 
+    /** Runs for every new send state; only a terminal failure is reported, once per send. */
+    public static void onSendStage(String id, Object stage) {
+        if (!(stage instanceof Enum) || !LocketSettings.isActive(LocketPatchFeature.UPLOAD_NOTICE)) return;
+        String name = ((Enum<?>) stage).name();
+        if (!"FAILED".equals(name) && !"REJECTED".equals(name)) return;
+        if (!LocketSettings.firstFailureReport(id)) return;
+        Context context = LocketSettings.appContext();
+        if (context == null) return;
+        try {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            manager.createNotificationChannel(new android.app.NotificationChannel(
+                    "kx_upload_failure", LocketPatchFeature.UPLOAD_NOTICE.getTitle(),
+                    NotificationManager.IMPORTANCE_DEFAULT));
+            android.content.Intent open = context.getPackageManager()
+                    .getLaunchIntentForPackage(context.getPackageName());
+            Notification.Builder notice = new Notification.Builder(context, "kx_upload_failure")
+                    .setSmallIcon(android.R.drawable.stat_notify_error)
+                    .setContentTitle(LocketPatchFeature.UPLOAD_NOTICE.getTitle())
+                    .setAutoCancel(true);
+            if (open != null) {
+                notice.setContentIntent(android.app.PendingIntent.getActivity(
+                        context, 0, open, android.app.PendingIntent.FLAG_IMMUTABLE));
+            }
+            manager.notify(id.hashCode(), notice.build());
+            AuroraHookHealth.recordHookHit("locket_upload_notice");
+        } catch (RuntimeException unavailable) {
+            AuroraHookHealth.recordCrashGuarded("locket_upload_notice", unavailable);
+        }
+    }
+
     public static float historyVideoVolume(float stock) {
         if (!LocketSettings.isActive(LocketPatchFeature.HISTORY_SOUND)) return stock;
         AuroraHookHealth.recordHookHit("locket_history_sound");

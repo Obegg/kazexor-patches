@@ -106,6 +106,7 @@ public final class LocketSettings {
             case GHOST_MODE:
             case HISTORY_SOUND:
             case PRIVATE_UPLOAD:
+            case UPLOAD_NOTICE:
             case WEATHER_LOCATION:
             case TIME_OFFSET:
             case BATTERY_CAPTION:
@@ -432,6 +433,25 @@ public final class LocketSettings {
     public static boolean setWeatherLocation(String raw) {
         if (parseLocation(raw) == null) return false;
         setString("locket_weather_location", raw.trim());
+        return true;
+    }
+
+    /** Sub-option of the library video switch: keep a Motion Photo as its still image. */
+    public static boolean isMotionPhotoStill() {
+        return "1".equals(getString("locket_motion_still", "0"));
+    }
+
+    public static void setMotionPhotoStill(boolean still) {
+        setString("locket_motion_still", still ? "1" : "0");
+    }
+
+    /** Persisted, because the host rebuilds old failed sends on every launch. */
+    static synchronized boolean firstFailureReport(String id) {
+        String seen = getString("locket_failed_sends", "|");
+        if (seen.contains("|" + id + "|")) return false;
+        seen += id + "|";
+        if (seen.length() > 4000) seen = seen.substring(seen.indexOf('|', seen.length() - 4000));
+        setString("locket_failed_sends", seen);
         return true;
     }
 

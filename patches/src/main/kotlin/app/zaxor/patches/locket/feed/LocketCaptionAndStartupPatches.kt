@@ -12,6 +12,7 @@ import app.zaxor.patches.locket.shared.LocketConstants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketFeatureId
 import app.zaxor.patches.locket.shared.installDefaultBackCameraHook
 import app.zaxor.patches.locket.shared.installTimeCaptionHook
+import app.zaxor.patches.locket.shared.installUploadNoticeHook
 import app.zaxor.patches.locket.shared.installWeatherLocationHook
 import app.zaxor.patches.locket.shared.markLocketFeatureApplied
 
@@ -72,5 +73,20 @@ val locketWeatherLocationPatch = bytecodePatch(
     execute {
         markLocketFeatureApplied(LocketFeatureId.WEATHER_LOCATION)
         installWeatherLocationHook()
+    }
+}
+
+@Suppress("unused")
+val locketUploadFailureNoticePatch = bytecodePatch(
+    name = "Locket Upload Failure Notice",
+    description = "Show a notification when a send fails.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_LOCKET)
+    category(CATEGORY_FEED_GOLD)
+    dependsOn(locketAuroraHubPatch)
+    execute {
+        markLocketFeatureApplied(LocketFeatureId.UPLOAD_NOTICE)
+        installUploadNoticeHook()
     }
 }

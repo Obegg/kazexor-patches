@@ -93,7 +93,8 @@ public final class LocketGalleryVideo {
         boolean video = type != null && type.startsWith("video/");
         File clip = null;
         try {
-            clip = video ? trim(context, uri) : motionPart(context, uri);
+            clip = video ? trim(context, uri)
+                    : LocketSettings.isMotionPhotoStill() ? null : motionPart(context, uri);
             if (clip == null) return resolver.openInputStream(uri);
             InputStream poster = new ByteArrayInputStream(poster(clip));
             pending = clip;

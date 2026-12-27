@@ -45,16 +45,16 @@ public class LocketIndependentExtensionTest {
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.VOLUME_TIMER));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.WIDGET_PRIVACY));
         assertTrue(LocketSettings.hasLiveControl(LocketPatchFeature.GRID_HORIZON));
-        assertEquals(72, LocketSettings.appliedCount());
+        assertEquals(73, LocketSettings.appliedCount());
         assertFalse(LocketSettings.isActiveById("lk_kx_screenshot_pii"));
         assertFalse(LocketSettings.isActiveById("lk_kx_torch_mic"));
         assertTrue(LocketSettings.isActiveById(LocketPatchFeature.GALLERY_IMPORT.id));
-        assertEquals(65, LocketSettings.liveControlCount());
-        assertEquals(65, LocketSettings.activeCount());
+        assertEquals(66, LocketSettings.liveControlCount());
+        assertEquals(66, LocketSettings.activeCount());
         LocketSettings.setMasterPaused(true);
         assertTrue(LocketSettings.isActive(LocketPatchFeature.APP_LOCK));
         assertEquals(1, LocketSettings.activeCount());
-        assertEquals(65, LocketSettings.liveControlCount());
+        assertEquals(66, LocketSettings.liveControlCount());
     }
 
     @Test
@@ -117,6 +117,21 @@ public class LocketIndependentExtensionTest {
     }
 
     @Test
+    public void eachFailedSendIsReportedOnce() {
+        assertTrue(LocketSettings.firstFailureReport("a"));
+        assertFalse(LocketSettings.firstFailureReport("a"));
+        for (int i = 0; i < 500; i++) assertTrue(LocketSettings.firstFailureReport("send-" + i));
+        assertFalse(LocketSettings.firstFailureReport("send-499"));
+    }
+
+    @Test
+    public void motionStillDefaultsOffAndPersists() {
+        assertFalse(LocketSettings.isMotionPhotoStill());
+        LocketSettings.setMotionPhotoStill(true);
+        assertTrue(LocketSettings.isMotionPhotoStill());
+    }
+
+    @Test
     public void tuningRequiresAtLeastOneInstalledConsumer() {
         for (LocketPatchFeature feature : LocketPatchFeature.values()) {
             LocketSettings.resetAllForTests();
@@ -154,7 +169,7 @@ public class LocketIndependentExtensionTest {
 
     @Test
     public void featureIdsAndLocalizedStringsArePresent() {
-        assertEquals(72, LocketPatchFeature.values().length);
+        assertEquals(73, LocketPatchFeature.values().length);
         for (LocketPatchFeature f : LocketPatchFeature.values()) {
             assertTrue(f.id.startsWith("lk_kx_"));
             assertNotNull(LocketPatchFeature.fromId(f.id));

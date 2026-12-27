@@ -331,6 +331,15 @@ public enum LocketPatchFeature {
             "D\u00f9ng to\u1ea1 \u0111\u1ed9 b\u1ea1n \u0111\u1eb7t cho ch\u00fa th\u00edch th\u1eddi ti\u1ebft.",
             false
     ),
+    UPLOAD_NOTICE(
+            "lk_kx_upload_notice",
+            Section.PRIVACY_SECURITY,
+            "Upload failure notice",
+            "B\u00e1o khi t\u1ea3i l\u00ean l\u1ed7i",
+            "Show a notification when a send fails.",
+            "Hi\u1ec7n th\u00f4ng b\u00e1o khi g\u1eedi th\u1ea5t b\u1ea1i.",
+            false
+    ),
     HISTORY_SOUND(
             "lk_kx_history_sound",
             Section.APPEARANCE_PERF,

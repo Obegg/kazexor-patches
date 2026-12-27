@@ -316,6 +316,18 @@ public final class LocketSettingsDialog {
                             LocketSettings.getWeatherLocation(), "21.0285,105.8542", LocketSettings::setWeatherLocation, rebuildAll)));
         }
 
+        if (LocketSettings.isActive(LocketPatchFeature.GALLERY_VIDEO)) {
+            boolean still = LocketSettings.isMotionPhotoStill();
+            list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.LAYERS, 0xFF38BDF8,
+                    AuroraI18n.localize("Motion Photo", "\u1ea2nh chuy\u1ec3n \u0111\u1ed9ng"),
+                    still ? AuroraI18n.localize("Sent as still photo", "G\u1eedi d\u1ea1ng \u1ea3nh t\u0129nh")
+                            : AuroraI18n.localize("Sent as video", "G\u1eedi d\u1ea1ng video"),
+                    () -> {
+                        LocketSettings.setMotionPhotoStill(!still);
+                        rebuildAll.run();
+                    }));
+        }
+
         if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) {
             list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.CHAT, 0xFFF59E0B,
                     vi ? "Biểu cảm nhanh" : "Quick Reactions",

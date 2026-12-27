@@ -6359,6 +6359,40 @@
       "options": []
     },
     {
+      "name": "Locket Upload Failure Notice",
+      "description": "Show a notification when a send fails.",
+      "default": true,
+      "category": "04 · Feed, Captions & Gold",
+      "compatiblePackages": [
+        {
+          "packageName": "com.locket.Locket",
+          "name": "Locket Widget",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": "#FFB800",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.6.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2.6.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Locket Video Upload Size",
       "description": "Show the local video size in bytes before a new upload.",
       "default": true,

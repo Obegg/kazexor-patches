@@ -19,6 +19,7 @@ import app.zaxor.patches.locket.setup.locketLiveFlagLabPatch
 import app.zaxor.patches.locket.shared.filterHistoryVideoVolume
 import app.zaxor.patches.locket.shared.filterReadReceipts
 import app.zaxor.patches.locket.shared.filterTimeCaption
+import app.zaxor.patches.locket.shared.reportSendStage
 import app.zaxor.patches.locket.shared.forcePrivateUpload
 import app.zaxor.patches.locket.shared.guardMomentViewReport
 import app.zaxor.patches.locket.shared.reportZoomState
@@ -174,6 +175,22 @@ class LocketReceiptHookTest {
         assertTrue(refs[4].contains("->timeCaption("))
         assertEquals(1, refs.count { it.contains("->captionInstant(") })
         assertEquals(Opcode.RETURN_OBJECT, patched.instructions.last().opcode)
+    }
+
+    @Test
+    fun `send stage hook passes the id and stage on entry`() {
+        val patched = ImmutableMethod(
+            "Lcom/example/Send;",
+            "<init>",
+            (List(12) { "I" } + "Lcom/example/Stage;").map { ImmutableMethodParameter(it, null, null) },
+            "V",
+            AccessFlags.PUBLIC.value,
+            null,
+            null,
+            MutableMethodImplementation(15).apply { addInstruction(BuilderInstruction10x(Opcode.RETURN_VOID)) },
+        ).toMutable().apply { reportSendStage() }
+
+        assertTrue(patched.references()[0].contains("->onSendStage(Ljava/lang/String;Ljava/lang/Object;)V"))
     }
 
     @Test

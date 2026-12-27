@@ -105,6 +105,7 @@ internal object LocketFeatureId {
     const val EXIF_SCRUBBER = "lk_kx_exif_scrubber"
     const val FRIEND_DND = "lk_kx_friend_dnd"
     const val PRIVATE_UPLOAD = "lk_kx_private_upload"
+    const val UPLOAD_NOTICE = "lk_kx_upload_notice"
     const val WEATHER_LOCATION = "lk_kx_weather_location"
     const val TIME_OFFSET = "lk_kx_time_offset"
     const val BATTERY_CAPTION = "lk_kx_battery_caption"
