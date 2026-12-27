@@ -295,6 +295,42 @@ public enum LocketPatchFeature {
             "Khi b\u1eadt, \u1ea3nh v\u00e0 video m\u1edbi ch\u1ec9 g\u1eedi cho b\u1ea1n, k\u1ec3 c\u1ea3 khi \u0111ang ch\u1ecdn b\u1ea1n b\u00e8.",
             false
     ),
+    DEFAULT_BACK_CAMERA(
+            "lk_kx_default_back_camera",
+            Section.CAMERA_CAPTURE,
+            "Start on back camera",
+            "M\u1edf b\u1eb1ng camera sau",
+            "Open the camera facing away from you.",
+            "M\u1edf camera quay ra ph\u00eda tr\u01b0\u1edbc m\u1eb7t b\u1ea1n.",
+            false
+    ),
+    BATTERY_CAPTION(
+            "lk_kx_battery_caption",
+            Section.FEED_GOLD,
+            "Battery in time caption",
+            "Pin trong ch\u00fa th\u00edch gi\u1edd",
+            "Add the battery level to the time caption.",
+            "Th\u00eam m\u1ee9c pin v\u00e0o ch\u00fa th\u00edch gi\u1edd.",
+            false
+    ),
+    TIME_OFFSET(
+            "lk_kx_time_offset",
+            Section.FEED_GOLD,
+            "Time caption offset",
+            "L\u1ec7ch gi\u1edd ch\u00fa th\u00edch",
+            "Shift the time caption by the minutes you set.",
+            "D\u1eddi gi\u1edd tr\u00ean ch\u00fa th\u00edch theo s\u1ed1 ph\u00fat b\u1ea1n \u0111\u1eb7t.",
+            false
+    ),
+    WEATHER_LOCATION(
+            "lk_kx_weather_location",
+            Section.FEED_GOLD,
+            "Weather location",
+            "V\u1ecb tr\u00ed th\u1eddi ti\u1ebft",
+            "Use the coordinates you set for weather captions.",
+            "D\u00f9ng to\u1ea1 \u0111\u1ed9 b\u1ea1n \u0111\u1eb7t cho ch\u00fa th\u00edch th\u1eddi ti\u1ebft.",
+            false
+    ),
     HISTORY_SOUND(
             "lk_kx_history_sound",
             Section.APPEARANCE_PERF,

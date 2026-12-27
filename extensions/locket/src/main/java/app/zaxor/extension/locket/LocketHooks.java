@@ -560,6 +560,52 @@ public final class LocketHooks {
         return LocketSettings.isActive(LocketPatchFeature.PRIVATE_UPLOAD) ? null : stock;
     }
 
+    public static boolean openToSelfie(boolean stock) {
+        if (!stock || !LocketSettings.isActive(LocketPatchFeature.DEFAULT_BACK_CAMERA)) return stock;
+        AuroraHookHealth.recordHookHit("locket_back_camera");
+        return false;
+    }
+
+    public static Boolean startupSelfie(Boolean stock) {
+        return LocketSettings.isActive(LocketPatchFeature.DEFAULT_BACK_CAMERA) ? Boolean.FALSE : stock;
+    }
+
+    public static java.time.Instant captionInstant(java.time.Instant stock) {
+        if (!LocketSettings.isActive(LocketPatchFeature.TIME_OFFSET)) return stock;
+        AuroraHookHealth.recordHookHit("locket_time_offset");
+        return stock.plusSeconds(LocketSettings.getTimeShiftMinutes() * 60L);
+    }
+
+    public static String timeCaption(String stock) {
+        if (!LocketSettings.isActive(LocketPatchFeature.BATTERY_CAPTION)) return stock;
+        Context context = LocketSettings.appContext();
+        if (context == null) return stock;
+        android.os.BatteryManager battery =
+                (android.os.BatteryManager) context.getSystemService(Context.BATTERY_SERVICE);
+        if (battery == null) return stock;
+        int level = battery.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+        if (level < 0 || level > 100) return stock;
+        AuroraHookHealth.recordHookHit("locket_battery_caption");
+        return stock + " \u00b7 \uD83D\uDD0B " + level + "%";
+    }
+
+    public static double captionLatitude(double stock) {
+        double[] chosen = chosenLocation();
+        return chosen == null ? stock : chosen[0];
+    }
+
+    public static double captionLongitude(double stock) {
+        double[] chosen = chosenLocation();
+        return chosen == null ? stock : chosen[1];
+    }
+
+    private static double[] chosenLocation() {
+        if (!LocketSettings.isActive(LocketPatchFeature.WEATHER_LOCATION)) return null;
+        double[] chosen = LocketSettings.parseLocation(LocketSettings.getWeatherLocation());
+        if (chosen != null) AuroraHookHealth.recordHookHit("locket_weather_location");
+        return chosen;
+    }
+
     public static float historyVideoVolume(float stock) {
         if (!LocketSettings.isActive(LocketPatchFeature.HISTORY_SOUND)) return stock;
         AuroraHookHealth.recordHookHit("locket_history_sound");

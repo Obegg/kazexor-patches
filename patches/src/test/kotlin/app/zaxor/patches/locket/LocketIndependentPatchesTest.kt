@@ -17,13 +17,13 @@ import kotlin.test.assertTrue
 class LocketIndependentPatchesTest {
 
     @Test
-    fun `Locket 2_6_0 matches the minimum SDK of stock build 684`() {
+    fun `Locket 2_6_0 matches the minimum SDK of stock build 724`() {
         val target = LocketConstants.COMPATIBILITY_LOCKET.targets.single { it.version == "2.6.0" }
         assertEquals(29, target.minSdk)
     }
 
     @Test
-    fun `Locket 2_6_2 matches the minimum SDK of stock build 688`() {
+    fun `Locket 2_6_2 matches the minimum SDK of stock build 728`() {
         val target = LocketConstants.COMPATIBILITY_LOCKET.targets.single { it.version == "2.6.2" }
         assertEquals(32, target.minSdk)
     }
@@ -59,7 +59,7 @@ class LocketIndependentPatchesTest {
         val ktIds = Regex("""const val [A-Z0-9_]+ = "(lk_kx_[a-z0-9_]+)"""").findAll(ktSrc).map { it.groupValues[1] }.toSet()
         val javaIds = Regex(""""(lk_kx_[a-z0-9_]+)"""").findAll(javaSrc).map { it.groupValues[1] }.toSet()
 
-        assertEquals(68, ktIds.size, "Expected 68 Kotlin LocketFeatureId constants")
+        assertEquals(72, ktIds.size, "Expected 72 Kotlin LocketFeatureId constants")
         assertEquals(ktIds, javaIds, "Kotlin LocketFeatureId and Java LocketPatchFeature IDs must match 1:1")
     }
 
@@ -98,14 +98,14 @@ class LocketIndependentPatchesTest {
     }
 
     @Test
-    fun `Exactly 68 public Locket patches are declared`() {
+    fun `Exactly 72 public Locket patches are declared`() {
         val root = locateRepoRoot()
         val dir = File(root, "patches/src/main/kotlin/app/zaxor/patches/locket")
         val regex = Regex("""val\s+\w+\s*=\s*(?:bytecodePatch|resourcePatch|patch)\s*\(\s*name\s*=\s*"([^"]+)"""")
         val names = dir.walkTopDown().filter { it.isFile && it.extension == "kt" }
             .flatMap { f -> regex.findAll(f.readText()).map { it.groupValues[1] } }
             .toList()
-        assertEquals(68, names.size, "Expected 68 public Locket patches, found ${names.size}")
-        assertTrue(names.toSet().size == 68, "All 68 Locket patch names must be unique")
+        assertEquals(72, names.size, "Expected 72 public Locket patches, found ${names.size}")
+        assertTrue(names.toSet().size == 72, "All 72 Locket patch names must be unique")
     }
 }

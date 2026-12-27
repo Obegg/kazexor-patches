@@ -105,6 +105,10 @@ internal object LocketFeatureId {
     const val EXIF_SCRUBBER = "lk_kx_exif_scrubber"
     const val FRIEND_DND = "lk_kx_friend_dnd"
     const val PRIVATE_UPLOAD = "lk_kx_private_upload"
+    const val WEATHER_LOCATION = "lk_kx_weather_location"
+    const val TIME_OFFSET = "lk_kx_time_offset"
+    const val BATTERY_CAPTION = "lk_kx_battery_caption"
+    const val DEFAULT_BACK_CAMERA = "lk_kx_default_back_camera"
 
     // 06 · Appearance & Speed (5)
     const val AMOLED_THEME = "lk_kx_amoled_theme"

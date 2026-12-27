@@ -828,6 +828,109 @@ internal fun MutableMethod.forcePrivateUpload() {
     )
 }
 
+private fun toStringWith(prefix: String) =
+    Fingerprint(name = "toString", returnType = "Ljava/lang/String;", strings = listOf(prefix))
+
+internal fun BytecodePatchContext.installDefaultBackCameraHook() {
+    fun constructor(prefix: String, vararg types: String) =
+        mutableClassDefBy(toStringWith(prefix).method.definingClass).methods.single { method ->
+            method.name == "<init>" && method.parameterTypes.map { it.toString() } == types.toList()
+        }
+    constructor("EffectiveCameraSettings(openToSelfie=", "Z", "Z").filterOpenToSelfie()
+    constructor("CameraStartupSnapshot(accountRef=", "Ljava/lang/String;", "Ljava/lang/Boolean;", "Ljava/lang/Boolean;")
+        .filterStartupSelfie()
+}
+
+internal fun MutableMethod.filterOpenToSelfie() = addInstructions(
+    0,
+    """
+        invoke-static {p1}, $HOOKS_CLASS->openToSelfie(Z)Z
+        move-result p1
+    """.trimIndent(),
+)
+
+internal fun MutableMethod.filterStartupSelfie() = addInstructions(
+    0,
+    """
+        invoke-static {p2}, $HOOKS_CLASS->startupSelfie(Ljava/lang/Boolean;)Ljava/lang/Boolean;
+        move-result-object p2
+    """.trimIndent(),
+)
+
+private fun Instruction.calls(owner: String, name: String): Boolean {
+    val ref = (this as? ReferenceInstruction)?.reference as? MethodReference ?: return false
+    return ref.definingClass == owner && ref.name == name
+}
+
+internal fun BytecodePatchContext.installTimeCaptionHook() {
+    val formatter = Fingerprint(
+        returnType = "Ljava/lang/String;",
+        custom = { method, _ ->
+            val code = method.implementation?.instructions
+            method.parameterTypes.size == 1 && code != null &&
+                code.any { it.calls("Ljava/time/Instant;", "ofEpochMilli") } &&
+                code.any { it.calls("Landroid/text/format/DateFormat;", "is24HourFormat") }
+        },
+    ).method
+    formatter.filterTimeCaption()
+}
+
+/** Shifts the captured instant and decorates the finished text. Safe to call once per switch. */
+internal fun MutableMethod.filterTimeCaption() {
+    if (instructions.any { it.calls(HOOKS_CLASS, "captionInstant") }) return
+    instructions.withIndex().filter { it.value.opcode == Opcode.RETURN_OBJECT }.map { it.index }.toList()
+        .asReversed()
+        .forEach { index ->
+            val text = (instructions.elementAt(index) as OneRegisterInstruction).registerA
+            addInstructions(
+                index,
+                """
+                    invoke-static/range {v$text .. v$text}, $HOOKS_CLASS->timeCaption(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object v$text
+                """.trimIndent(),
+            )
+        }
+    val made = instructions.withIndex().single { it.value.calls("Ljava/time/Instant;", "ofEpochMilli") }.index
+    val instant = (instructions.elementAt(made + 1) as OneRegisterInstruction).registerA
+    addInstructions(
+        made + 2,
+        """
+            invoke-static/range {v$instant .. v$instant}, $HOOKS_CLASS->captionInstant(Ljava/time/Instant;)Ljava/time/Instant;
+            move-result-object v$instant
+        """.trimIndent(),
+    )
+}
+
+private val captionCoordinatesSerializerFingerprint = Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    strings = listOf("com.locket.api.generated.CaptionCoordinates"),
+)
+
+internal fun BytecodePatchContext.installWeatherLocationHook() {
+    val serializer = mutableClassDefBy(captionCoordinatesSerializerFingerprint.method.definingClass)
+    val record = serializer.methods.firstNotNullOf { method ->
+        method.implementation?.instructions?.firstNotNullOfOrNull { instruction ->
+            ((instruction as? ReferenceInstruction)?.reference as? MethodReference)?.takeIf {
+                it.name == "<init>" && it.parameterTypes.map { type -> type.toString() } == listOf("I", "D", "D")
+            }
+        }
+    }.definingClass
+    mutableClassDefBy(record).methods.single { method ->
+        method.name == "<init>" && method.parameterTypes.map { it.toString() } == listOf("D", "D")
+    }.filterCoordinates()
+}
+
+internal fun MutableMethod.filterCoordinates() = addInstructions(
+    0,
+    """
+        invoke-static {p1, p2}, $HOOKS_CLASS->captionLatitude(D)D
+        move-result-wide p1
+        invoke-static {p3, p4}, $HOOKS_CLASS->captionLongitude(D)D
+        move-result-wide p3
+    """.trimIndent(),
+)
+
 private val cameraZoomTextFingerprint = Fingerprint(
     name = "toString",
     returnType = "Ljava/lang/String;",

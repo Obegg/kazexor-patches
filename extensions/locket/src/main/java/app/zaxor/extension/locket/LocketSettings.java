@@ -106,6 +106,10 @@ public final class LocketSettings {
             case GHOST_MODE:
             case HISTORY_SOUND:
             case PRIVATE_UPLOAD:
+            case WEATHER_LOCATION:
+            case TIME_OFFSET:
+            case BATTERY_CAPTION:
+            case DEFAULT_BACK_CAMERA:
             case VOLUME_ZOOM:
             case WIDGET_BATTERY:
             case WIDGET_IMAGE_STYLE:
@@ -385,6 +389,50 @@ public final class LocketSettings {
         if (validReactions(csv)) {
             setString(KEY_QUICK_REACTIONS, csv.trim());
         }
+    }
+
+    /** Minutes added to the time caption; 0 leaves it alone. */
+    public static int getTimeShiftMinutes() {
+        Integer value = parseTimeShift(getString("locket_time_shift_minutes", "0"));
+        return value == null ? 0 : value;
+    }
+
+    static Integer parseTimeShift(String raw) {
+        try {
+            int value = Integer.parseInt(raw == null ? "" : raw.trim());
+            return Math.abs(value) <= 525_600 ? value : null;
+        } catch (NumberFormatException invalid) {
+            return null;
+        }
+    }
+
+    public static boolean setTimeShiftMinutes(String raw) {
+        Integer value = parseTimeShift(raw);
+        if (value != null) setString("locket_time_shift_minutes", value.toString());
+        return value != null;
+    }
+
+    public static String getWeatherLocation() {
+        return getString("locket_weather_location", "");
+    }
+
+    /** "latitude,longitude" in range, or null. */
+    static double[] parseLocation(String raw) {
+        String[] parts = raw == null ? new String[0] : raw.split(",", -1);
+        if (parts.length != 2) return null;
+        try {
+            double latitude = Double.parseDouble(parts[0].trim());
+            double longitude = Double.parseDouble(parts[1].trim());
+            return Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180 ? new double[] {latitude, longitude} : null;
+        } catch (NumberFormatException invalid) {
+            return null;
+        }
+    }
+
+    public static boolean setWeatherLocation(String raw) {
+        if (parseLocation(raw) == null) return false;
+        setString("locket_weather_location", raw.trim());
+        return true;
     }
 
     public static String getZoomStops() {

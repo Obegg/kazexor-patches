@@ -18,6 +18,7 @@ import app.zaxor.patches.locket.settings.locketConfigReaderPatch
 import app.zaxor.patches.locket.setup.locketLiveFlagLabPatch
 import app.zaxor.patches.locket.shared.filterHistoryVideoVolume
 import app.zaxor.patches.locket.shared.filterReadReceipts
+import app.zaxor.patches.locket.shared.filterTimeCaption
 import app.zaxor.patches.locket.shared.forcePrivateUpload
 import app.zaxor.patches.locket.shared.guardMomentViewReport
 import app.zaxor.patches.locket.shared.reportZoomState
@@ -154,6 +155,25 @@ class LocketReceiptHookTest {
         assertTrue(hooked.getValue(13).startsWith("privateUploadAllSelected"))
         assertTrue(hooked.getValue(25).startsWith("privateUploadGroup"))
         assertTrue(hooked.getValue(26).startsWith("privateUploadGroup"))
+    }
+
+    @Test
+    fun `time caption hook shifts the instant and decorates the returned text`() {
+        val make = ImmutableMethodReference("Ljava/time/Instant;", "ofEpochMilli", listOf("J"), "Ljava/time/Instant;")
+        val patched = method(emptyList()) {
+            addInstruction(BuilderInstruction35c(Opcode.INVOKE_STATIC, 2, 1, 2, 0, 0, 0, make))
+            addInstruction(BuilderInstruction11x(Opcode.MOVE_RESULT_OBJECT, 3))
+            addInstruction(BuilderInstruction11x(Opcode.RETURN_OBJECT, 4))
+        }.apply {
+            filterTimeCaption()
+            filterTimeCaption()
+        }
+        val refs = patched.references()
+
+        assertTrue(refs[2].contains("->captionInstant("))
+        assertTrue(refs[4].contains("->timeCaption("))
+        assertEquals(1, refs.count { it.contains("->captionInstant(") })
+        assertEquals(Opcode.RETURN_OBJECT, patched.instructions.last().opcode)
     }
 
     @Test

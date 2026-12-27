@@ -302,6 +302,20 @@ public final class LocketSettingsDialog {
                     () -> activity.startActivity(new Intent(activity, LocketArchiveActivity.class))));
         }
 
+        if (LocketSettings.isActive(LocketPatchFeature.TIME_OFFSET)) {
+            list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.SLIDERS, 0xFF38BDF8,
+                    LocketPatchFeature.TIME_OFFSET.getTitle(), String.valueOf(LocketSettings.getTimeShiftMinutes()),
+                    () -> LocketStudioSheets.editValue(activity, LocketPatchFeature.TIME_OFFSET.getTitle(),
+                            String.valueOf(LocketSettings.getTimeShiftMinutes()), "-90", LocketSettings::setTimeShiftMinutes, rebuildAll)));
+        }
+
+        if (LocketSettings.isActive(LocketPatchFeature.WEATHER_LOCATION)) {
+            list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.SLIDERS, 0xFF38BDF8,
+                    LocketPatchFeature.WEATHER_LOCATION.getTitle(), LocketSettings.getWeatherLocation(),
+                    () -> LocketStudioSheets.editValue(activity, LocketPatchFeature.WEATHER_LOCATION.getTitle(),
+                            LocketSettings.getWeatherLocation(), "21.0285,105.8542", LocketSettings::setWeatherLocation, rebuildAll)));
+        }
+
         if (LocketSettings.isActive(LocketPatchFeature.QUICK_REACTIONS)) {
             list.add(new AuroraControlHub.Studio(true, false, AuroraGraphics.Icon.CHAT, 0xFFF59E0B,
                     vi ? "Biểu cảm nhanh" : "Quick Reactions",
