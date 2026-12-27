@@ -1,3 +1,23 @@
+## [1.165.0-dev.6](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.5...v1.165.0-dev.6) (2026-12-27)
+
+### ✨ New Features
+
+* **locket:** send library videos and Motion Photos ([0a36811](https://github.com/k4z3x0r/kazexor-patches/commit/0a36811299ba5019cc5053263b2efbd4519f8a31))
+* **photos:** open a Quota Hogs item in Photos, with a warning before deleting ([8be797c](https://github.com/k4z3x0r/kazexor-patches/commit/8be797c59e200772e3c7d2e6dd2de572c78a5c09))
+
+### 🐛 Bug Fixes
+
+* **locket:** guard the camera model constructor hook ([4997c82](https://github.com/k4z3x0r/kazexor-patches/commit/4997c82a98ed899373c015ececb77eb2b481ba86))
+* **photos:** name the account in the Quota Hogs link so Photos opens the item ([b7ae4c8](https://github.com/k4z3x0r/kazexor-patches/commit/b7ae4c835cfefd25c285b8a9d5caa91c6c98f75c))
+* **photos:** open Quota Hogs items by their cloud key, not the local placeholder ([119556f](https://github.com/k4z3x0r/kazexor-patches/commit/119556f45f9b08cf540a3907cefd160c4e17a128))
+* **zalo:** hide server-driven zStyle entries on the Personal tab and profile ([1e4bde5](https://github.com/k4z3x0r/kazexor-patches/commit/1e4bde5739414d02fc31f3ac9af0537da9ac7f63)), references [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401)
+* **zalo:** register the new zStyle filters with their patch ([3778427](https://github.com/k4z3x0r/kazexor-patches/commit/3778427dd28f76d68020cb41084a532155588685)), references [#401](https://github.com/k4z3x0r/kazexor-patches/issues/401)
+
+
+### Nguồn mã của bản phát hành / Release credits
+
+[Bảng ghi công tiếng Việt](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.6/docs/PATCH_CREDITS.md) · [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.6/docs/PATCH_CREDITS.en.md) · [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.165.0-dev.6/NOTICE)
+
 ## [1.165.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.165.0-dev.4...v1.165.0-dev.5) (2026-12-27)
 
 ### 🐛 Bug Fixes
