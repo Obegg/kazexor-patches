@@ -6,15 +6,64 @@
 package app.zaxor.patches.zalo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val LOCATION_PICKER_VIEW = "Lcom/zing/zalo/ui/picker/location/LocationPickerView;"
 private const val OSM_PICKER = "Lapp/zaxor/extension/zalo/backup/OsmLocationPicker;"
+private const val FRIEND_ALERTS = "Lapp/zaxor/extension/zalo/privacy/UnfriendDetector;"
+private const val REQUEST_LIST_VIEW = "Lcom/zing/zalo/ui/zviews/RequestFriendView;"
 private const val DEFAULT_FEEDBACK_ENDPOINT = "https://zaxor-feedback.k4z3x0r.workers.dev/v1/report"
+
+/**
+ * Zalo posts a friend request notification only when the push carries {@code notify=1}. The push
+ * handler is the one place that reads that flag and then checks whether the request list is open.
+ * Optional: a build that no longer matches keeps Zalo's own behaviour.
+ */
+private fun hookFriendRequestNotify() {
+    val hits = mutableListOf<Pair<String, Method>>()
+    classDefForEach { cls ->
+        cls.methods.forEach { method ->
+            if (notifyFlagIndex(method) != null) hits += cls.type to method
+        }
+    }
+    val (type, method) = hits.singleOrNull() ?: run {
+        java.util.logging.Logger.getLogger("KazeXor").warning("Friend request alert hook skipped: ${hits.size} matches.")
+        return
+    }
+    val target = mutableClassDefBy(type).methods.single { MethodUtil.methodSignaturesMatch(it, method) }
+    val gate = notifyFlagIndex(target)!!
+    val register = (target.implementation!!.instructions.elementAt(gate - 1) as OneRegisterInstruction).registerA
+    target.addInstructions(
+        gate,
+        """
+            invoke-static/range {v$register .. v$register}, $FRIEND_ALERTS->friendRequestNotify(I)I
+            move-result v$register
+        """.trimIndent(),
+    )
+}
+
+/** Index of the {@code if-ne} that follows {@code optInt("notify")} and precedes the request list screen. */
+private fun notifyFlagIndex(method: Method): Int? {
+    val code = method.implementation?.instructions?.toList() ?: return null
+    return code.indices.firstOrNull { i ->
+        i >= 4 && code[i].opcode == Opcode.IF_NE && code[i - 1].opcode == Opcode.MOVE_RESULT &&
+            ((code[i - 2] as? ReferenceInstruction)?.reference as? MethodReference)?.name == "optInt" &&
+            (code.getOrNull(i + 1) as? ReferenceInstruction)?.reference.toString() == REQUEST_LIST_VIEW &&
+            (i - 5..i - 3).any { j -> ((code.getOrNull(j) as? ReferenceInstruction)?.reference as? StringReference)?.string == "notify" }
+    }
+}
 
 @Suppress("unused")
 val bugLogPatch = patch(
@@ -62,6 +111,8 @@ val bugLogPatch = patch(
                     0,
                 )
             }
+
+        hookFriendRequestNotify()
 
         val customEndpoint = feedbackEndpoint?.trim().orEmpty()
         if (customEndpoint.isNotEmpty() && customEndpoint != DEFAULT_FEEDBACK_ENDPOINT) {

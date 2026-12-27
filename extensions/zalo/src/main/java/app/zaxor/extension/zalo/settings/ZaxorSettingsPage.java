@@ -336,6 +336,8 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE2_CONFIRM_UNFRIEND_LEAVE = 1L << 56;
 
+    static final long FEATURE2_CUSTOM_LOCATION_PICKER = 1L << 57;
+
     static final long FEATURE2_AUTO_SAVE_CHAT_DRAFTS = 1L << 58;
 
     static final long FEATURE2_CLEAN_TEXT_QUICK_COPY = 1L << 59;
@@ -390,6 +392,14 @@ public final class ZaxorSettingsPage {
     static final long FEATURE3_MEDIA_AUTO_PURGE = 1L << 20;
 
     static final long FEATURE3_HIDDEN_CHAT_SHIELD = 1L << 21;
+
+    static final long FEATURE3_GROUP_NOTIFS_BY_CONVERSATION = 1L << 26;
+
+    static final long FEATURE3_INBOX_TYPING_INDICATOR = 1L << 27;
+
+    static final long FEATURE3_CALL_AUDIO_ROUTE_GUARD = 1L << 28;
+
+    static final long FEATURE3_SMARTWATCH_CALL_NOTICE = 1L << 29;
     static final long FEATURE3_VISIBLE_PROFILE_IMAGE_EXPORT = 1L << 22;
     static final long FEATURE3_WATCH_AUDIO = 1L << 23;
     static final long FEATURE3_CONVERSATION_STYLE = 1L << 24;
@@ -613,6 +623,7 @@ public final class ZaxorSettingsPage {
                 | FEATURE2_MEDIA_INFO | FEATURE2_CHAT_FOCUS_READER
                 | FEATURE2_WALL_COMMENT_GOOGLE_PHOTOS | FEATURE2_CONFIRM_UNFRIEND_LEAVE
                 | FEATURE2_AUTO_SAVE_CHAT_DRAFTS
+                | FEATURE2_CUSTOM_LOCATION_PICKER
                 | FEATURE2_CLEAN_TEXT_QUICK_COPY | FEATURE2_QUICK_JUMP_PINNED
                 | FEATURE2_COMPACT_STICKER_BAR | FEATURE2_CALL_NETWORK_HUD)) != 0
             || (features3 & (FEATURE3_PHISHING_LINK_GUARD | FEATURE3_CHAT_ENTITY_EXTRACTOR
@@ -623,7 +634,9 @@ public final class ZaxorSettingsPage {
                 | FEATURE3_CHAT_FILE_KEEPER | FEATURE3_DELETE_ALL_CHAT_MEDIA
                 | FEATURE3_SCHEDULED_MESSAGES | FEATURE3_CALL_AUTOMATION
                 | FEATURE3_VOICE_NOTE_DSP | FEATURE3_MEDIA_AUTO_PURGE
-                | FEATURE3_HIDDEN_CHAT_SHIELD)) != 0;
+                | FEATURE3_HIDDEN_CHAT_SHIELD
+                | FEATURE3_GROUP_NOTIFS_BY_CONVERSATION | FEATURE3_INBOX_TYPING_INDICATOR
+                | FEATURE3_CALL_AUDIO_ROUTE_GUARD | FEATURE3_SMARTWATCH_CALL_NOTICE)) != 0;
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
         String markAsReadLabel = vietnamese ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button";
@@ -980,12 +993,10 @@ public final class ZaxorSettingsPage {
                 app.zaxor.extension.zalo.privacy.UnfriendDetector.isRequestAlertEnabled(context), darkMode,
                 (button, checked) -> {
                     prefs.edit().putBoolean(ZaxorPrefs.FRIEND_REQUEST_ALERT, checked).apply();
-                    Context appContext = context.getApplicationContext();
-                    if (checked) SETTINGS_BG.execute(() -> app.zaxor.extension.zalo.privacy.UnfriendDetector.checkRequests(appContext));
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(requestRow), requestLabel, vietnamese
-                ? "Báo lên thanh thông báo khi có người gửi lời mời, kiểm tra mỗi phút lúc Zalo đang chạy"
-                : "Posts a notification for a new request, checked every minute while Zalo runs", darkMode);
+                ? "Luôn hiện thông báo của Zalo khi có người gửi lời mời kết bạn"
+                : "Always shows Zalo's notification when someone sends a friend request", darkMode);
             SettingsSearch.tagKeywords(requestRow, "friend request loi moi ket ban thong bao");
         }
         if ((features3 & FEATURE3_RECALLED_MESSAGE_VAULT) != 0) {
@@ -1498,6 +1509,61 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_INLINE_TRANSLATOR) != 0) {
             addInlineTranslatorRows(list, context, prefs, darkMode, vietnamese);
+        }
+        if ((features2 & FEATURE2_CUSTOM_LOCATION_PICKER) != 0) {
+            String locLabel = vietnamese ? "Gửi vị trí tuỳ chọn (Bản đồ & Toạ độ)" : "Send custom location (Map & Coordinates)";
+            String locNote = vietnamese
+                ? "Thêm mục 'Gửi vị trí tuỳ chọn' vào bảng Vị trí trong chat để ghim bản đồ, tìm địa chỉ hoặc dán toạ độ"
+                : "Adds 'Send custom location' to chat's Location picker to pin any point, search addresses or paste coordinates";
+            View locRow = ZaloUi.toggleRow(list, context, locLabel, "location",
+                prefs.getBoolean(ZaxorPrefs.CUSTOM_LOCATION_PICKER, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CUSTOM_LOCATION_PICKER, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(locRow), locLabel, locNote, darkMode);
+            SettingsSearch.tagKeywords(locRow, "custom location map pin coordinates fake gps gui vi tri tuy chon ban do toa do");
+        }
+        if ((features3 & FEATURE3_GROUP_NOTIFS_BY_CONVERSATION) != 0) {
+            String grpLabel = vietnamese ? "Tách thông báo theo từng cuộc trò chuyện" : "Separate notifications per conversation";
+            String grpNote = vietnamese
+                ? "Hiển thị riêng từng người/nhóm trên thanh thông báo thay vì gom chung toàn bộ vào 1 thẻ Zalo"
+                : "Keeps each chat and group in its own notification stack instead of bundling all chats together";
+            View grpRow = ZaloUi.toggleRow(list, context, grpLabel, "notification",
+                prefs.getBoolean(ZaxorPrefs.GROUP_NOTIFS_BY_CONVERSATION, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.GROUP_NOTIFS_BY_CONVERSATION, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(grpRow), grpLabel, grpNote, darkMode);
+            SettingsSearch.tagKeywords(grpRow, "notification group conversation tach nhom thong bao cuoc tro chuyen");
+        }
+        if ((features3 & FEATURE3_INBOX_TYPING_INDICATOR) != 0) {
+            String typLabel = vietnamese ? "Hiện người đang nhập ngoài danh sách chat" : "Show typing indicator in inbox list";
+            String typNote = vietnamese
+                ? "Hiển thị trạng thái 'Đang nhập...' ngay ở danh sách tin nhắn chính mà không cần mở cuộc trò chuyện"
+                : "Shows live 'Typing...' indicator directly on inbox rows without opening the conversation";
+            View typRow = ZaloUi.toggleRow(list, context, typLabel, "chat",
+                prefs.getBoolean(ZaxorPrefs.INBOX_TYPING_INDICATOR, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.INBOX_TYPING_INDICATOR, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(typRow), typLabel, typNote, darkMode);
+            SettingsSearch.tagKeywords(typRow, "typing indicator inbox dang nhap go phim danh sach chat");
+        }
+        if ((features3 & FEATURE3_CALL_AUDIO_ROUTE_GUARD) != 0) {
+            String btLabel = vietnamese ? "Giữ loa ngoài khi có đồng hồ Bluetooth" : "Keep speakerphone with Bluetooth smartwatch";
+            String btNote = vietnamese
+                ? "Ngăn đồng hồ Bluetooth tự giật âm thanh cuộc gọi khỏi loa ngoài hoặc thiết bị phát bạn đã chọn"
+                : "Blocks automatic Bluetooth audio route hijacking when a smartwatch reconnects mid-call";
+            View btRow = ZaloUi.toggleRow(list, context, btLabel, "speaker",
+                prefs.getBoolean(ZaxorPrefs.CALL_AUDIO_ROUTE_GUARD, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CALL_AUDIO_ROUTE_GUARD, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(btRow), btLabel, btNote, darkMode);
+            SettingsSearch.tagKeywords(btRow, "bluetooth watch speaker audio route loa ngoai dong ho cuoc goi");
+        }
+        if ((features3 & FEATURE3_SMARTWATCH_CALL_NOTICE) != 0) {
+            String swLabel = vietnamese ? "Hiện tên người gọi Zalo lên đồng hồ" : "Show Zalo caller on smartwatch";
+            String swNote = vietnamese
+                ? "Chuẩn hóa thông báo cuộc gọi đến để đồng hồ thông minh hiển thị rõ tên người gọi"
+                : "Enhances incoming call notifications with clean caller identity for smartwatches";
+            View swRow = ZaloUi.toggleRow(list, context, swLabel, "call",
+                prefs.getBoolean(ZaxorPrefs.SMARTWATCH_CALL_NOTICE, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.SMARTWATCH_CALL_NOTICE, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(swRow), swLabel, swNote, darkMode);
+            SettingsSearch.tagKeywords(swRow, "smartwatch watch call caller notification dong ho thong minh cuoc goi");
         }
         if ((features2 & FEATURE2_MESSAGE_BOOKMARKS) != 0) {
             addMessageBookmarksRows(list, context, prefs, darkMode, vietnamese);
@@ -2886,6 +2952,11 @@ public final class ZaxorSettingsPage {
             ZaloUi.toggleRow(list, context, mediaBoxLabel, "photo", prefs.getBoolean(ZaxorPrefs.HIDE_MEDIA_BOX, false), darkMode,
                 (button, checked) -> {
                 prefs.edit().putBoolean(ZaxorPrefs.HIDE_MEDIA_BOX, checked).apply();
+                MessagesTab.refreshList(Patch.HIDE_MEDIA_BOX_IN_MESSAGES);
+            });
+            ZaloUi.toggleRow(list, context, vietnamese ? "Ghim hộp Người lạ lên đầu" : "Pin the Stranger box to the top", "photo",
+                prefs.getBoolean(ZaxorPrefs.PIN_STRANGER_BOX, false), darkMode, (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.PIN_STRANGER_BOX, checked).apply();
                 MessagesTab.refreshList(Patch.HIDE_MEDIA_BOX_IN_MESSAGES);
             });
         }
@@ -5553,6 +5624,19 @@ public final class ZaxorSettingsPage {
         ConversationTools.rows(list, context, prefs, darkMode, language);
         DeviceTools.rows(list, context, prefs, darkMode, language);
         Studio.rows(list, context, prefs, darkMode, language);
+        String gifLabel = AuroraI18n.selectEnViOrTr(language,
+            "GIF search button (@GIF)", "Nút tìm kiếm GIF (@GIF)");
+        String gifNote = AuroraI18n.selectEnViOrTr(language,
+            "Show @GIF search in chat attachment/sticker panel (enabled by default).",
+            "Hiện nút tìm @GIF trong bảng đính kèm/sticker khi chat (mặc định bật sẵn).");
+        View gifRow = ZaloUi.toggleRow(list, context, gifLabel, "sticker",
+            prefs.getBoolean(ZaxorPrefs.SEARCH_GIF_IN_PANEL, true), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.SEARCH_GIF_IN_PANEL, checked).apply();
+                ZaloRemoteConfig.invalidateCache();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(gifRow), gifLabel, gifNote, darkMode);
+        SettingsSearch.tagKeywords(gifRow, "gif search @gif panel sticker tim kiem anh dong");
         addLabSwitch(list, context, prefs, darkMode, language, ZaxorPrefs.HIDDEN_SHORTCUTS,
             "Chat shortcuts", "Lối tắt trò chuyện",
             "Quote selected text, edit after pinning at least two items, search GIFs, keep sticker suggestions and open storage from chat.",

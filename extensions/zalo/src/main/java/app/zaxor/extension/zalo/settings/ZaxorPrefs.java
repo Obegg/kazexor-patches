@@ -28,6 +28,7 @@ public final class ZaxorPrefs {
     /** Message input lines before scrolling: 1-25 (clamped), 0 = up to the header; default 4 (Zalo's own). */
     public static final String MESSAGE_INPUT_LINES = "message_input_lines";
     public static final String HIDE_MEDIA_BOX = "hide_media_box";
+    public static final String PIN_STRANGER_BOX = "pin_stranger_box";
     public static final String HIDE_BUSINESS_BOX = "hide_business_box";
     public static final String HIDE_OA_MESSAGES = "hide_oa_messages";
     public static final String MUTE_OA_MESSAGES = "mute_oa_messages";
@@ -620,9 +621,21 @@ public final class ZaxorPrefs {
     public static final String CALL_SHIELD_END_HOUR = "call_shield_end_hour";
     /** Also treat Work Quiet Schedule VIP contacts as Call Shield VIPs; default on. */
     public static final String CALL_SHIELD_SHARE_QUIET_VIPS = "call_shield_share_quiet_vips";
+    /** Custom map & coordinate location picker inside Zalo's chat location sheet; default on. */
+    public static final String CUSTOM_LOCATION_PICKER = "custom_location_picker";
+    /** Separate Zalo message notifications into per-conversation groups; default on. */
+    public static final String GROUP_NOTIFS_BY_CONVERSATION = "group_notifs_by_conversation";
+    /** Show live typing status in Zalo's inbox list rows; default on. */
+    public static final String INBOX_TYPING_INDICATOR = "inbox_typing_indicator";
+    /** Keep speakerphone / chosen audio route when Bluetooth smartwatch reconnects; default on. */
+    public static final String CALL_AUDIO_ROUTE_GUARD = "call_audio_route_guard";
+    /** Enhance incoming call notifications for smartwatches; default on. */
+    public static final String SMARTWATCH_CALL_NOTICE = "smartwatch_call_notice";
     /** Hidden Zalo Client Features Lab (opt-in toggles, all default off): */
     public static final String HIDDEN_VOICE_FIRST = "hidden_zalo_voice_first";
     public static final String HIDDEN_SHORTCUTS = "hidden_zalo_shortcuts";
+    /** Dedicated toggle for Zalo's @GIF search button in chat panel; default on. */
+    public static final String SEARCH_GIF_IN_PANEL = "search_gif_in_panel";
     public static final String HIDDEN_VOICE_MEDIA = "hidden_zalo_voice_media";
     public static final String HIDDEN_PROFILE_TOOLS = "hidden_zalo_profile_tools";
     public static final String HIDDEN_BUILD_INFO = "hidden_zalo_build_info";
@@ -839,6 +852,16 @@ public final class ZaxorPrefs {
             return of(context).getBoolean(key, fallback);
         } catch (ClassCastException wrongType) {
             return fallback;
+        }
+    }
+
+    /** Resolves the current Application context defensively via ActivityThread. */
+    public static Context appContext() {
+        try {
+            return (Context) Class.forName("android.app.ActivityThread")
+                .getMethod("currentApplication").invoke(null);
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 

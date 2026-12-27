@@ -3859,7 +3859,7 @@
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/HideMediaBoxPatch.kt",
-          "line": 41,
+          "line": 52,
           "commit": "5f61326bf9a80dec3806f2d7eb58636cae56ff3a",
           "anchor": "method.replaceInstruction(",
           "originalLine": 49
@@ -7861,7 +7861,7 @@
       "classification": "UPSTREAM_SUBSTANTIALLY_MODIFIED",
       "declaration": {
         "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogPatch.kt",
-        "line": 21,
+        "line": 70,
         "commit": "0557338250a3697d37442a9a37b8a1dc524e7422",
         "anchor": "name = \"Zalo Core & Aurora Hub\",",
         "originalLine": 21
@@ -7869,14 +7869,14 @@
       "implementation": [
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogPatch.kt",
-          "line": 35,
+          "line": 84,
           "commit": "7c3ba67b326ab9a076ae29a896f8b8ce63c1c799",
           "anchor": "dependsOn(nativeSignaturePatch, restoreDevToolsMenuPatch, chatMediaCacheBreakdownPatch)",
           "originalLine": 36
         },
         {
           "path": "patches/src/main/kotlin/app/zaxor/patches/zalo/BugLogPatch.kt",
-          "line": 47,
+          "line": 96,
           "commit": "efc20d2cc676d002cdfe096ace9eda07d65f0579",
           "anchor": "val superIndex = attachBaseContextSuperIndex(attach)",
           "originalLine": 48

@@ -72,6 +72,14 @@ public final class UnfriendDetector {
         return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.FRIEND_REQUEST_ALERT, false);
     }
 
+    /**
+     * Patch hook: a friend request was just pushed and Zalo is about to read the server's
+     * {@code notify} flag. 1 makes Zalo post its own notification.
+     */
+    public static int friendRequestNotify(int serverFlag) {
+        ZaxorLog.i(Patch.BUG_LOG, TAG, "friend request push, notify=" + serverFlag);
+        return isRequestAlertEnabled(ZaloEnv.appContext(Patch.BUG_LOG)) ? 1 : serverFlag;
+    }
     public static void register(Application application) {
         // Zalo stays on one activity for a long time, so lifecycle callbacks alone miss removals.
         // shortcut: only while Zalo's process is alive; a killed process needs a hook on Zalo's sync events.

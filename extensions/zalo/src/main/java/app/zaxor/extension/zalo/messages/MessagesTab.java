@@ -10,6 +10,9 @@ import android.content.Context;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
+import app.zaxor.extension.zalo.shared.ZaloEnv;
+
+import java.util.List;
 
 /** Options that hide entries from the Messages tab list. */
 public final class MessagesTab {
@@ -30,6 +33,26 @@ public final class MessagesTab {
     public static boolean isFriendSuggestionsHidden(Context context) {
         return ZaxorPrefs.bool(context, ZaxorPrefs.HIDE_FRIEND_SUGGESTIONS, false);
     }
+
+    /** Patch hook: the finished Messages list, right before Zalo shows it. */
+    public static void pinStrangerBox(java.util.ArrayList<Object> rows) {
+        Context context = ZaloEnv.appContext(Patch.HIDE_MEDIA_BOX_IN_MESSAGES);
+        if (ZaxorPrefs.bool(context, ZaxorPrefs.PIN_STRANGER_BOX, false)) moveToTop(rows, strangerBoxClass());
+    }
+
+    static void moveToTop(List<Object> rows, String rowClass) {
+        if (rows == null) return;
+        for (int i = 1; i < rows.size(); i++) {
+            Object row = rows.get(i);
+            if (row != null && row.getClass().getName().equals(rowClass)) {
+                rows.add(0, rows.remove(i));
+                return;
+            }
+        }
+    }
+
+    // Filled in by the patch with Zalo's stranger box row class.
+    private static String strangerBoxClass() { return ""; }
 
     /**
      * Asks Zalo to rebuild the Messages list so a changed option shows at once.
