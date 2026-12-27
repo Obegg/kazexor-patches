@@ -7,6 +7,7 @@
 package app.zaxor.extension.photos;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -21,6 +22,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class PhotosQuotaHogs {
 
@@ -59,10 +62,17 @@ public final class PhotosQuotaHogs {
         return sql.append(" GROUP BY dedup_key ORDER BY MAX(quota_charged_bytes) DESC").toString();
     }
 
-    /** Photos' own one-up deep link; null for a key that would not survive as a query value. */
-    static String itemUrl(String mediaKey) {
-        if (mediaKey == null || !mediaKey.matches("[A-Za-z0-9_-]+")) return null;
-        return "https://photos.google.com/link/photo?key=" + mediaKey;
+    /** Photos' own one-up deep link; null when a value would not survive as a query value. */
+    static String itemUrl(String mediaKey, String gaiaId) {
+        if (mediaKey == null || !mediaKey.matches("[A-Za-z0-9_-]+")
+                || gaiaId == null || !gaiaId.matches("[A-Za-z0-9_-]+")) return null;
+        return "https://photos.google.com/link/photo?key=" + mediaKey + "&obfsgid=" + gaiaId;
+    }
+
+    /** Photos names its library database after the signed-in account's local id. */
+    static int accountId(String databaseName) {
+        Matcher m = Pattern.compile("gphotos(\\d{1,9})\\.db").matcher(databaseName);
+        return m.matches() ? Integer.parseInt(m.group(1)) : -1;
     }
 
     static String formatReport(List<Item> items, boolean vi, int shown) {
@@ -130,11 +140,13 @@ public final class PhotosQuotaHogs {
         new Thread(() -> {
             File file = PhotosBackupHealthMonitor.findActiveGPhotosDb(activity);
             List<Item> items = file == null ? null : scan(file);
-            activity.runOnUiThread(() -> show(activity, items));
+            String gaiaId = file == null ? null : activity.getSharedPreferences("accounts", Context.MODE_PRIVATE)
+                    .getString(accountId(file.getName()) + ".gaia_id", null);
+            activity.runOnUiThread(() -> show(activity, items, gaiaId));
         }).start();
     }
 
-    private static void show(Activity activity, List<Item> items) {
+    private static void show(Activity activity, List<Item> items, String gaiaId) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
         if (items == null) {
             Toast.makeText(activity, PhotosI18n.t("Could not read the Photos library",
@@ -147,15 +159,15 @@ public final class PhotosQuotaHogs {
                 PhotosI18n.t("Cloud items that use your Google storage", "Mục trên cloud đang dùng dung lượng Google"),
                 formatReport(items, PhotosI18n.isVietnamese(), NAMES_SHOWN), false,
                 items.isEmpty() ? null : PhotosI18n.t("Open an item", "Mở từng mục"),
-                items.isEmpty() ? null : () -> pick(activity, items),
+                items.isEmpty() ? null : () -> pick(activity, items, gaiaId),
                 items.isEmpty() ? null : PhotosI18n.t("Close", "Đóng"), null, null, null);
     }
 
-    private static void pick(Activity activity, List<Item> items) {
+    private static void pick(Activity activity, List<Item> items, String gaiaId) {
         List<Item> openable = new ArrayList<>();
         for (Item item : items) {
             if (openable.size() == NAMES_SHOWN) break;
-            if (itemUrl(item.mediaKey) != null) openable.add(item);
+            if (itemUrl(item.mediaKey, gaiaId) != null) openable.add(item);
         }
         String[] labels = new String[openable.size()];
         for (int i = 0; i < labels.length; i++) {
@@ -164,10 +176,10 @@ public final class PhotosQuotaHogs {
         PhotosAuroraModal.showActions(activity,
                 PhotosI18n.t("Quota Hogs", "Ngốn dung lượng"),
                 PhotosI18n.t("Largest first", "Nặng nhất trước"),
-                labels, which -> confirmOpen(activity, openable.get(which)));
+                labels, which -> confirmOpen(activity, openable.get(which), gaiaId));
     }
 
-    private static void confirmOpen(Activity activity, Item item) {
+    private static void confirmOpen(Activity activity, Item item, String gaiaId) {
         PhotosAuroraModal.showMessage(activity,
                 PhotosI18n.t("Before you delete", "Trước khi xóa"),
                 item.name,
@@ -180,7 +192,7 @@ public final class PhotosQuotaHogs {
                 false,
                 PhotosI18n.t("Open in Photos", "Mở trong Photos"), () -> {
                     try {
-                        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(itemUrl(item.mediaKey)))
+                        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(itemUrl(item.mediaKey, gaiaId)))
                                 .setPackage(activity.getPackageName()));
                     } catch (Throwable e) {
                         PhotosLogger.warn("Quota Hogs could not open the item", e);

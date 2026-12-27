@@ -47,10 +47,16 @@ public class PhotosQuotaHogsTest {
 
     @Test
     public void itemsOpenByTheirMediaKey() {
-        assertEquals("https://photos.google.com/link/photo?key=AF1_a-b", PhotosQuotaHogs.itemUrl("AF1_a-b"));
-        assertNull(PhotosQuotaHogs.itemUrl(null));
-        assertNull(PhotosQuotaHogs.itemUrl(""));
-        assertNull(PhotosQuotaHogs.itemUrl("a&b=c"));
+        // The gateway falls back to the home screen unless the link also names the account.
+        assertEquals("https://photos.google.com/link/photo?key=AF1_a-b&obfsgid=123",
+                PhotosQuotaHogs.itemUrl("AF1_a-b", "123"));
+        assertNull(PhotosQuotaHogs.itemUrl(null, "123"));
+        assertNull(PhotosQuotaHogs.itemUrl("", "123"));
+        assertNull(PhotosQuotaHogs.itemUrl("a&b=c", "123"));
+        assertNull(PhotosQuotaHogs.itemUrl("AF1_a-b", null));
+        assertNull(PhotosQuotaHogs.itemUrl("AF1_a-b", "1&2"));
+        assertEquals(12, PhotosQuotaHogs.accountId("gphotos12.db"));
+        assertEquals(-1, PhotosQuotaHogs.accountId("gphotos-shared.db"));
         Set<String> columns = new HashSet<>(Arrays.asList("dedup_key", "quota_charged_bytes", "media_key"));
         assertTrue(PhotosQuotaHogs.listSql(columns).contains("MAX(media_key)"));
         // In real libraries media_key is a "local:" placeholder; the cloud key is remote_media_key.
