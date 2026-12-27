@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
-import com.android.tools.smali.dexlib2.Opcode
 
 private const val LOCATION_PICKER_VIEW = "Lcom/zing/zalo/ui/picker/location/LocationPickerView;"
 private const val OSM_PICKER = "Lapp/zaxor/extension/zalo/backup/OsmLocationPicker;"
@@ -56,8 +55,12 @@ val bugLogPatch = patch(
         mutableClassDefByOrNull(LOCATION_PICKER_VIEW)?.methods
             ?.single { it.name == "<init>" && it.parameterTypes.isEmpty() }
             ?.let { init ->
-                val end = init.implementation!!.instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID }
-                init.addInstructions(end, "invoke-static/range {p0 .. p0}, $OSM_PICKER->onPickerCreated(Ljava/lang/Object;)V")
+                app.zaxor.patches.shared.insertSafeReturnVoidHook(
+                    init,
+                    "invoke-static/range {p0 .. p0}, $OSM_PICKER->onPickerCreated(Ljava/lang/Object;)V",
+                    "OSM location send",
+                    0,
+                )
             }
 
         val customEndpoint = feedbackEndpoint?.trim().orEmpty()
