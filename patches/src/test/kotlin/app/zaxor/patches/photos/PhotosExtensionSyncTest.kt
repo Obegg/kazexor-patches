@@ -299,7 +299,16 @@ class PhotosExtensionSyncTest {
 
         // Non-root Photos default: GmsCore / MicroG-RE support must default ON & Clone must depend on it (#120)
         assertTrue(photosGmsCoreSupportPatch.default, "GmsCore / MicroG-RE support must default ON for non-root Photos sign-in (#120).")
-        assertEquals("morphe_gms", photosGmsCoreSupportPatch.options["microgVariant"].default)
+        val microgVariant = photosGmsCoreSupportPatch.options["microgVariant"]
+        assertEquals("morphe_gms", microgVariant.default)
+        assertEquals(
+            mapOf(
+                "Legacy ReVanced GmsCore (fallback)" to "microg_re",
+                "Morphe MicroG / MicroG-RE 8.0+ (app.morphe.android.gms) (Recommended)" to "morphe_gms",
+                "Original MicroG ROM (Signature-Spoofing ROMs)" to "original_microg",
+            ),
+            microgVariant.values,
+        )
         assertTrue(
             photosChangePackageNamePatch.dependencies.contains(photosGmsCoreSupportPatch),
             "Install beside stock Photos (Clone) must depend on GmsCore / MicroG-RE support (#120).",

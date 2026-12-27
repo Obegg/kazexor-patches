@@ -6,7 +6,7 @@
 2. **Side-by-Side Coexistence Without Root Mount:**
    - Enabling `Install beside stock Photos (Clone)` (`com.google.android.apps.photos.x0r`) renames the manifest package, every declared permission, every declared `<provider>` authority (including Locked Folder `mars` and MLKit/Chime providers), task affinities, and internal DEX literals so it installs cleanly alongside preinstalled system Google Photos without touching stock user data.
 3. **Non-Root Google Sign-In:**
-   - Enabling `GmsCore / MicroG-RE support` routes Play Services IPC to `app.revanced.android.gms` (MicroG-RE) and pairs with `Fix selected account persistence` so non-root users can sign into Google Photos without root or system-signature spoofing.
+   - `GmsCore / MicroG-RE support` is enabled by default and routes Play Services IPC to Morphe MicroG / MicroG-RE 8.0+ (`app.morphe.android.gms`) by default. Legacy ReVanced GmsCore (`app.revanced.android.gms`) remains selectable; Original MicroG ROM mode keeps stock GMS routing for signature-spoofing ROMs. The patch also includes `Fix selected account persistence` for non-root sign-in.
    - Without MicroG-RE, local gallery viewing, AMOLED Pure Black, Viewer Brightness Boost, OLED Night Dimmer, Lossless EXIF/GPS Scrubber, and DCIM controls all work 100% offline.
 4. **Scoped Storage & Safe File Operations:**
    - Lossless JPEG EXIF scrubbing and JSON backup import/export run strictly through Android's Storage Access Framework (`ACTION_OPEN_DOCUMENT` / `ACTION_CREATE_DOCUMENT`).
