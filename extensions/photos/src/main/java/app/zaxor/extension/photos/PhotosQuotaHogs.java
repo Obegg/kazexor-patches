@@ -2,13 +2,15 @@
  * Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
-// Read-only list of cloud items that count against account storage, largest first.
+// Lists cloud items that count against account storage and opens one in Photos. Never deletes itself.
 
 package app.zaxor.extension.photos;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
 import android.widget.Toast;
 
 import java.io.File;
@@ -25,11 +27,13 @@ public final class PhotosQuotaHogs {
     private static final int NAMES_SHOWN = 50;
 
     static final class Item {
+        final String mediaKey;
         final String name;
         final long bytes;
         final boolean video;
 
-        Item(String name, long bytes, boolean video) {
+        Item(String mediaKey, String name, long bytes, boolean video) {
+            this.mediaKey = mediaKey;
             this.name = name;
             this.bytes = bytes;
             this.video = video;
@@ -44,11 +48,18 @@ public final class PhotosQuotaHogs {
         if (!columns.contains("quota_charged_bytes")) return null;
         String name = columns.contains("filename") ? "MAX(filename)" : "NULL";
         StringBuilder sql = new StringBuilder("SELECT ").append(name)
-                .append(", MAX(quota_charged_bytes), MAX(type), MAX(capture_timestamp) FROM remote_media ")
+                .append(", MAX(quota_charged_bytes), MAX(type), MAX(capture_timestamp), ")
+                .append(columns.contains("media_key") ? "MAX(media_key)" : "NULL").append(" FROM remote_media ")
                 .append("WHERE quota_charged_bytes > 0");
         if (columns.contains("state")) sql.append(" AND state = 0");
         if (columns.contains("trash_timestamp")) sql.append(" AND IFNULL(trash_timestamp, 0) = 0");
         return sql.append(" GROUP BY dedup_key ORDER BY MAX(quota_charged_bytes) DESC").toString();
+    }
+
+    /** Photos' own one-up deep link; null for a key that would not survive as a query value. */
+    static String itemUrl(String mediaKey) {
+        if (mediaKey == null || !mediaKey.matches("[A-Za-z0-9_-]+")) return null;
+        return "https://photos.google.com/link/photo?key=" + mediaKey;
     }
 
     static String formatReport(List<Item> items, boolean vi, int shown) {
@@ -101,7 +112,7 @@ public final class PhotosQuotaHogs {
                     String name = c.getString(0);
                     if (name == null || name.isEmpty()) name = date.format(new Date(c.getLong(3)));
                     // remote_media.type: 1 photo, 2 video.
-                    items.add(new Item(name, c.getLong(1), c.getInt(2) == 2));
+                    items.add(new Item(c.getString(4), name, c.getLong(1), c.getInt(2) == 2));
                 }
             }
             return items;
@@ -132,6 +143,48 @@ public final class PhotosQuotaHogs {
                 PhotosI18n.t("Quota Hogs", "Ngốn dung lượng"),
                 PhotosI18n.t("Cloud items that use your Google storage", "Mục trên cloud đang dùng dung lượng Google"),
                 formatReport(items, PhotosI18n.isVietnamese(), NAMES_SHOWN), false,
-                null, null, null, null, null, null);
+                items.isEmpty() ? null : PhotosI18n.t("Open an item", "Mở từng mục"),
+                items.isEmpty() ? null : () -> pick(activity, items),
+                items.isEmpty() ? null : PhotosI18n.t("Close", "Đóng"), null, null, null);
+    }
+
+    private static void pick(Activity activity, List<Item> items) {
+        List<Item> openable = new ArrayList<>();
+        for (Item item : items) {
+            if (openable.size() == NAMES_SHOWN) break;
+            if (itemUrl(item.mediaKey) != null) openable.add(item);
+        }
+        String[] labels = new String[openable.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = PhotosStorageHygieneEngine.formatBytes(openable.get(i).bytes) + " — " + openable.get(i).name;
+        }
+        PhotosAuroraModal.showActions(activity,
+                PhotosI18n.t("Quota Hogs", "Ngốn dung lượng"),
+                PhotosI18n.t("Largest first", "Nặng nhất trước"),
+                labels, which -> confirmOpen(activity, openable.get(which)));
+    }
+
+    private static void confirmOpen(Activity activity, Item item) {
+        PhotosAuroraModal.showMessage(activity,
+                PhotosI18n.t("Before you delete", "Trước khi xóa"),
+                item.name,
+                PhotosI18n.t("To keep this item: Download it, then move the file to a computer or another drive.\n\n"
+                                + "Delete in Google Photos removes the cloud copy AND the downloaded copy on this phone.\n\n"
+                                + "Storage is freed only after the trash is emptied.",
+                        "Muốn giữ lại: Tải xuống, rồi chuyển file sang máy tính hoặc ổ khác.\n\n"
+                                + "Xóa trong Google Photos sẽ xóa cả bản trên cloud LẪN bản vừa tải về máy.\n\n"
+                                + "Dung lượng chỉ được trả lại sau khi dọn thùng rác."),
+                false,
+                PhotosI18n.t("Open in Photos", "Mở trong Photos"), () -> {
+                    try {
+                        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(itemUrl(item.mediaKey)))
+                                .setPackage(activity.getPackageName()));
+                    } catch (Throwable e) {
+                        PhotosLogger.warn("Quota Hogs could not open the item", e);
+                        Toast.makeText(activity, PhotosI18n.t("Could not open this item",
+                                "Không mở được mục này"), Toast.LENGTH_LONG).show();
+                    }
+                },
+                PhotosI18n.t("Cancel", "Hủy"), null, null, null);
     }
 }

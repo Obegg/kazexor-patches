@@ -32,9 +32,9 @@ public class PhotosQuotaHogsTest {
     @Test
     public void reportTotalsEverythingAndNamesOnlyTheLargest() {
         List<PhotosQuotaHogs.Item> items = Arrays.asList(
-                new PhotosQuotaHogs.Item("big.mp4", 3L * 1024 * 1024 * 1024, true),
-                new PhotosQuotaHogs.Item("mid.jpg", 1024 * 1024, false),
-                new PhotosQuotaHogs.Item("small.jpg", 1024, false));
+                new PhotosQuotaHogs.Item("k1", "big.mp4", 3L * 1024 * 1024 * 1024, true),
+                new PhotosQuotaHogs.Item("k2", "mid.jpg", 1024 * 1024, false),
+                new PhotosQuotaHogs.Item("k3", "small.jpg", 1024, false));
         String text = PhotosQuotaHogs.formatReport(items, false, 2);
         assertTrue(text.contains("3 items count against your storage"));
         assertTrue(text.contains("Videos: 1"));
@@ -43,6 +43,16 @@ public class PhotosQuotaHogsTest {
         assertTrue(text.contains("mid.jpg"));
         assertFalse(text.contains("small.jpg"));
         assertTrue(text.contains("+1 more"));
+    }
+
+    @Test
+    public void itemsOpenByTheirMediaKey() {
+        assertEquals("https://photos.google.com/link/photo?key=AF1_a-b", PhotosQuotaHogs.itemUrl("AF1_a-b"));
+        assertNull(PhotosQuotaHogs.itemUrl(null));
+        assertNull(PhotosQuotaHogs.itemUrl(""));
+        assertNull(PhotosQuotaHogs.itemUrl("a&b=c"));
+        Set<String> columns = new HashSet<>(Arrays.asList("dedup_key", "quota_charged_bytes", "media_key"));
+        assertTrue(PhotosQuotaHogs.listSql(columns).contains("MAX(media_key)"));
     }
 
     @Test
