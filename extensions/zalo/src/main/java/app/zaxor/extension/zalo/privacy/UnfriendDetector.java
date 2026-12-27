@@ -31,8 +31,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
@@ -52,7 +54,7 @@ public final class UnfriendDetector {
     /** A suspicious drop counts once it still reads the same this much later. */
     private static final long CONFIRM_MS = 60 * 1000L;
     private static final int MAX_HISTORY = 100;
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
+    private static final ScheduledExecutorService WORKER = Executors.newSingleThreadScheduledExecutor();
     private static volatile long lastCheckMs;
 
     private UnfriendDetector() {}
@@ -62,6 +64,11 @@ public final class UnfriendDetector {
     }
 
     public static void register(Application application) {
+        // Zalo stays on one activity for a long time, so lifecycle callbacks alone miss removals.
+        // shortcut: only while Zalo's process is alive; a killed process needs a hook on Zalo's sync events.
+        WORKER.scheduleWithFixedDelay(() -> {
+            if (isEnabled(application)) check(application);
+        }, INTERVAL_MS, INTERVAL_MS, TimeUnit.MILLISECONDS);
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityResumed(Activity activity) { maybeCheck(activity); }
             private void maybeCheck(Activity activity) {
@@ -183,7 +190,7 @@ public final class UnfriendDetector {
     }
 
     /** Reads the friend list now; call off the main thread. Returns why it failed, or null. */
-    public static String check(Context context) {
+    public static synchronized String check(Context context) {
         try {
             String account = ZaloEnv.currentAccount(Patch.BUG_LOG);
             if (account == null || account.isEmpty()) return "no account";
@@ -200,16 +207,28 @@ public final class UnfriendDetector {
         }
     }
 
+    /** Zalo's database helper singleton per release: 26.12.02 and r1, then 26.12.01. */
+    private static final String[][] HELPERS = {{"wa7", "I4"}, {"n27", "H4"}};
+
+    static Method helperGetter(Function<String, Class<?>> classes) {
+        for (String[] candidate : HELPERS) {
+            Class<?> type = classes.apply(candidate[0]);
+            Method getter = type == null ? null : ZaloReflectCache.findPublicMethod(type, candidate[1]);
+            // The other release reuses these names for unrelated classes; check before calling anything.
+            if (getter != null && SQLiteOpenHelper.class.isAssignableFrom(getter.getReturnType())) return getter;
+        }
+        return null;
+    }
+
     /**
-     * Reads through Zalo's own helper ({@code wa7.I4()} in 26.12.02.r1): a second connection to the
-     * same file fails with SQLITE_IOERR. Never close this database, Zalo owns it.
+     * Reads through Zalo's own helper: a second connection to the same file fails with
+     * SQLITE_IOERR. Never close this database, Zalo owns it.
      */
     private static Map<String, String> readFriends(String account) throws ReflectiveOperationException {
-            Class<?> helperClass = ZaloReflectCache.findClass("wa7");
-            Method getter = helperClass == null ? null : ZaloReflectCache.findPublicMethod(helperClass, "I4");
+            Method getter = helperGetter(ZaloReflectCache::findClass);
             Object helper = getter == null ? null : getter.invoke(null);
             if (!(helper instanceof SQLiteOpenHelper)) {
-                throw new ReflectiveOperationException("wa7.I4 " + (helperClass == null ? "class" : getter == null ? "method" : "value") + " missing");
+                throw new ReflectiveOperationException("database helper missing for this Zalo version");
             }
             SQLiteDatabase database = ((SQLiteOpenHelper) helper).getReadableDatabase();
             List<String> tables = new ArrayList<>();
